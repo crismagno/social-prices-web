@@ -489,7 +489,7 @@ export default function ProductsPage() {
 
           await filesUploadsTableRef?.current?.fetchFindFilesUploadsByUserTableState();
         }}
-        downloadFileName="social-prices-products-template.xlsx"
+        downloadFileName="products/social-prices-products-template.xlsx"
         accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         title={t("products.uploadProducts")}
       >

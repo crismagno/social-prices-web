@@ -1094,7 +1094,7 @@ const SalesTable: React.FC<Props> = ({
           );
           await filesUploadsTableRef?.current?.fetchFindFilesUploadsByUserTableState();
         }}
-        downloadFileName="social-prices-sales-template.xlsx"
+        downloadFileName="sales/social-prices-sales-template.xlsx"
         accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         title={t("sales.uploadSales")}
       >

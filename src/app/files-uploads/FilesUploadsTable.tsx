@@ -90,6 +90,8 @@ export const FilesUploadsTable = forwardRef<IFilesUploadsTableRefProps, Props>(
               dataIndex: "filename",
               key: "filename",
               align: "center",
+              // Shown without the folder it is kept in.
+              render: (filename: string) => filename?.split("/").pop(),
             },
             {
               title: t("filesUploads.status"),

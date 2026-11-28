@@ -612,7 +612,7 @@ export const ProductItemsTable: React.FC<Props> = ({ productId }) => {
 
           await filesUploadsTableRef?.current?.fetchFindFilesUploadsByUserTableState();
         }}
-        downloadFileName="social-prices-product-items-template.xlsx"
+        downloadFileName="products/social-prices-product-items-template.xlsx"
         accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         title={t("productItems.uploadProductItems")}
         useProduct={true}

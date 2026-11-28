@@ -8,7 +8,8 @@ export default class FilesServiceMethods extends ServiceMethodsBase {
     const response = await this._fetchAxios.get<Buffer>(
       `${this._socialPricesApiV1}${FilesServiceEnum.Methods.DOWNLOAD.replace(
         ":filename",
-        filename,
+        // A key may carry its folder ("products/a.png"): one segment of the path.
+        encodeURIComponent(filename),
       )}`,
       {
         headers: {

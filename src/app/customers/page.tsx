@@ -368,7 +368,7 @@ export default function CustomersPage() {
 
           await filesUploadsTableRef?.current?.fetchFindFilesUploadsByUserTableState();
         }}
-        downloadFileName="social-prices-customers-template.xlsx"
+        downloadFileName="customers/social-prices-customers-template.xlsx"
         accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         title={t("customers.uploadCustomers")}
       >

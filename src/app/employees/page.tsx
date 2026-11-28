@@ -370,7 +370,7 @@ export default function EmployeesPage() {
 
           await filesUploadsTableRef?.current?.fetchFindFilesUploadsByUserTableState();
         }}
-        downloadFileName="social-prices-employees-template.xlsx"
+        downloadFileName="employees/social-prices-employees-template.xlsx"
         accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         title={t("employees.uploadEmployees")}
       >

@@ -31,7 +31,8 @@ export const DownloadFile: React.FC<Props> = ({
       const url: string = window.URL.createObjectURL(new Blob([response]));
       const link = document.createElement("a");
       link.href = url;
-      link.setAttribute("download", filename);
+      // Saved under its own name, without the folder it is kept in.
+      link.setAttribute("download", filename.split("/").pop() ?? filename);
       document.body.appendChild(link);
       link.click();
       link.remove();
