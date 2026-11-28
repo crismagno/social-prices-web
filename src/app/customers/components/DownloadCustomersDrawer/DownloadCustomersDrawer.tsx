@@ -38,13 +38,16 @@ import {
   IFiltersDownloadCustomers,
 } from '../../../../shared/business/customers/customers.type';
 import PersonEnum from '../../../../shared/business/shared/person/person.enum';
+import { IStore } from '../../../../shared/business/stores/stores.interface';
 import { ITag } from '../../../../shared/business/tags/tags.interface';
 import TableStateEnum from '../../../../shared/utils/table/table-state.enum';
+import { useFindStoresByUser } from '../../../stores/useFindStoresByUser';
 
 const formSchema = z.object({
   search: z.string().nullable(),
   gender: z.string().nullable(),
   tagsIds: z.array(z.string()),
+  storeIds: z.array(z.string()),
   sortField: z.string().nullable(),
   sortOrder: z.string().nullable(),
 });
@@ -68,6 +71,7 @@ export const DownloadCustomersDrawer: React.FC<Props> = ({
 }) => {
   const { t } = useLanguageData()!;
   const [isDownloading, setIsDownloading] = useState<boolean>(false);
+  const { stores } = useFindStoresByUser();
 
   const {
     handleSubmit,
@@ -78,6 +82,7 @@ export const DownloadCustomersDrawer: React.FC<Props> = ({
       gender: null,
       search: null,
       tagsIds: [],
+      storeIds: [],
       sortField: CustomersEnum.SortField.createdAt,
       sortOrder: TableStateEnum.SortOrder.ascend,
     },
@@ -134,6 +139,23 @@ export const DownloadCustomersDrawer: React.FC<Props> = ({
               {tags.map((tag: ITag) => (
                 <Select.Option key={tag._id} value={tag._id}>
                   <TagTagCustomAntd tag={tag} useTag={false} />
+                </Select.Option>
+              ))}
+            </SelectCustomAntd>
+          </Col>
+
+          <Col xs={24} sm={12}>
+            <SelectCustomAntd
+              controller={{ control, name: "storeIds" }}
+              label={t("customers.stores")}
+              errorMessage={errors.storeIds?.message}
+              placeholder={t("customers.selectStores")}
+              mode="multiple"
+              allowClear
+            >
+              {stores.map((store: IStore) => (
+                <Select.Option key={store._id} value={store._id}>
+                  {store.name}
                 </Select.Option>
               ))}
             </SelectCustomAntd>

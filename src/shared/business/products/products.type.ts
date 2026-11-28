@@ -38,6 +38,10 @@ export interface IFiltersDownloadProducts {
   categoriesIds: string[];
   storeIds: string[];
   isActive: boolean | null;
+  /** Part of where the product is kept. */
+  location?: string | null;
+  /** A year the product is made for. */
+  year?: string | null;
   sortField: string;
   sortOrder: TTableStateSortOrder;
 }

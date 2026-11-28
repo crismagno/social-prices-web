@@ -526,7 +526,8 @@
     "sortCreatedDate": "Data Criada",
     "sortCompletedAt": "Concluída Em",
     "paymentNote": "Nota sobre o pagamento",
-    "typeSite": "Site"
+    "typeSite": "Site",
+    "searchSalesDownload": "Busque por número, cliente, e-mail, CPF, CNPJ, RG ou código de rastreio..."
   },
   "customers": {
     "filterName": "Filtrar por nome",
@@ -739,7 +740,8 @@
     "productBarcode": "Código de barras do produto",
     "productHistoricPrices": "Históricos de Preços do Produto",
     "goToCreateSale": "Criar venda",
-    "goToCreateSaleTooltip": "Ir para criar venda para este produto"
+    "goToCreateSaleTooltip": "Ir para criar venda para este produto",
+    "yearFor": "Feito para o ano"
   },
   "productItems": {
     "title": "Itens de Produto",
@@ -855,7 +857,8 @@
     "passwordUpdateTooltip": "Se você quiser atualizar a 'senha', basta digitar no campo.",
     "filters": "Filtros",
     "goToCustomer": "Ir para cliente",
-    "uploadFilename": "Nome do Arquivo Carregado"
+    "uploadFilename": "Nome do Arquivo Carregado",
+    "searchEmployeesDownload": "Busque por nome, e-mail, usuário, RG ou CPF..."
   },
   "tags": {
     "title": "Etiquetas",

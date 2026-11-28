@@ -32,6 +32,8 @@ const formSchema = z.object({
   sortField: z.string().nullable(),
   sortOrder: z.string().nullable(),
   isActive: z.boolean().nullable(),
+  isDefault: z.boolean().nullable(),
+  location: z.string().nullable(),
 });
 
 type TFormSchema = z.infer<typeof formSchema>;
@@ -74,6 +76,8 @@ export const DownloadProductItemsDrawer: React.FC<Props> = ({
       storeIds: [],
       productIds: productId ? [productId] : [],
       isActive: null,
+      isDefault: null,
+      location: null,
       sortField: ProductItemsEnum.SortField.createdAt,
       sortOrder: TableStateEnum.SortOrder.ascend,
     },
@@ -199,6 +203,36 @@ export const DownloadProductItemsDrawer: React.FC<Props> = ({
                 {t("common.no")}
               </Select.Option>
             </SelectCustomAntd>
+          </Col>
+
+          <Col xs={24} sm={8}>
+            <SelectCustomAntd
+              controller={{ control, name: "isDefault" }}
+              label={t("productItems.isDefault")}
+              errorMessage={errors.isDefault?.message}
+              placeholder={t("common.select")}
+            >
+              <Select.Option key={"SELECT_ALL"} value={null}>
+                {t("common.select")}
+              </Select.Option>
+              <Select.Option key={"YES"} value={true}>
+                {t("common.yes")}
+              </Select.Option>
+              <Select.Option key={"NO"} value={false}>
+                {t("common.no")}
+              </Select.Option>
+            </SelectCustomAntd>
+          </Col>
+
+          <Col xs={24} sm={8}>
+            <InputCustomAntd
+              controller={{ control, name: "location" }}
+              label={t("products.location")}
+              placeholder={t("products.enterLocation")}
+              errorMessage={errors.location?.message}
+              maxLength={200}
+              allowClear
+            />
           </Col>
 
           <Col xs={24} sm={8}>

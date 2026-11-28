@@ -30,6 +30,12 @@ const formSchema = z.object({
   sortField: z.string().nullable(),
   sortOrder: z.string().nullable(),
   isActive: z.boolean().nullable(),
+  location: z.string().nullable(),
+  year: z
+    .string()
+    .regex(/^\d{4}$/)
+    .nullable()
+    .or(z.literal("")),
 });
 
 type TFormSchema = z.infer<typeof formSchema>;
@@ -68,6 +74,8 @@ export const DownloadProductsDrawer: React.FC<Props> = ({
       categoriesIds: [],
       storeIds: [],
       isActive: null,
+      location: null,
+      year: null,
       sortField: ProductsEnum.SortField.createdAt,
       sortOrder: TableStateEnum.SortOrder.ascend,
     },
@@ -180,6 +188,29 @@ export const DownloadProductsDrawer: React.FC<Props> = ({
                 {t("common.no")}
               </Select.Option>
             </SelectCustomAntd>
+          </Col>
+
+          <Col xs={24} sm={8}>
+            <InputCustomAntd
+              controller={{ control, name: "location" }}
+              label={t("products.location")}
+              placeholder={t("products.enterLocation")}
+              errorMessage={errors.location?.message}
+              maxLength={200}
+              allowClear
+            />
+          </Col>
+
+          <Col xs={24} sm={8}>
+            <InputCustomAntd
+              controller={{ control, name: "year" }}
+              label={t("products.yearFor")}
+              placeholder={t("products.yearPlaceholder")}
+              errorMessage={errors.year ? t("products.yearPlaceholder") : undefined}
+              inputMode="numeric"
+              maxLength={4}
+              allowClear
+            />
           </Col>
 
           <Col xs={24} sm={8}>

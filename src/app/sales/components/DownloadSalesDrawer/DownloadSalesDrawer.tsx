@@ -171,7 +171,7 @@ export const DownloadSalesDrawer: React.FC<Props> = ({
             <InputCustomAntd
               controller={{ control, name: "search" }}
               label={t("common.search")}
-              placeholder={t("sales.searchSales")}
+              placeholder={t("sales.searchSalesDownload")}
               errorMessage={errors.search?.message}
               maxLength={200}
               allowClear
