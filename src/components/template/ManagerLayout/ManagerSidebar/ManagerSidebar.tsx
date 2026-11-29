@@ -55,14 +55,14 @@ const ManagerSidebar: React.FC = () => {
   return (
     <>
       <aside
-        className="w-64 shrink-0 min-h-screen bg-white shadow-lg
+        className="w-64 shrink-0 min-h-screen bg-white dark:bg-gray-900 shadow-lg
           flex flex-col justify-between sticky top-0"
       >
         <div>
-          <div className="flex flex-col items-center py-6 border-b border-gray-100">
+          <div className="flex flex-col items-center py-6 border-b border-gray-100 dark:border-gray-800">
             <Logo1 size={60} className="m-0" />
 
-            <span className="text-sm font-semibold text-gray-600 mt-2">
+            <span className="text-sm font-semibold text-gray-600 dark:text-gray-300 mt-2">
               {t("manager.panel")}
             </span>
           </div>
@@ -79,8 +79,8 @@ const ManagerSidebar: React.FC = () => {
                     transition-colors
                     ${
                       isActive
-                        ? "bg-blue-50 text-blue-600 border-r-4 border-blue-500 font-semibold"
-                        : "text-gray-600 hover:bg-gray-50"
+                        ? "bg-blue-50 text-blue-600 border-r-4 border-blue-500 font-semibold dark:bg-blue-500/20 dark:text-blue-300"
+                        : "text-gray-600 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-800"
                     }`}
                 >
                   {item.icon}
@@ -91,13 +91,13 @@ const ManagerSidebar: React.FC = () => {
           </nav>
         </div>
 
-        <div className="border-t border-gray-100 p-4">
+        <div className="border-t border-gray-100 dark:border-gray-800 p-4">
           <div className="flex flex-col mb-3">
-            <span className="text-sm font-semibold text-gray-700 truncate">
+            <span className="text-sm font-semibold text-gray-700 dark:text-gray-200 truncate">
               {manager.name}
             </span>
 
-            <span className="text-xs text-gray-400 truncate">
+            <span className="text-xs text-gray-400 dark:text-gray-500 truncate">
               {manager.email}
             </span>
 

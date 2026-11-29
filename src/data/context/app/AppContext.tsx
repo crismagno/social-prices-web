@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext } from "react";
+import { createContext, useContext } from "react";
 
 import {
   IAppContextApps,
@@ -12,9 +12,9 @@ import {
   useCountNotSeenNotificationsByUser,
   useCountNotSeenNotificationsByUserDefaultValue,
 } from "./hooks/notifications/useCountNotSeenNotificationsByUser";
+import ThemeContext from "../theme/ThemeContext";
 import {
   IAppContextTheme,
-  useTheme,
   useThemeDefaultValue,
 } from "./hooks/theme/useTheme";
 
@@ -34,7 +34,7 @@ export function AppProvider({ children }: any) {
   return (
     <AppContext.Provider
       value={{
-        theme: useTheme(),
+        theme: useContext(ThemeContext),
         notifications: useCountNotSeenNotificationsByUser(),
         apps: useApps(),
       }}

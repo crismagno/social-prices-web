@@ -2,7 +2,6 @@
 
 import { ReactElement } from "react";
 
-import useAppData from "../../../data/context/app/useAppData";
 import CustomerRouteGuard from "../../auth/CustomerRouteGuard/CustomerRouteGuard";
 import ForceAuth from "../../auth/ForceAuth/ForceAuth";
 import Content from "../Content/Content";
@@ -22,16 +21,12 @@ const Layout: React.FC<Props> = ({
   children,
   hasBackButton,
 }) => {
-  const {
-    theme: { theme },
-  } = useAppData();
-
   return (
     <ForceAuth>
-      <div className={`${theme} relative flex flex-row min-h-screen`}>
+      <div className="relative flex flex-row min-h-screen">
         <Sidebar />
 
-        <main className="p-7 bg-gray-100 dark:bg-slate-800 flex-grow min-w-0 overflow-x-auto">
+        <main className="p-7 bg-gray-100 dark:bg-slate-900 flex-grow min-w-0 overflow-x-auto">
           <Header
             subtitle={subtitle}
             title={title}

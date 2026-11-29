@@ -16,18 +16,30 @@ import {
   setHandleClientErrorMessageApi,
 } from '../../components/common/HandleClientError/HandleClientError';
 import { antdThemeConfig } from '../../lib-antd/theme';
+import ThemeEnum from '../../shared/common/enums/theme.enum';
+import { applyThemeToDocument } from '../context/app/hooks/theme/useTheme';
 import { AppProvider } from '../context/app/AppContext';
 import { AuthProvider } from '../context/auth/AuthContext';
 import { LanguageProvider } from '../context/language/LanguageContext';
 import useLanguageData from '../context/language/useLanguageData';
 import { ManagerAuthProvider } from '../context/managerAuth/ManagerAuthContext';
 import { SocketProvider } from '../context/socket/SocketContext';
+import { ThemeProvider } from '../context/theme/ThemeContext';
 
 const MessageApiSetter: React.FC = () => {
   const { message } = AntdApp.useApp();
   useEffect(() => {
     setHandleClientErrorMessageApi(message);
   }, [message]);
+  return null;
+};
+
+// The public site has its own palette, set by the store owner. Coming from a
+// panel in dark mode, drop the panel's `dark` class so it can't leak in.
+const PublicSiteThemeReset: React.FC = () => {
+  useEffect(() => {
+    applyThemeToDocument(ThemeEnum.Theme.LIGHT);
+  }, []);
   return null;
 };
 
@@ -57,6 +69,7 @@ export function Providers({ children }: any) {
     return (
       <ConfigProvider theme={antdThemeConfig}>
         <AntdApp>
+          <PublicSiteThemeReset />
           <MessageApiSetter />
           {children}
         </AntdApp>
@@ -65,7 +78,7 @@ export function Providers({ children }: any) {
   }
 
   return (
-    <ConfigProvider theme={antdThemeConfig}>
+    <ThemeProvider>
       <AntdApp>
         <MessageApiSetter />
         <LanguageProvider>
@@ -79,6 +92,6 @@ export function Providers({ children }: any) {
           </ManagerAuthProvider>
         </LanguageProvider>
       </AntdApp>
-    </ConfigProvider>
+    </ThemeProvider>
   );
 }

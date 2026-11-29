@@ -118,3 +118,23 @@
     color: #ffffff;
   }
 }
+
+// Dark mode: the overrides above hardcode light surfaces. Default buttons go
+// back to antd's dark container colors and disabled states stop being a
+// bright gray block.
+html.dark {
+  .ant-btn-default {
+    background-color: #1e293b;
+    color: rgba(255, 255, 255, 0.85);
+
+    &:hover {
+      background-color: #1e293b;
+      color: #4096ff;
+    }
+  }
+
+  .ant-btn:disabled {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.25);
+  }
+}

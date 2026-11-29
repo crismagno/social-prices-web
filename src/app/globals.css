@@ -47,3 +47,18 @@ body {
     "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji" !important;
 }
+
+/* Dark mode — `dark` is set on <html> by the ThemeProvider (see useTheme). */
+html.dark body {
+  background-color: #0f172a;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+html.dark .color-gray-1 {
+  color: #9ca3af !important;
+}
+
+html.dark .color-black-1,
+html.dark .text-model-1 {
+  color: #f3f4f6 !important;
+}

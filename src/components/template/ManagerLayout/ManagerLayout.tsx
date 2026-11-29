@@ -14,15 +14,15 @@ interface Props {
 const ManagerLayout: React.FC<Props> = ({ title, subtitle, children }) => {
   return (
     <ForceManagerAuth>
-      <div className="relative flex flex-row min-h-screen bg-gray-100">
+      <div className="relative flex flex-row min-h-screen bg-gray-100 dark:bg-slate-900">
         <ManagerSidebar />
 
         <main className="flex-grow p-7 overflow-x-auto">
           <header className="mb-6">
-            <h1 className="text-2xl font-bold text-gray-800">{title}</h1>
+            <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">{title}</h1>
 
             {subtitle && (
-              <h2 className="text-sm text-gray-500 mt-1">{subtitle}</h2>
+              <h2 className="text-sm text-gray-500 dark:text-gray-400 mt-1">{subtitle}</h2>
             )}
           </header>
 

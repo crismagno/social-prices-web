@@ -1,13 +1,25 @@
 import { theme, type ThemeConfig } from "antd";
 
+const PRIMARY_COLOR: string = "#1677ff";
+
+// Matches Tailwind's slate-900, the panel background in dark mode, so antd
+// surfaces (cards, tables, modals) are derived from the same base.
+const DARK_BG_BASE: string = "#0f172a";
+
 export const antdThemeConfig: ThemeConfig = {
   algorithm: theme.defaultAlgorithm,
   token: {
-    // Seed Token
-    // colo: "#00b96b",
-    // colorPrimary: "#52c41a",
-    // colorPrimaryBgHover: "#52c41a",
-    // colorPrimaryBg: "#52c41a",
-    colorPrimary: "#1677ff",
+    colorPrimary: PRIMARY_COLOR,
   },
 };
+
+export const antdDarkThemeConfig: ThemeConfig = {
+  algorithm: theme.darkAlgorithm,
+  token: {
+    colorPrimary: PRIMARY_COLOR,
+    colorBgBase: DARK_BG_BASE,
+  },
+};
+
+export const getAntdThemeConfig = (isDark: boolean): ThemeConfig =>
+  isDark ? antdDarkThemeConfig : antdThemeConfig;
