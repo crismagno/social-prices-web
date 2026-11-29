@@ -2,6 +2,7 @@ import { IStoreSiteAboutMedia } from "./store-site-about";
 import { IStoreSiteBlockButton } from "./store-site-blocks";
 import { IStoreSiteMap, siteMapOf } from "./store-site-map";
 import { IStoreSiteContactForm, siteContactFormOf } from "./store-site-contact";
+import { IStoreSiteSearch, siteSearchOf } from "./store-site-search";
 import StoreSitesEnum from "./store-sites.enum";
 
 /**
@@ -41,6 +42,8 @@ export interface IStoreSiteCanvasElement {
   map: IStoreSiteMap | null;
   /** A form: what it asks, its button, its box and where it goes. */
   form: IStoreSiteContactForm | null;
+  /** A search: what it looks in and how it looks. */
+  search: IStoreSiteSearch | null;
 }
 
 /** A free canvas: its height and what was placed on it, back to front. */
@@ -199,6 +202,7 @@ export const siteCanvasOf = (
                 element.form as Partial<IStoreSiteContactForm> | null,
               )
             : null,
+        search: type === Type.SEARCH ? siteSearchOf(element.search) : null,
       };
     });
 
@@ -228,6 +232,7 @@ const STARTS: Record<
   [Type.DIVIDER]: { width: 400, height: 4 },
   [Type.MAP]: { width: 520, height: 340, radius: 16 },
   [Type.FORM]: { width: 440, height: 520 },
+  [Type.SEARCH]: { width: 420, height: 52 },
 };
 
 /**
@@ -261,5 +266,6 @@ export const newCanvasElement = (
   button: type === Type.BUTTON ? button : null,
   map: type === Type.MAP ? siteMapOf(null) : null,
   form: type === Type.FORM ? siteContactFormOf(null) : null,
+  search: type === Type.SEARCH ? siteSearchOf(null) : null,
   ...STARTS[type],
 });

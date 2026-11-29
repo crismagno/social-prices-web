@@ -1,0 +1,351 @@
+/*
+ * A search of the site. Everything the owner styled comes in as variables;
+ * an empty one falls back to the site's own colours.
+ */
+.search {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  width: var(--search-width, auto);
+  font-family: inherit;
+}
+
+.search[data-fill] {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- the field ---------- */
+.field {
+  --search-h: 44px;
+  --search-font: 15px;
+  --search-pad: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: var(--search-width, 100%);
+  max-width: 100%;
+  min-width: 0;
+  height: var(--search-h);
+  padding: 0 var(--search-pad);
+  border: var(--search-border-w, 1px) solid
+    var(
+      --search-border,
+      color-mix(in srgb, var(--search-text, var(--site-text)) 18%, transparent)
+    );
+  border-radius: var(--search-radius, 999px);
+  background: var(--search-bg, var(--site-bg-solid, var(--site-bg)));
+  color: var(--search-text, var(--site-text));
+  font-size: var(--search-font);
+  box-sizing: border-box;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.search[data-fill] .field {
+  width: 100%;
+  height: 100%;
+}
+
+.field:focus-within {
+  border-color: var(--search-border, var(--site-primary));
+  box-shadow: 0 0 0 3px
+    color-mix(
+      in srgb,
+      var(--search-border, var(--site-primary)) 18%,
+      transparent
+    );
+}
+
+.field[data-size="SMALL"],
+.trigger[data-size="SMALL"] {
+  --search-h: 36px;
+  --search-font: 13px;
+  --search-pad: 11px;
+}
+
+.field[data-size="LARGE"],
+.trigger[data-size="LARGE"] {
+  --search-h: 56px;
+  --search-font: 17px;
+  --search-pad: 18px;
+}
+
+/* The icon on the other side of the words. */
+.field[data-icon-end] {
+  flex-direction: row-reverse;
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--search-icon, var(--search-text, var(--site-text)));
+  font-size: 1.1em;
+  opacity: 0.8;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.input::placeholder {
+  color: inherit;
+  opacity: 0.55;
+}
+
+/* The browser's own clear button: this one does the same, styled. */
+.input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.clear,
+.close {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  color: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* ---------- the icon that opens it ---------- */
+.trigger {
+  --search-h: 44px;
+  --search-font: 15px;
+  display: inline-grid;
+  place-items: center;
+  width: var(--search-h);
+  height: var(--search-h);
+  padding: 0;
+  border: var(--search-border-w, 1px) solid
+    var(
+      --search-border,
+      color-mix(in srgb, var(--search-text, currentColor) 18%, transparent)
+    );
+  border-radius: var(--search-radius, 999px);
+  background: var(--search-bg, transparent);
+  color: var(--search-icon, var(--search-text, currentColor));
+  font-size: calc(var(--search-font) * 1.2);
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+
+.search[data-fill] .trigger {
+  width: 100%;
+  height: 100%;
+}
+
+.trigger:hover {
+  transform: scale(1.05);
+}
+
+/* ---------- shadows ---------- */
+.field[data-shadow="SOFT"],
+.trigger[data-shadow="SOFT"],
+.dropdown[data-shadow="SOFT"],
+.sheet[data-shadow="SOFT"] {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.field[data-shadow="STRONG"],
+.trigger[data-shadow="STRONG"],
+.dropdown[data-shadow="STRONG"],
+.sheet[data-shadow="STRONG"] {
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.22);
+}
+
+/* ---------- what it found ---------- */
+.results {
+  color: var(--search-text, var(--site-text));
+  font-size: 14px;
+}
+
+.dropdown {
+  position: fixed;
+  z-index: 90;
+  max-height: min(420px, 60vh);
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid color-mix(in srgb, var(--site-text) 10%, transparent);
+  border-radius: 14px;
+  background: var(--search-results-bg, var(--site-bg-solid, var(--site-bg)));
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.16);
+  animation: drop 0.18s ease-out both;
+}
+
+.overlay {
+  position: fixed;
+  z-index: 95;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(16px, 10vh, 96px) 16px 16px;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(3px);
+  animation: fade 0.18s ease-out both;
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  width: min(640px, 100%);
+  max-height: min(640px, 80vh);
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--search-results-bg, var(--site-bg-solid, var(--site-bg)));
+  color: var(--search-text, var(--site-text));
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+  animation: drop 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.sheetHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.sheetHead .field {
+  flex: 1;
+  width: auto;
+}
+
+.sheet .results {
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.note {
+  margin: 0;
+  padding: 14px 12px;
+  opacity: 0.65;
+  text-align: center;
+}
+
+.group + .group {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.groupTitle {
+  margin: 0;
+  padding: 6px 10px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.result:hover,
+.result:focus-visible {
+  background: color-mix(in srgb, var(--site-primary) 10%, transparent);
+  outline: none;
+}
+
+.thumb {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: color-mix(in srgb, currentColor 8%, transparent) center / cover
+    no-repeat;
+}
+
+.resultText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.resultText strong {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resultText small {
+  overflow: hidden;
+  font-size: 12px;
+  opacity: 0.65;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+  to {
+    translate: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropdown,
+  .overlay,
+  .sheet {
+    animation: none;
+  }
+}
+
+/* Which page a text was found on. */
+.place {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0.75;
+}
+
+/* The templates' own look for a focused field stays off this one. */
+.field .input:focus,
+.field .input:focus-visible {
+  outline: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}

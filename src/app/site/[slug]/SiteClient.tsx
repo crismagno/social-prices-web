@@ -47,6 +47,11 @@ import {
   IPublicStoreSite,
   TPublicSite,
 } from "../../../shared/business/store-sites/store-sites.types";
+import {
+  SiteSearchContext,
+  siteSearchTextsOf,
+} from "../../../components/store-site/shared/site-search";
+import { siteBlocksOf } from "../../../shared/business/store-sites/store-site-blocks";
 
 interface Props {
   data: IPublicStoreSite;
@@ -228,15 +233,31 @@ const SiteClient = ({
             brandName={brandName}
           />
         ) : (
-          <Component
-            site={showsBackdrop ? withBackdropEntrance(site, page) : site}
-            store={store}
-            products={products}
-            mode="live"
-            cart={cart}
-            page={page}
-            onProductOpen={view.isDetailsOpened ? openProduct : undefined}
-          />
+          // What a search of the site (header, section, canvas) looks through.
+          <SiteSearchContext.Provider
+            value={{
+              slug: site.slug,
+              products,
+              pages: sitePagesOf(site.pages),
+              blocks: siteBlocksOf(site.blocks),
+              texts: siteSearchTextsOf({
+                ...site,
+                pages: sitePagesOf(site.pages),
+              }),
+              isPreview: false,
+              onProductOpen: view.isDetailsOpened ? openProduct : undefined,
+            }}
+          >
+            <Component
+              site={showsBackdrop ? withBackdropEntrance(site, page) : site}
+              store={store}
+              products={products}
+              mode="live"
+              cart={cart}
+              page={page}
+              onProductOpen={view.isDetailsOpened ? openProduct : undefined}
+            />
+          </SiteSearchContext.Provider>
         )}
         <SiteProductModal
           product={

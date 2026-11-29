@@ -52,6 +52,8 @@ import ImageField from "./ImageField";
 import SizeFields from "./SizeFields";
 import useDragReorder from "./useDragReorder";
 import { IStoreSiteEditor } from "./useStoreSiteEditor";
+import SearchFields from "./SearchFields";
+import { siteSearchOf } from "../../../shared/business/store-sites/store-site-search";
 
 /** The choice of the border select that leaves the usual thin line. */
 const USUAL_BORDER: string = "USUAL";
@@ -172,6 +174,13 @@ const HeaderTab = ({ editor, storeId, storeName }: Props) => {
   // What a place in the order is called: the button's own words, when it has some.
   const actionName = (token: string): string => {
     const at: number = headerButtonIndex(token);
+
+    // A search the owner has not turned on stays in the order, said off.
+    if (token === StoreSitesEnum.HeaderAction.SEARCH && !header.search) {
+      return `${t(`storeSite.editor.header.actions.${token}`)} (${t(
+        "storeSite.editor.search.off",
+      )})`;
+    }
 
     return at < 0
       ? t(`storeSite.editor.header.actions.${token}`)
@@ -653,6 +662,47 @@ const HeaderTab = ({ editor, storeId, storeName }: Props) => {
       <div className="mb-5">
         <HomeMenuFields editor={editor} />
       </div>
+
+      {/* A search over the whole site among the buttons, styled at will. */}
+      <Divider orientation="left" plain>
+        {t("storeSite.editor.search.header")}
+      </Divider>
+      <label className="mb-3 flex items-center justify-between gap-2">
+        <span>{t("storeSite.editor.search.headerShow")}</span>
+        <Switch
+          checked={!!header.search}
+          onChange={(isOn: boolean) =>
+            editor.update((draft) => ({
+              header: {
+                ...draft.header,
+                search: isOn
+                  ? siteSearchOf(null, StoreSitesEnum.SearchMode.ICON)
+                  : null,
+              },
+            }))
+          }
+        />
+      </label>
+      {header.search && (
+        <SearchFields
+          search={header.search}
+          onChange={(change) =>
+            editor.update((draft) => {
+              const search = siteSearchOf(
+                draft.header.search,
+                StoreSitesEnum.SearchMode.ICON,
+              );
+
+              return {
+                header: {
+                  ...draft.header,
+                  search: { ...search, ...change(search) },
+                },
+              };
+            })
+          }
+        />
+      )}
 
       <Divider orientation="left" plain>
         {t("storeSite.editor.header.buttons")}

@@ -92,12 +92,40 @@ namespace StoreSitesEnum {
     RIGHT = "RIGHT",
   }
 
+  /** How a search shows: a field always open, or an icon that opens one. */
+  export enum SearchMode {
+    FIELD = "FIELD",
+    ICON = "ICON",
+  }
+
+  /** How big a search is: its letters, its icon and its room inside. */
+  export enum SearchSize {
+    SMALL = "SMALL",
+    MEDIUM = "MEDIUM",
+    LARGE = "LARGE",
+  }
+
+  /** The side of the field its icon sits on. */
+  export enum SearchIconPosition {
+    START = "START",
+    END = "END",
+  }
+
+  /** The shadow under a search field and its results. */
+  export enum SearchShadow {
+    NONE = "NONE",
+    SOFT = "SOFT",
+    STRONG = "STRONG",
+  }
+
   /** The buttons of the header: the owner's own, the sign-in and the cart. */
   export enum HeaderAction {
     /** Every button of the owner together: how the order was first kept. */
     BUTTONS = "BUTTONS",
     SIGN_IN = "SIGN_IN",
     CART = "CART",
+    /** A search over the whole site, when the owner turns it on. */
+    SEARCH = "SEARCH",
   }
 
   /** One button of the owner in the order of the header: its place in the list. */
@@ -269,6 +297,7 @@ namespace StoreSitesEnum {
     MAP = "MAP",
     // A form the owner makes, like the one of the contact page.
     FORM = "FORM",
+    SEARCH = "SEARCH",
   }
 
   /** The side the words of a canvas element are written on. */
@@ -374,6 +403,8 @@ namespace StoreSitesEnum {
     MAP = "MAP",
     // A form the owner makes: its fields, its button and where it goes.
     FORM = "FORM",
+    // A search over the whole site, styled as the owner wants.
+    SEARCH = "SEARCH",
   }
 
   /** The template's own parts: each at most once on a page. */
@@ -406,6 +437,7 @@ namespace StoreSitesEnum {
     BlockType.CANVAS,
     BlockType.MAP,
     BlockType.FORM,
+    BlockType.SEARCH,
     BlockType.TABS,
     BlockType.SPACER,
     BlockType.DIVIDER,

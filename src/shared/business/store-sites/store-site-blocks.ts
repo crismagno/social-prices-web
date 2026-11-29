@@ -23,6 +23,7 @@ import {
 import { IStoreSiteCanvas, siteCanvasOf } from "./store-site-canvas";
 import { IStoreSiteMap, siteMapOf } from "./store-site-map";
 import { IStoreSiteContactForm, siteContactFormOf } from "./store-site-contact";
+import { IStoreSiteSearch, siteSearchOf } from "./store-site-search";
 import StoreSitesEnum from "./store-sites.enum";
 
 /** One entry of a block; which fields count depends on the block's type. */
@@ -113,6 +114,8 @@ export interface IStoreSiteBlockSettings {
    * height of their own instead.
    */
   boxHeight: number | null;
+  /** A search only: what it looks in and how it looks. */
+  search: IStoreSiteSearch | null;
 }
 
 /**
@@ -468,6 +471,7 @@ export const blockSettingsOf = (
             Math.max(SECTION_BOX_HEIGHT_RANGE[0], Math.round(source.boxHeight)),
           )
         : null,
+    search: uses(T.SEARCH) ? siteSearchOf(source.search) : null,
   };
 };
 
@@ -626,6 +630,8 @@ export const showableSection = (
       return block.settings.map?.pins.length ? shown : null;
     case T.FORM:
       return block.settings.form ? shown : null;
+    case T.SEARCH:
+      return block.settings.search ? shown : null;
     case T.SPACER:
     case T.DIVIDER:
       return shown;

@@ -191,3 +191,12 @@ a.element[data-kind="BUTTON"]:hover {
   align-items: stretch;
   overflow: hidden;
 }
+
+/* A search fills its element; in the builder dragging it moves it. */
+.element[data-kind="SEARCH"] {
+  align-items: stretch;
+}
+
+.canvas[data-building] [data-kind="SEARCH"] > :not(.grip) {
+  pointer-events: none;
+}

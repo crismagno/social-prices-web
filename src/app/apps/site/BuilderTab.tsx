@@ -67,6 +67,8 @@ import { SECTION_ICONS } from "./section-icons";
 import TabsFields from "./TabsFields";
 import { ISiteBuilder } from "./useSiteBuilder";
 import { IStoreSiteEditor } from "./useStoreSiteEditor";
+import SearchFields from "./SearchFields";
+import { siteSearchOf } from "../../../shared/business/store-sites/store-site-search";
 
 const T = StoreSitesEnum.BlockType;
 
@@ -91,6 +93,7 @@ const WITH_BLOCK_FIELDS: StoreSitesEnum.BlockType[] = [
   T.BOX,
   T.MAP,
   T.FORM,
+  T.SEARCH,
 ];
 
 const HOME: string = "__home__";
@@ -632,7 +635,8 @@ const BuilderTab = ({
                     showItems={
                       selected.type !== T.TEXT &&
                       selected.type !== T.MAP &&
-                      selected.type !== T.FORM
+                      selected.type !== T.FORM &&
+                      selected.type !== T.SEARCH
                     }
                     onChange={(change) =>
                       builder.updateSection(selected.key, change)
@@ -647,6 +651,23 @@ const BuilderTab = ({
                     section={selected}
                     onChange={(change) =>
                       builder.updateSection(selected.key, change)
+                    }
+                  />
+                )}
+                {selected.type === T.SEARCH && (
+                  <SearchFields
+                    search={siteSearchOf(selected.settings.search)}
+                    onChange={(change) =>
+                      builder.updateSection(selected.key, (current) => {
+                        const search = siteSearchOf(current.settings.search);
+
+                        return {
+                          settings: {
+                            ...current.settings,
+                            search: { ...search, ...change(search) },
+                          },
+                        };
+                      })
                     }
                   />
                 )}

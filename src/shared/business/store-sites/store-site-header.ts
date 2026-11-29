@@ -1,4 +1,5 @@
 import { IStoreSiteBlockButton, blockButtonOf } from "./store-site-blocks";
+import { IStoreSiteSearch, siteSearchOf } from "./store-site-search";
 import StoreSitesEnum from "./store-sites.enum";
 
 /** The border of the header: its line, how thick, and its colour. */
@@ -39,6 +40,8 @@ export interface IStoreSiteHeader {
   logoBorder: IStoreSiteHeaderBorder | null;
   /** How strong the shadow under the logo is, 0 to 100; empty, none. */
   logoShadow: number | null;
+  /** A search over the whole site among its buttons; empty, none. */
+  search: IStoreSiteSearch | null;
   /** The colour of its words; empty, the site's. */
   color: string | null;
   /** The colour of its background, when it has one; empty, the site's. */
@@ -113,6 +116,7 @@ export const actionsOrderOf = (
     ...own,
     StoreSitesEnum.HeaderAction.SIGN_IN,
     StoreSitesEnum.HeaderAction.CART,
+    StoreSitesEnum.HeaderAction.SEARCH,
   ];
 
   const given: string[] = (Array.isArray(order) ? order : []).flatMap(
@@ -221,6 +225,10 @@ export const siteHeaderOf = (
       Number.isFinite(header.logoShadow)
         ? Math.min(100, Math.max(0, Math.round(header.logoShadow)))
         : null,
+    // Off until the owner turns it on: then an icon that opens the field.
+    search: header?.search
+      ? siteSearchOf(header.search, StoreSitesEnum.SearchMode.ICON)
+      : null,
     color: header?.color && HEX.test(header.color) ? header.color : null,
     background:
       header?.background && HEX.test(header.background)

@@ -51,6 +51,8 @@ import { MapEditor } from "./MapFields";
 import ContactFormFields from "./ContactFormFields";
 import { siteContactFormOf } from "../../../shared/business/store-sites/store-site-contact";
 import VideoField from "./VideoField";
+import SearchFields from "./SearchFields";
+import { siteSearchOf } from "../../../shared/business/store-sites/store-site-search";
 
 interface Props {
   section: IStoreSiteBlock;
@@ -461,6 +463,32 @@ const CanvasFields = ({
               />
             )}
 
+            {selected.type === Type.SEARCH && (
+              <SearchFields
+                search={siteSearchOf(selected.search)}
+                hasWidth={false}
+                // From the element as it is when applied.
+                onChange={(change) =>
+                  setCanvas((current) => ({
+                    elements: current.elements.map(
+                      (element: IStoreSiteCanvasElement) => {
+                        if (element.key !== selected.key) {
+                          return element;
+                        }
+
+                        const search = siteSearchOf(element.search);
+
+                        return {
+                          ...element,
+                          search: { ...search, ...change(search) },
+                        };
+                      },
+                    ),
+                  }))
+                }
+              />
+            )}
+
             {selected.type === Type.FORM && (
               <ContactFormFields
                 heading={t("storeSite.editor.builder.form.heading")}
@@ -572,9 +600,10 @@ const CanvasFields = ({
             )}
 
             <div className="flex flex-wrap gap-x-6">
-              {/* A map and a form have no words or line of their own to colour. */}
+              {/* A map, a form and a search colour themselves, not here. */}
               {selected.type !== Type.MAP &&
                 selected.type !== Type.FORM &&
+                selected.type !== Type.SEARCH &&
                 colorField(selected, "color")}
               {WITH_BACKGROUND.includes(selected.type) &&
                 colorField(selected, "background")}

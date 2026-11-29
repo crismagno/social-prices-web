@@ -42,6 +42,11 @@ import useSiteT from "../../components/store-site/shared/useSiteT";
 import StoreSitesEnum from "../../shared/business/store-sites/store-sites.enum";
 import { getTemplateEntry } from "../../components/store-site/template-registry";
 import { ISiteCartApi } from "../../components/store-site/template.types";
+import {
+  SiteSearchContext,
+  siteSearchTextsOf,
+} from "../../components/store-site/shared/site-search";
+import { siteBlocksOf } from "../../shared/business/store-sites/store-site-blocks";
 
 const NO_CART: ISiteCartApi = {
   count: 0,
@@ -173,15 +178,32 @@ export default function SitePreviewPage() {
         {showsBackdrop && (
           <SiteBackdrop backdrop={backdrop} color={pageView.theme.background} />
         )}
-        <Component
-          site={showsBackdrop ? withBackdropEntrance(pageView, page) : pageView}
-          page={page}
-          builder={builder}
-          store={data.store}
-          products={data.products}
-          mode="preview"
-          cart={NO_CART}
-        />
+        {/* What a search of the site looks through: nothing found leads anywhere here. */}
+        <SiteSearchContext.Provider
+          value={{
+            slug: data.site.slug,
+            products: data.products,
+            pages: sitePagesOf(data.site.pages),
+            blocks: siteBlocksOf(data.site.blocks),
+            texts: siteSearchTextsOf({
+              ...data.site,
+              pages: sitePagesOf(data.site.pages),
+            }),
+            isPreview: true,
+          }}
+        >
+          <Component
+            site={
+              showsBackdrop ? withBackdropEntrance(pageView, page) : pageView
+            }
+            page={page}
+            builder={builder}
+            store={data.store}
+            products={data.products}
+            mode="preview"
+            cart={NO_CART}
+          />
+        </SiteSearchContext.Provider>
         <SiteChatWidget
           slug={data.site.slug}
           chat={data.site.chat}

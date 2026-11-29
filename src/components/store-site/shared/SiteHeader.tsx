@@ -30,6 +30,7 @@ import SiteButton from "./blocks/SiteButton";
 import SiteCartButton from "./SiteCartButton";
 import styles from "./SiteHeader.module.css";
 import SiteMenu from "./SiteMenu";
+import SiteSearch from "./SiteSearch";
 import SiteSignIn from "./SiteSignIn";
 import { getSiteContent } from "./useSiteContent";
 
@@ -65,6 +66,7 @@ const SiteHeader = ({ site, store, cart, page }: Props) => {
     border,
     logoBorder,
     logoShadow,
+    search,
     home,
     color,
     background,
@@ -165,6 +167,10 @@ const SiteHeader = ({ site, store, cart, page }: Props) => {
           />
         )
       );
+    }
+
+    if (token === StoreSitesEnum.HeaderAction.SEARCH) {
+      return search && <SiteSearch search={search} />;
     }
 
     if (token === StoreSitesEnum.HeaderAction.CART) {

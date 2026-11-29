@@ -55,6 +55,11 @@
   pointer-events: auto;
 }
 
+/* A search works in the preview too: what it finds leads nowhere there. */
+.preview [data-site-search] button {
+  pointer-events: auto;
+}
+
 /* The short description of a product, the same letters in every template. */
 .productDescription {
   display: -webkit-box;

@@ -2434,6 +2434,19 @@
         "pin": "Local no mapa",
         "zoomIn": "Aproximar",
         "zoomOut": "Afastar"
+      },
+      "search": {
+        "placeholder": "Buscar no site…",
+        "clear": "Limpar a busca",
+        "close": "Fechar a busca",
+        "hint": "Digite ao menos {count} letras para buscar.",
+        "empty": "Nada encontrado para “{query}”.",
+        "kinds": {
+          "products": "Produtos",
+          "pages": "Páginas",
+          "sections": "No site"
+        },
+        "home": "Início"
       }
     },
     "cart": {
@@ -3894,7 +3907,8 @@
           "TABS": "Menu de abas",
           "CANVAS": "Tela livre",
           "MAP": "Mapa",
-          "FORM": "Formulário"
+          "FORM": "Formulário",
+          "SEARCH": "Busca"
         },
         "hints": {
           "HERO": "A entrada desta página: palavras, fotos, botões, cores e tamanhos próprios.",
@@ -3921,7 +3935,8 @@
           "TABS": "Itens que mostram, um de cada vez, outras seções desta página",
           "CANVAS": "Coloque texto, botões, caixas, imagens, vídeo e linhas em qualquer lugar, um sobre o outro, e redimensione",
           "MAP": "Um mapa com quantos pins você quiser, cada um com nome e algumas palavras",
-          "FORM": "Um formulário seu: os campos, o botão e para onde vão as respostas"
+          "FORM": "Um formulário seu: os campos, o botão e para onde vão as respostas",
+          "SEARCH": "Uma busca em todo o site: produtos, páginas e textos"
         },
         "tabs": {
           "title": "Título acima do menu",
@@ -3979,7 +3994,8 @@
             "VIDEO": "Vídeo",
             "DIVIDER": "Divisor",
             "MAP": "Mapa",
-            "FORM": "Formulário"
+            "FORM": "Formulário",
+            "SEARCH": "Busca"
           },
           "samples": {
             "TEXT": "Seu texto",
@@ -4111,7 +4127,8 @@
         "actions": {
           "BUTTONS": "Seus botões",
           "SIGN_IN": "Entrar",
-          "CART": "Carrinho"
+          "CART": "Carrinho",
+          "SEARCH": "Busca"
         },
         "buttonSize": "Tamanho dos botões",
         "buttonSizeHint": "Vale para os seus botões e o entrar. O tamanho do botão do carrinho fica na aba Sacola.",
@@ -4162,6 +4179,56 @@
             "LUMEN": "Lumen — branco fosco, sombra suave"
           }
         }
+      },
+      "search": {
+        "header": "Busca",
+        "headerShow": "Mostrar uma busca no header",
+        "off": "desligada",
+        "mode": "Como aparece",
+        "modes": {
+          "FIELD": "Campo aberto",
+          "ICON": "Só o ícone"
+        },
+        "placeholder": "Texto do campo vazio",
+        "scope": "Procura em",
+        "scopeHint": "O que o visitante consegue encontrar digitando.",
+        "scopes": {
+          "products": "Produtos",
+          "pages": "Páginas",
+          "sections": "Textos das seções"
+        },
+        "look": "Visual",
+        "size": "Tamanho",
+        "sizes": {
+          "SMALL": "Pequeno",
+          "MEDIUM": "Médio",
+          "LARGE": "Grande"
+        },
+        "width": "Largura",
+        "auto": "Automática",
+        "radius": "Cantos",
+        "pill": "Arredondado (pílula)",
+        "showIcon": "Mostrar o ícone",
+        "icon": "Ícone",
+        "magnifier": "Lupa",
+        "iconPosition": "Lado do ícone",
+        "iconPositions": {
+          "START": "Início",
+          "END": "Fim"
+        },
+        "background": "Fundo",
+        "textColor": "Texto",
+        "iconColor": "Ícone",
+        "borderColor": "Borda",
+        "resultsBackground": "Fundo dos resultados",
+        "borderWidth": "Espessura da borda",
+        "shadow": "Sombra",
+        "shadows": {
+          "NONE": "Nenhuma",
+          "SOFT": "Suave",
+          "STRONG": "Forte"
+        },
+        "hint": "Procura em todo o site: produtos, páginas e textos. No editor os resultados não abrem."
       }
     },
     "footer": {

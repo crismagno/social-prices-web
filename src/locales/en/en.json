@@ -2431,6 +2431,19 @@
         "pin": "Place on the map",
         "zoomIn": "Zoom in",
         "zoomOut": "Zoom out"
+      },
+      "search": {
+        "placeholder": "Search the site…",
+        "clear": "Clear the search",
+        "close": "Close the search",
+        "hint": "Type at least {count} letters to search.",
+        "empty": "Nothing found for “{query}”.",
+        "kinds": {
+          "products": "Products",
+          "pages": "Pages",
+          "sections": "On the site"
+        },
+        "home": "Home"
       }
     },
     "cart": {
@@ -3891,7 +3904,8 @@
           "TABS": "Tabs menu",
           "CANVAS": "Free canvas",
           "MAP": "Map",
-          "FORM": "Form"
+          "FORM": "Form",
+          "SEARCH": "Search"
         },
         "hints": {
           "HERO": "The entrance of this page: its own words, pictures, buttons, colours and sizes.",
@@ -3918,7 +3932,8 @@
           "TABS": "Items that show, one at a time, other sections of this page",
           "CANVAS": "Place text, buttons, boxes, images, video and lines anywhere, one over the other, and resize them",
           "MAP": "A map with as many pins as you want, each with a name and a few words",
-          "FORM": "A form of your own: its fields, its button and where the answers go"
+          "FORM": "A form of your own: its fields, its button and where the answers go",
+          "SEARCH": "A search over the whole site: products, pages and texts"
         },
         "tabs": {
           "title": "Title above the menu",
@@ -3976,7 +3991,8 @@
             "VIDEO": "Video",
             "DIVIDER": "Divider",
             "MAP": "Map",
-            "FORM": "Form"
+            "FORM": "Form",
+            "SEARCH": "Search"
           },
           "samples": {
             "TEXT": "Your text",
@@ -4108,7 +4124,8 @@
         "actions": {
           "BUTTONS": "Your buttons",
           "SIGN_IN": "Sign in",
-          "CART": "Cart"
+          "CART": "Cart",
+          "SEARCH": "Search"
         },
         "buttonSize": "Size of the buttons",
         "buttonSizeHint": "For your buttons and the sign-in. The size of the cart button is set in the Bag tab.",
@@ -4159,6 +4176,56 @@
             "LUMEN": "Lumen — frosted white, soft shadow"
           }
         }
+      },
+      "search": {
+        "header": "Search",
+        "headerShow": "Show a search in the header",
+        "off": "off",
+        "mode": "How it shows",
+        "modes": {
+          "FIELD": "Open field",
+          "ICON": "Icon only"
+        },
+        "placeholder": "Empty field text",
+        "scope": "Looks in",
+        "scopeHint": "What a visitor can find by typing.",
+        "scopes": {
+          "products": "Products",
+          "pages": "Pages",
+          "sections": "Section texts"
+        },
+        "look": "Look",
+        "size": "Size",
+        "sizes": {
+          "SMALL": "Small",
+          "MEDIUM": "Medium",
+          "LARGE": "Large"
+        },
+        "width": "Width",
+        "auto": "Automatic",
+        "radius": "Corners",
+        "pill": "Rounded (pill)",
+        "showIcon": "Show the icon",
+        "icon": "Icon",
+        "magnifier": "Magnifier",
+        "iconPosition": "Icon side",
+        "iconPositions": {
+          "START": "Start",
+          "END": "End"
+        },
+        "background": "Background",
+        "textColor": "Text",
+        "iconColor": "Icon",
+        "borderColor": "Border",
+        "resultsBackground": "Results background",
+        "borderWidth": "Border width",
+        "shadow": "Shadow",
+        "shadows": {
+          "NONE": "None",
+          "SOFT": "Soft",
+          "STRONG": "Strong"
+        },
+        "hint": "Looks through the whole site: products, pages and texts. In the editor results do not open."
       }
     },
     "footer": {

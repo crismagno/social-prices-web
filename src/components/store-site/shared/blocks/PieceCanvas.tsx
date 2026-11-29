@@ -27,6 +27,7 @@ import { IBlockProps } from "./blockTypes";
 import { CanvasBuilderContext, ICanvasBuilder } from "./canvas-builder";
 import styles from "./PieceCanvas.module.css";
 import { MapView } from "./PieceMap";
+import SiteSearch from "../SiteSearch";
 import SiteContactForm from "../SiteContactForm";
 import { FORM_KEY_SEPARATOR } from "../../../../shared/business/store-sites/store-site-contact";
 
@@ -220,6 +221,10 @@ const PieceCanvas = ({ block, context }: IBlockProps) => {
         );
       case Type.DIVIDER:
         return null;
+      case Type.SEARCH:
+        return element.search ? (
+          <SiteSearch search={element.search} isFill />
+        ) : null;
       case Type.MAP:
         return <MapView map={element.map} isFill />;
       case Type.FORM:
