@@ -90,7 +90,7 @@ export default function RecoverPasswordPage() {
   return (
     <div
       className="h-screen w-screen flex flex-col justify-between items-center 
-        bg-gradient-to-r from-blue-100 to-slate-200"
+        bg-gradient-to-r from-blue-100 to-slate-200 dark:from-ink-925 dark:to-ink-850"
     >
       <div />
 

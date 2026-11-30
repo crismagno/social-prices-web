@@ -999,11 +999,11 @@ const SalesTable: React.FC<Props> = ({
           }}
           rowClassName={(sale: ISale) => {
             if (sale.softDelete || includes(SalesEnum.StatusRed, sale.status)) {
-              return "bg-red-50";
+              return "bg-red-50 dark:bg-red-500/10";
             }
 
             if (sale.status === SalesEnum.Status.COMPLETED) {
-              return "bg-green-50";
+              return "bg-green-50 dark:bg-green-500/10";
             }
 
             if (sale.status === SalesEnum.Status.DELIVERY) {

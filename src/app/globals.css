@@ -62,3 +62,76 @@ html.dark .color-black-1,
 html.dark .text-model-1 {
   color: #f3f4f6 !important;
 }
+
+/*
+ * Dark-mode fallback for light Tailwind utilities used without a `dark:` pair.
+ * `:where()` keeps the specificity at a single class, so these win over the
+ * plain utility (this file loads after Tailwind) but lose to any explicit
+ * `dark:` variant on the element. Values follow the `ink` scale in
+ * tailwind.config.js. The public store site never gets `html.dark`.
+ */
+
+/* Tailwind's preflight paints every bare `border` light gray (#e5e7eb).
+   Zero specificity: any explicit border color still wins. */
+:where(html.dark) :where(*, ::before, ::after) {
+  border-color: #252e40; /* ink-800 */
+}
+
+/* Surfaces */
+:where(html.dark) .bg-white {
+  background-color: #1c2434; /* ink-850 */
+}
+:where(html.dark) .bg-gray-50,
+:where(html.dark) .bg-slate-50,
+:where(html.dark) .bg-zinc-50 {
+  background-color: #182030; /* ink-900 */
+}
+:where(html.dark) .bg-gray-100,
+:where(html.dark) .bg-slate-100,
+:where(html.dark) .bg-zinc-100 {
+  background-color: #252e40; /* ink-800 */
+}
+:where(html.dark) .hover\:bg-gray-50:hover,
+:where(html.dark) .hover\:bg-gray-100:hover {
+  background-color: #252e40; /* ink-800 */
+}
+:where(html.dark) .hover\:bg-gray-200:hover {
+  background-color: #343e53; /* ink-700 */
+}
+
+/* Text */
+:where(html.dark) .text-black,
+:where(html.dark) .text-gray-800,
+:where(html.dark) .text-slate-800,
+:where(html.dark) .text-slate-950,
+:where(html.dark) .hover\:text-slate-800:hover {
+  color: #e3e8f2; /* ink-100 */
+}
+:where(html.dark) .text-gray-700,
+:where(html.dark) .text-slate-700 {
+  color: #cbd3e3; /* ink-200 */
+}
+:where(html.dark) .text-gray-600 {
+  color: #a9b4c9; /* ink-300 */
+}
+:where(html.dark) .text-gray-500,
+:where(html.dark) .text-slate-500,
+:where(html.dark) .text-gray-400 {
+  color: #8592ab; /* ink-400 */
+}
+
+/* Borders */
+:where(html.dark) .border-gray-100,
+:where(html.dark) .border-gray-200,
+:where(html.dark) .border-slate-100,
+:where(html.dark) .border-slate-200 {
+  border-color: #252e40; /* ink-800 */
+}
+:where(html.dark) .border-gray-300,
+:where(html.dark) .border-slate-300,
+:where(html.dark) .hover\:border-gray-400:hover {
+  border-color: #343e53; /* ink-700 */
+}
+:where(html.dark) .border-black\/10 {
+  border-color: rgba(255, 255, 255, 0.08);
+}

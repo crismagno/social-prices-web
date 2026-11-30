@@ -45,6 +45,8 @@ export const EmployeeProfileButton: React.FC<Props> = ({ isCollapsed }) => {
         className={`flex items-center rounded-full border shadow-sm cursor-pointer
         bg-gradient-to-tr from-white to-slate-100 text-slate-950
         hover:from-slate-100 hover:to-slate-200
+        dark:from-ink-800 dark:to-ink-850 dark:text-ink-100
+        dark:hover:from-ink-700 dark:hover:to-ink-800
         ${isCollapsed ? "justify-center p-1" : "py-1 pl-1 pr-5 w-full"}`}
         onClick={() =>
           isCustomer

@@ -197,3 +197,38 @@
 .row:active {
   cursor: grabbing;
 }
+
+/* Dark mode (ink scale, see tailwind.config.js) */
+:global(html.dark) .tile {
+  border-color: #343e53;
+  background: #1c2434;
+  color: #e3e8f2;
+}
+
+:global(html.dark) .tile:hover:not(:disabled) {
+  border-color: #4f6bff;
+}
+
+:global(html.dark) .tile:disabled {
+  background: #182030;
+}
+
+:global(html.dark) .tileIcon {
+  background: rgba(79, 107, 255, 0.18);
+  color: #8ea0ff;
+}
+
+:global(html.dark) .row {
+  background: #182030;
+  color: #e3e8f2;
+}
+
+:global(html.dark) .row:hover,
+:global(html.dark) .row[data-selected] {
+  background: rgba(79, 107, 255, 0.16);
+}
+
+:global(html.dark) .rowHandle,
+:global(html.dark) .rowIndex {
+  color: #64718b;
+}

@@ -990,7 +990,8 @@ export const FastSaleDrawer: React.FC<Props> = ({
         loading={isSubmitting}
         disabled={isSubmitting || !canSubmit}
         className="font-bold shadow-lg !bg-green-600 hover:!bg-green-700
-          disabled:!bg-gray-200 disabled:!text-gray-400 disabled:!shadow-none"
+          disabled:!bg-gray-200 disabled:!text-gray-400 disabled:!shadow-none
+          dark:disabled:!bg-ink-800 dark:disabled:!text-ink-500 dark:disabled:!border-ink-700"
         onClick={handleSubmit}
       >
         {t("sales.createSaleBtn")}

@@ -107,7 +107,7 @@ export const SelectedProductsList: React.FC<Props> = ({
 
             <Row
               gutter={[2, 2]}
-              className="p-1 px-2 bg-zinc-50 text-black font-semibold"
+              className="p-1 px-2 bg-zinc-50 text-black font-semibold dark:bg-ink-900 dark:text-ink-100"
             >
               <Col xs={1}>
                 <Tooltip title={t("sales.markProductAsCompleted")}>
@@ -153,12 +153,12 @@ export const SelectedProductsList: React.FC<Props> = ({
 
                 const total: number = quantity * price;
 
-                let rowBackgroundColor: string = "bg-white";
+                let rowBackgroundColor: string = "bg-white dark:bg-transparent";
 
                 if (!saleStoreProduct.isValid) {
-                  rowBackgroundColor = "bg-red-100";
+                  rowBackgroundColor = "bg-red-100 dark:bg-red-500/15";
                 } else if (saleStoreProduct.isCompleted) {
-                  rowBackgroundColor = "bg-green-100";
+                  rowBackgroundColor = "bg-green-100 dark:bg-green-500/15";
                 }
 
                 return (
@@ -318,7 +318,7 @@ export const SelectedProductsList: React.FC<Props> = ({
       {/* Summary totals */}
       <div className="mt-5">
         {/* Subtotal */}
-        <Row className="p-2 px-4 bg-zinc-100 text-black font-bold">
+        <Row className="p-2 px-4 bg-zinc-100 text-black font-bold dark:bg-ink-900 dark:text-ink-100">
           <Col xs={4}>{t("common.subtotal")}:</Col>
 
           <Col xs={17} className="text-end">
@@ -411,7 +411,7 @@ export const SelectedProductsList: React.FC<Props> = ({
         </Row>
 
         {/* Total Discount */}
-        <Row className="p-2 px-4 bg-zinc-100 text-black font-bold">
+        <Row className="p-2 px-4 bg-zinc-100 text-black font-bold dark:bg-ink-900 dark:text-ink-100">
           <Col xs={5}>{t("sales.subtotalAfterDiscount")}</Col>
 
           <Col xs={16} className="text-end">
@@ -586,7 +586,7 @@ export const SelectedProductsList: React.FC<Props> = ({
         </Row>
 
         {/* Total */}
-        <Row className="p-2 px-4 bg-emerald-50 text-black font-bold">
+        <Row className="p-2 px-4 bg-emerald-50 text-black font-bold dark:bg-emerald-950/60 dark:text-emerald-300">
           <Col xs={5}>{t("common.total")}:</Col>
 
           <Col xs={8} className="text-end">

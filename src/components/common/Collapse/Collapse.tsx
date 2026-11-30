@@ -28,7 +28,7 @@ const Collapse: React.FC<Props> = ({
   return (
     <div className={`my-1 ${className}`}>
       <div
-        className={`flex items-center cursor-pointer px-3 py-2 border bg-slate-50 ${
+        className={`flex items-center cursor-pointer px-3 py-2 border bg-slate-50 dark:bg-ink-900 ${
           isCollapsed ? "rounded-lg" : "rounded-t-lg"
         } transition-all ${headerClassName}`}
         onClick={() => setIsCollapsed(!isCollapsed)}

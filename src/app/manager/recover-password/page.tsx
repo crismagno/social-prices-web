@@ -89,7 +89,7 @@ export default function ManagerRecoverPasswordPage() {
     <form
       onSubmit={isCodeSent ? handleRecoverPassword : handleSendCode}
       className="h-screen w-screen flex flex-col justify-center items-center
-        bg-gradient-to-r from-slate-200 to-blue-100"
+        bg-gradient-to-r from-slate-200 to-blue-100 dark:from-ink-925 dark:to-ink-850"
     >
       <div className="flex flex-col w-11/12 md:w-1/2 lg:w-1/3 p-8 bg-white rounded-lg shadow-2xl">
         <div className="w-full flex justify-center">

@@ -2065,7 +2065,8 @@ export default function CreateSalePage() {
                   size="large"
                   disabled={!isEnableCreateSale}
                   className="font-bold shadow-lg !bg-green-600 hover:!bg-green-700
-                    disabled:!bg-gray-200 disabled:!text-gray-400 disabled:!shadow-none w-full mt-2"
+                    disabled:!bg-gray-200 disabled:!text-gray-400 disabled:!shadow-none
+                    dark:disabled:!bg-ink-800 dark:disabled:!text-ink-500 dark:disabled:!border-ink-700 w-full mt-2"
                   onClick={() => callHandleSubmit(true)}
                   loading={isSubmitting}
                   icon={<CheckCircleOutlined />}

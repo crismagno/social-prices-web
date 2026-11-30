@@ -103,12 +103,12 @@ export const SaleStoresProducts: React.FC<Props> = ({ sale }) => {
 
             const total: number = quantity * price;
 
-            let rowBackgroundColor: string = "bg-white";
+            let rowBackgroundColor: string = "bg-white dark:bg-transparent";
 
             if (!saleStoreProduct.isValid) {
-              rowBackgroundColor = "bg-red-100";
+              rowBackgroundColor = "bg-red-100 dark:bg-red-500/15";
             } else if (saleStoreProduct.isCompleted) {
-              rowBackgroundColor = "bg-green-100";
+              rowBackgroundColor = "bg-green-100 dark:bg-green-500/15";
             }
 
             return (

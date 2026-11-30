@@ -67,7 +67,7 @@ export default function ValidateSignInEmployeeCodePage() {
     <form
       onSubmit={handleValidateSignInCode}
       className="h-screen w-screen flex flex-col justify-between items-center 
-        bg-gradient-to-r from-green-100 to-slate-200"
+        bg-gradient-to-r from-green-100 to-slate-200 dark:from-ink-925 dark:to-ink-850"
     >
       <div />
 

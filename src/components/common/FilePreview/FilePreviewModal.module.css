@@ -62,3 +62,9 @@
   font-size: 56px;
   color: #4f6bff;
 }
+
+/* Dark mode: a dim checkered floor (ink scale) instead of a bright one. */
+:global(html.dark) .area {
+  background:
+    repeating-conic-gradient(#232c3e 0% 25%, #1c2434 0% 50%) 0 0 / 20px 20px;
+}
