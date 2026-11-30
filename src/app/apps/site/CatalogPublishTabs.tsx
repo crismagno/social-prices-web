@@ -283,7 +283,7 @@ export const ProductsTab = ({ editor }: Omit<Props, "storeId">) => {
                 {product ? (
                   <>
                     <span
-                      className="w-8 h-8 shrink-0 rounded-md bg-gray-100 dark:bg-gray-800 bg-center bg-cover"
+                      className="w-8 h-8 shrink-0 rounded-md bg-gray-100 dark:bg-ink-800 bg-center bg-cover"
                       style={
                         product.mainUrl
                           ? {

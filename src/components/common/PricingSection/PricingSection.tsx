@@ -82,7 +82,7 @@ export const PricingSection: React.FC<Props> = ({
 
   return (
     <ContainerTitle title={t("pricing.title")} className={className}>
-      <p className="mt-2 mb-0 text-sm text-gray-500 dark:text-gray-400">
+      <p className="mt-2 mb-0 text-sm text-gray-500 dark:text-ink-400">
         {t("pricing.description")}
       </p>
 
@@ -122,16 +122,16 @@ export const PricingSection: React.FC<Props> = ({
       )}
 
       {pricing.cost === null ? (
-        <p className="mt-4 mb-0 text-sm text-gray-500 dark:text-gray-400">
+        <p className="mt-4 mb-0 text-sm text-gray-500 dark:text-ink-400">
           {t("pricing.informCost")}
         </p>
       ) : (
         <div
           className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-xl
-            border p-4 border-gray-200 dark:border-gray-700"
+            border p-4 border-gray-200 dark:border-ink-800"
         >
           <div className="flex flex-col">
-            <span className="text-xs text-gray-500 dark:text-gray-400">
+            <span className="text-xs text-gray-500 dark:text-ink-400">
               {t("pricing.suggestedPrice")}
             </span>
 
@@ -155,7 +155,7 @@ export const PricingSection: React.FC<Props> = ({
 
           {result.currentProfit !== null && (
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500 dark:text-gray-400">
+              <span className="text-xs text-gray-500 dark:text-ink-400">
                 {t("pricing.withCurrentPrice")} (
                 {formatToMoneyDecimal(currentPrice ?? 0)})
               </span>

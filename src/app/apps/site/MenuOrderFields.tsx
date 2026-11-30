@@ -140,7 +140,7 @@ const MenuOrderFields = ({ editor }: Props) => {
         {order.map((key: string, index: number) => (
           <div
             key={key}
-            className="flex items-center gap-2 rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-1.5"
+            className="flex items-center gap-2 rounded-lg border border-gray-200 dark:border-ink-800 px-3 py-1.5"
             {...drag.itemProps(index)}
           >
             <HolderOutlined className="opacity-50" />

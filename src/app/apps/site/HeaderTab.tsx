@@ -239,7 +239,7 @@ const HeaderTab = ({ editor, storeId, storeName }: Props) => {
           {header.order.map((part: StoreSitesEnum.HeaderPart, slot: number) => (
             <div
               key={part}
-              className="flex items-center gap-2 rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-1.5"
+              className="flex items-center gap-2 rounded-lg border border-gray-200 dark:border-ink-800 px-3 py-1.5"
               {...drag.itemProps(slot)}
             >
               <HolderOutlined className="opacity-50" />
@@ -718,7 +718,7 @@ const HeaderTab = ({ editor, storeId, storeName }: Props) => {
           {header.actionsOrder.map((action: string, at: number) => (
             <div
               key={action}
-              className="flex items-center gap-2 rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-1.5"
+              className="flex items-center gap-2 rounded-lg border border-gray-200 dark:border-ink-800 px-3 py-1.5"
               {...actionsDrag.itemProps(at)}
             >
               <HolderOutlined className="opacity-50" />

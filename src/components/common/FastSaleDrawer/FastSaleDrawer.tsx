@@ -155,7 +155,7 @@ const Section: React.FC<{
 }> = ({ title, extra, children }) => (
   <section
     className="flex flex-col gap-2 rounded-lg border border-gray-200 p-3
-      dark:border-gray-700"
+      dark:border-ink-800"
   >
     <div className="flex items-center justify-between gap-3">
       <h4 className="text-xs font-semibold uppercase tracking-wide text-gray-500">
@@ -621,7 +621,7 @@ export const FastSaleDrawer: React.FC<Props> = ({
               <div
                 key={`${item.productItemId}-${index}`}
                 className="flex items-center gap-2 py-1 border-b border-gray-100
-                dark:border-gray-700"
+                dark:border-ink-800"
               >
                 <Image
                   width={32}
@@ -700,7 +700,7 @@ export const FastSaleDrawer: React.FC<Props> = ({
         }
       >
         {!isNewCustomer && customer && (
-          <div className="flex items-center gap-3 rounded-md bg-gray-50 p-2 dark:bg-slate-800">
+          <div className="flex items-center gap-3 rounded-md bg-gray-50 p-2 dark:bg-ink-800">
             <Avatar
               size={44}
               src={

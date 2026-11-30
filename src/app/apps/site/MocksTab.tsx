@@ -157,7 +157,7 @@ const MocksTab = ({ editor, storeId }: Props) => {
   return (
     <div className="flex flex-col gap-4">
       {/* How many are kept, against how many the account may keep. */}
-      <div className="rounded-lg border border-gray-200 dark:border-gray-700 p-3">
+      <div className="rounded-lg border border-gray-200 dark:border-ink-800 p-3">
         <div className="flex items-center justify-between text-sm">
           <span className="font-semibold">
             {t("storeSite.editor.mocks.usage")}
@@ -223,7 +223,7 @@ const MocksTab = ({ editor, storeId }: Props) => {
             return (
               <div
                 key={mock._id}
-                className="rounded-lg border border-gray-200 dark:border-gray-700 p-3"
+                className="rounded-lg border border-gray-200 dark:border-ink-800 p-3"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">

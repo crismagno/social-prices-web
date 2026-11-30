@@ -19,11 +19,11 @@ export const ChartPanel: React.FC<Props> = ({
 }) => (
   <div
     className={`h-full rounded-xl border p-4
-      border-gray-200 dark:border-gray-700 ${className}`}
+      border-gray-200 dark:border-ink-800 ${className}`}
   >
     <div className="flex items-start justify-between gap-3">
       <div className="min-w-0">
-        <div className="text-sm truncate text-gray-500 dark:text-gray-400">
+        <div className="text-sm truncate text-gray-500 dark:text-ink-400">
           {title}
         </div>
 

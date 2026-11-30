@@ -214,7 +214,7 @@ const EditorPanel = ({
       }}
     >
       {/* Which store, and where its site stands. */}
-      <div className="px-4 pt-4 pb-3 border-b border-gray-200 dark:border-gray-700">
+      <div className="px-4 pt-4 pb-3 border-b border-gray-200 dark:border-ink-800">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <div className="text-xs uppercase tracking-wide opacity-60">
@@ -275,7 +275,7 @@ const EditorPanel = ({
       <div
         role="tablist"
         aria-label={t("storeSite.editor.title")}
-        className="flex overflow-x-auto border-b border-gray-200 dark:border-gray-700"
+        className="flex overflow-x-auto border-b border-gray-200 dark:border-ink-800"
       >
         {TABS.map(({ key, icon, isGroupStart }) => {
           const isActive: boolean = key === tab;
@@ -291,12 +291,12 @@ const EditorPanel = ({
               onClick={() => setTab(key)}
               className={`flex-1 min-w-[58px] flex flex-col items-center gap-1 py-2.5 px-0.5 text-[11px] leading-none border-b-2 transition-colors ${
                 isGroupStart
-                  ? "border-l border-l-gray-200 dark:border-l-gray-700"
+                  ? "border-l border-l-gray-200 dark:border-l-ink-800"
                   : ""
               } ${
                 isActive
                   ? "border-blue-500 text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40"
-                  : "border-transparent opacity-70 hover:opacity-100 hover:bg-gray-50 dark:hover:bg-gray-800"
+                  : "border-transparent opacity-70 hover:opacity-100 hover:bg-gray-50 dark:hover:bg-ink-800"
               }`}
             >
               <Badge dot={problems[key]} offset={[4, -2]}>
@@ -323,7 +323,7 @@ const EditorPanel = ({
       </div>
 
       {/* Saving, always within reach. */}
-      <div className="px-4 py-3 border-t border-gray-200 dark:border-gray-700">
+      <div className="px-4 py-3 border-t border-gray-200 dark:border-ink-800">
         {/* A mock was opened over what the editor had: the way back stays in
             sight, whatever tab is open, until the owner keeps the mock. */}
         {editor.openedMockName && (

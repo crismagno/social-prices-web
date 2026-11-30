@@ -145,7 +145,7 @@ const SitePreview = ({ data, onBuilderAction }: Props) => {
       </div>
       <div
         ref={holderRef}
-        className="relative rounded-lg border overflow-hidden bg-gray-100 dark:bg-gray-800"
+        className="relative rounded-lg border overflow-hidden bg-gray-100 dark:bg-ink-800"
         style={{ height: paneHeight }}
       >
         <iframe

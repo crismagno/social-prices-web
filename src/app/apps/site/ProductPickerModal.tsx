@@ -181,11 +181,11 @@ const ProductPickerModal = ({
                 className={`relative flex flex-col text-left rounded-xl border-2 overflow-hidden transition-all ${
                   isOn
                     ? "border-blue-500 shadow-md"
-                    : "border-gray-200 dark:border-gray-700 hover:border-blue-300"
+                    : "border-gray-200 dark:border-ink-800 hover:border-blue-300"
                 } ${isLocked ? "opacity-40 cursor-not-allowed" : "cursor-pointer"}`}
               >
                 <span
-                  className="block aspect-square w-full bg-gray-100 dark:bg-gray-800 bg-center bg-cover"
+                  className="block aspect-square w-full bg-gray-100 dark:bg-ink-800 bg-center bg-cover"
                   style={
                     product.mainUrl
                       ? {

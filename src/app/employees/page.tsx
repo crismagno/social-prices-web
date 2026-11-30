@@ -186,13 +186,13 @@ export default function EmployeesPage() {
                     <span>{name}</span>
 
                     {employee.username && (
-                      <small className="italic text-gray-400 dark:text-gray-500">
+                      <small className="italic text-gray-400 dark:text-ink-500">
                         {employee.username}
                       </small>
                     )}
 
                     {identifiers.length > 0 && (
-                      <span className="text-[11px] leading-tight italic text-gray-400 dark:text-gray-500">
+                      <span className="text-[11px] leading-tight italic text-gray-400 dark:text-ink-500">
                         {identifiers.map((identifier, index) => (
                           <Fragment key={identifier.label}>
                             {index > 0 && " | "}

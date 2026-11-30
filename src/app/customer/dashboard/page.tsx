@@ -185,7 +185,7 @@ export default function CustomerDashboardPage() {
             <Col key={tile.key} xs={24} md={8}>
               <div
                 className="h-full rounded-xl border p-4
-                  bg-white border-gray-200 dark:bg-gray-800 dark:border-gray-700"
+                  bg-white border-gray-200 dark:bg-ink-800 dark:border-ink-800"
               >
                 <div className="flex items-center gap-3">
                   <span
@@ -195,7 +195,7 @@ export default function CustomerDashboardPage() {
                     {tile.icon}
                   </span>
 
-                  <span className="text-sm truncate text-gray-500 dark:text-gray-400">
+                  <span className="text-sm truncate text-gray-500 dark:text-ink-400">
                     {tile.label}
                   </span>
                 </div>
@@ -223,11 +223,11 @@ export default function CustomerDashboardPage() {
 
         <div
           className="mt-3 rounded-xl border overflow-hidden
-            bg-white border-gray-200 dark:bg-gray-800 dark:border-gray-700"
+            bg-white border-gray-200 dark:bg-ink-800 dark:border-ink-800"
         >
           <div
             className="flex items-center justify-between gap-3 px-5 py-4
-              border-b border-gray-100 dark:border-gray-700"
+              border-b border-gray-100 dark:border-ink-800"
           >
             <h3 className="m-0 text-base font-semibold text-slate-800 dark:text-white">
               {t("customerPortal.lastPurchases")}
@@ -256,7 +256,7 @@ export default function CustomerDashboardPage() {
               <Empty
                 description={
                   <>
-                    <span className="block text-slate-700 dark:text-gray-200">
+                    <span className="block text-slate-700 dark:text-ink-200">
                       {t("customerPortal.noPurchases")}
                     </span>
 
@@ -278,7 +278,7 @@ export default function CustomerDashboardPage() {
                   <li
                     key={sale._id}
                     className="border-b last:border-b-0
-                      border-gray-100 dark:border-gray-700"
+                      border-gray-100 dark:border-ink-800"
                   >
                     <Link
                       href={Urls.CUSTOMER_PURCHASE.replace(":saleId", sale._id)}
@@ -287,7 +287,7 @@ export default function CustomerDashboardPage() {
                       }`}
                       className="group flex flex-wrap items-center gap-x-4 gap-y-2
                         px-5 py-3 transition-colors
-                        hover:bg-gray-50 dark:hover:bg-gray-700/40"
+                        hover:bg-gray-50 dark:hover:bg-ink-700/40"
                     >
                       <Avatar.Group
                         max={{ count: MAX_PRODUCT_THUMBS }}
@@ -304,7 +304,7 @@ export default function CustomerDashboardPage() {
                             src={image}
                             shape="square"
                             size={40}
-                            className="bg-gray-100 dark:bg-gray-700"
+                            className="bg-gray-100 dark:bg-ink-700"
                           />
                         ))}
                       </Avatar.Group>

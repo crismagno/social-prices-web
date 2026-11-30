@@ -157,7 +157,7 @@ export default function CustomerNotesTab({ customerId, customerName }: Props) {
                 <div className="flex flex-col">
                   <span>{title}</span>
 
-                  <span className="text-[11px] leading-tight italic text-gray-400 dark:text-gray-500 truncate max-w-xs">
+                  <span className="text-[11px] leading-tight italic text-gray-400 dark:text-ink-500 truncate max-w-xs">
                     {richTextToPlain(note.text)}
                   </span>
                 </div>

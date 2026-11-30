@@ -81,12 +81,12 @@ export const SalesBalanceStatistic: React.FC<Props> = ({
       : Urls.PRODUCT.replace(":productId", productId);
 
   const statClassName: string = `flex flex-col rounded-lg px-3 py-2
-    bg-gray-50 dark:bg-gray-700/40`;
+    bg-gray-50 dark:bg-ink-700/40`;
 
   return (
     <div
       className={`flex flex-col h-full rounded-xl border p-4
-        border-gray-200 dark:border-gray-700 ${className}`}
+        border-gray-200 dark:border-ink-800 ${className}`}
     >
       <div className="flex items-center gap-3">
         {icon && (
@@ -99,7 +99,7 @@ export const SalesBalanceStatistic: React.FC<Props> = ({
         )}
 
         {title && (
-          <span className="text-sm truncate text-gray-500 dark:text-gray-400">
+          <span className="text-sm truncate text-gray-500 dark:text-ink-400">
             {title}
           </span>
         )}
@@ -114,7 +114,7 @@ export const SalesBalanceStatistic: React.FC<Props> = ({
 
       <div className="mt-3 grid grid-cols-2 gap-2">
         <div className={statClassName}>
-          <span className="text-xs truncate text-gray-500 dark:text-gray-400">
+          <span className="text-xs truncate text-gray-500 dark:text-ink-400">
             {t("sales.salesQuantity")}
           </span>
 
@@ -124,7 +124,7 @@ export const SalesBalanceStatistic: React.FC<Props> = ({
         </div>
 
         <div className={statClassName}>
-          <span className="text-xs truncate text-gray-500 dark:text-gray-400">
+          <span className="text-xs truncate text-gray-500 dark:text-ink-400">
             {t("sales.productQty")}
           </span>
 
@@ -136,7 +136,7 @@ export const SalesBalanceStatistic: React.FC<Props> = ({
 
       <div
         className="mt-3 pt-3 pb-1 flex gap-2 overflow-x-auto
-          border-t border-gray-100 dark:border-gray-700"
+          border-t border-gray-100 dark:border-ink-800"
       >
         {productsBalance.length ? (
           productsBalance.map(
@@ -157,7 +157,7 @@ export const SalesBalanceStatistic: React.FC<Props> = ({
                 <div
                   key={`${productId}-${productItemId ?? index}`}
                   className="flex items-center gap-2 shrink-0 w-56 rounded-lg p-2
-                    bg-gray-50 dark:bg-gray-700/40"
+                    bg-gray-50 dark:bg-ink-700/40"
                 >
                   <ImageOrDefault
                     src={
@@ -178,7 +178,7 @@ export const SalesBalanceStatistic: React.FC<Props> = ({
                       {name}
                     </Link>
 
-                    <span className="text-xs truncate text-gray-500 dark:text-gray-400">
+                    <span className="text-xs truncate text-gray-500 dark:text-ink-400">
                       {formatToMoneyDecimal(productBalance.total ?? 0)} ·{" "}
                       {t("common.qty")}: {productBalance.quantity ?? 0}
                     </span>

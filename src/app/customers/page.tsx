@@ -199,7 +199,7 @@ export default function CustomersPage() {
                     <span>{name || "-"}</span>
 
                     {identifiers.length > 0 && (
-                      <span className="text-[11px] leading-tight italic text-gray-400 dark:text-gray-500">
+                      <span className="text-[11px] leading-tight italic text-gray-400 dark:text-ink-500">
                         {identifiers.map((identifier, index) => (
                           <Fragment key={identifier.label}>
                             {index > 0 && " | "}

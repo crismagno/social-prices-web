@@ -427,7 +427,7 @@ const FooterTab = ({ editor, storeId }: Props) => {
                   className={`rounded-lg border ${
                     isInvalid
                       ? "border-red-400"
-                      : "border-gray-200 dark:border-gray-700"
+                      : "border-gray-200 dark:border-ink-800"
                   }`}
                 >
                   {/* The closed row: drag it to another place, click to open. */}
@@ -498,7 +498,7 @@ const FooterTab = ({ editor, storeId }: Props) => {
                   </div>
 
                   {isOpen && (
-                    <div className="px-3 pb-1 pt-2 border-t border-gray-200 dark:border-gray-700">
+                    <div className="px-3 pb-1 pt-2 border-t border-gray-200 dark:border-ink-800">
                       <Form.Item
                         label={t("storeSite.editor.footer.sections.linkIn")}
                       >

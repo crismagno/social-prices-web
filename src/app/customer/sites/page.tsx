@@ -78,7 +78,7 @@ export default function CustomerSitesPage() {
         styles={{ body: { padding: 0 } }}
       >
         {/* The top of the card: what this is, how many there are, the search. */}
-        <div className="flex flex-wrap items-center gap-4 bg-gradient-to-r from-blue-50 via-indigo-50 to-white px-6 py-6 dark:from-gray-800 dark:via-gray-800 dark:to-gray-900 sm:px-8">
+        <div className="flex flex-wrap items-center gap-4 bg-gradient-to-r from-blue-50 via-indigo-50 to-white px-6 py-6 dark:from-ink-800 dark:via-ink-800 dark:to-ink-900 sm:px-8">
           <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-blue-600 text-2xl text-white shadow-lg shadow-blue-600/30">
             <ShopOutlined />
           </span>
@@ -86,7 +86,7 @@ export default function CustomerSitesPage() {
           <div className="min-w-0 flex-1">
             <h2 className="m-0 text-xl font-semibold">{t(`${KEY}.heading`)}</h2>
 
-            <p className="m-0 text-sm text-gray-500 dark:text-gray-400">
+            <p className="m-0 text-sm text-gray-500 dark:text-ink-400">
               {sites === null
                 ? t(`${KEY}.subtitle`)
                 : t(`${KEY}.count`).replace("{count}", String(sites.length))}
@@ -120,7 +120,7 @@ export default function CustomerSitesPage() {
                     href={sitePagePath(site.slug)}
                     target="_blank"
                     rel="noopener"
-                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white text-inherit no-underline shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl dark:border-gray-700 dark:bg-gray-800"
+                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white text-inherit no-underline shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl dark:border-ink-800 dark:bg-ink-800"
                   >
                     {/* Clipped here: the picture grows under the pointer, not over the words. */}
                     <div className="h-40 shrink-0 overflow-hidden">
@@ -140,7 +140,7 @@ export default function CustomerSitesPage() {
                       <div className="flex items-center gap-3">
                         <Avatar
                           size={44}
-                          className="shrink-0 -mt-10 border-2 border-white shadow dark:border-gray-900"
+                          className="shrink-0 -mt-10 border-2 border-white shadow dark:border-ink-900"
                           style={{ backgroundColor: site.color ?? undefined }}
                           src={site.logo ? getImageUrl(site.logo) : undefined}
                           icon={<ShopOutlined />}
@@ -160,7 +160,7 @@ export default function CustomerSitesPage() {
                       )}
 
                       {site.subtitle && (
-                        <span className="line-clamp-2 text-sm text-gray-500 dark:text-gray-400">
+                        <span className="line-clamp-2 text-sm text-gray-500 dark:text-ink-400">
                           {site.subtitle}
                         </span>
                       )}

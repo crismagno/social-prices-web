@@ -29,7 +29,7 @@ export const LanguageSelector: React.FC = () => {
 
   return (
     <div className="flex flex-col">
-      <label className="mb-2 font-medium text-gray-700 dark:text-gray-300">
+      <label className="mb-2 font-medium text-gray-700 dark:text-ink-300">
         <GlobalOutlined className="mr-2" />
         {t("settings.language")}
       </label>

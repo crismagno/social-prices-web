@@ -115,12 +115,12 @@ export default function SalePage() {
         <Col xs={24}>
           <Card
             size="small"
-            className="w-full bg-white dark:bg-gray-800 border-l-4 border-l-indigo-500 shadow-sm"
+            className="w-full bg-white dark:bg-ink-800 border-l-4 border-l-indigo-500 shadow-sm"
           >
             <div className="flex justify-between w-full items-center">
               <div className="flex items-center gap-3">
                 <ShoppingCartOutlined className="text-indigo-500 text-xl" />
-                <span className="text-base font-medium text-gray-500 dark:text-gray-400">
+                <span className="text-base font-medium text-gray-500 dark:text-ink-400">
                   {t("sales.saleNumberLabel")}
                 </span>
                 {sale?.number ? (

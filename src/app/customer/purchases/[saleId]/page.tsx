@@ -142,12 +142,12 @@ export default function CustomerPurchasePage() {
         <Col xs={24}>
           <Card
             size="small"
-            className="w-full bg-white dark:bg-gray-800 border-l-4 border-l-indigo-500 shadow-sm"
+            className="w-full bg-white dark:bg-ink-800 border-l-4 border-l-indigo-500 shadow-sm"
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <ShoppingCartOutlined className="text-indigo-500 text-xl" />
-                <span className="text-base font-medium text-gray-500 dark:text-gray-400">
+                <span className="text-base font-medium text-gray-500 dark:text-ink-400">
                   {t("sales.saleNumberLabel")}
                 </span>
                 <span className="bg-indigo-500 text-white font-bold text-lg px-4 py-0.5 rounded-full shadow-sm">

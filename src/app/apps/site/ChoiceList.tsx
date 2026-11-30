@@ -42,7 +42,7 @@ const ChoiceList = <T extends string>({
             className={`flex items-start gap-2 rounded-lg border px-3 py-2 cursor-pointer transition-colors ${
               isOn
                 ? "border-blue-500 bg-blue-50 dark:bg-blue-950/40"
-                : "border-gray-200 dark:border-gray-700 hover:border-blue-300"
+                : "border-gray-200 dark:border-ink-800 hover:border-blue-300"
             }`}
           >
             <Radio value={option.value} className="mt-0.5" />

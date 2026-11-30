@@ -12,12 +12,12 @@ const Title: React.FC<Props> = ({ subtitle, title, hasBackButton }) => {
   return (
     <div className="flex justify-between items-end">
       <div>
-        <h1 className="font-black text-3xl text-gray-800 dark:text-gray-100 mb-1">
+        <h1 className="font-black text-3xl text-gray-800 dark:text-ink-100 mb-1">
           {title}
         </h1>
 
         {subtitle && (
-          <h2 className="font-light text-sm text-gray-600 dark:text-gray-200">
+          <h2 className="font-light text-sm text-gray-600 dark:text-ink-200">
             {subtitle}
           </h2>
         )}

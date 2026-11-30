@@ -221,7 +221,7 @@ export default function TransactionsPage() {
                   <span>{name}</span>
 
                   {transaction.note && (
-                    <span className="text-[11px] leading-tight italic text-gray-400 dark:text-gray-500">
+                    <span className="text-[11px] leading-tight italic text-gray-400 dark:text-ink-500">
                       {transaction.note}
                     </span>
                   )}

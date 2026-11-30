@@ -1352,12 +1352,12 @@ export default function CreateSalePage() {
         <Col xs={24}>
           <Card
             size="small"
-            className="w-full bg-white dark:bg-gray-800 border-l-4 border-l-indigo-500 shadow-sm"
+            className="w-full bg-white dark:bg-ink-800 border-l-4 border-l-indigo-500 shadow-sm"
           >
             <div className="flex justify-between w-full items-center">
               <div className="flex items-center gap-3">
                 <ShoppingCartOutlined className="text-indigo-500 text-xl" />
-                <span className="text-base font-medium text-gray-500 dark:text-gray-400">
+                <span className="text-base font-medium text-gray-500 dark:text-ink-400">
                   {t("sales.saleNumberLabel")}
                 </span>
                 {saleById?.number ? (
@@ -1365,7 +1365,7 @@ export default function CreateSalePage() {
                     #{saleById?.number}
                   </span>
                 ) : (
-                  <span className="bg-white dark:bg-gray-700 text-gray-400 dark:text-gray-500 font-medium text-sm px-3 py-0.5 rounded-full border border-dashed border-gray-300 dark:border-gray-600">
+                  <span className="bg-white dark:bg-ink-700 text-gray-400 dark:text-ink-500 font-medium text-sm px-3 py-0.5 rounded-full border border-dashed border-gray-300 dark:border-ink-700">
                     {isEditMode ? "—" : t("sales.newSale")}
                   </span>
                 )}
@@ -1779,7 +1779,7 @@ export default function CreateSalePage() {
             }
             extra={
               <div className="flex items-center">
-                <label className="mr-2 text-gray-600 dark:text-gray-300 font-normal">
+                <label className="mr-2 text-gray-600 dark:text-ink-300 font-normal">
                   {t("stores.selectStores")}
                 </label>
                 <SelectCustomAntd

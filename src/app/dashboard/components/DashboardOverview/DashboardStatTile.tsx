@@ -59,12 +59,12 @@ export const DashboardStatTile: React.FC<Props> = ({
 
   const createButtonClassName: string = `flex items-center justify-center
     w-8 h-8 rounded-full border transition-colors
-    border-gray-200 dark:border-gray-600`;
+    border-gray-200 dark:border-ink-700`;
 
   return (
     <div
       className="group relative h-full rounded-xl border p-4
-        bg-white border-gray-200 dark:bg-gray-800 dark:border-gray-700
+        bg-white border-gray-200 dark:bg-ink-800 dark:border-ink-800
         transition-all duration-200
         hover:-translate-y-0.5 hover:shadow-md hover:border-blue-300
         dark:hover:border-blue-500"
@@ -82,7 +82,7 @@ export const DashboardStatTile: React.FC<Props> = ({
             {icon}
           </span>
 
-          <span className="text-sm truncate text-gray-500 dark:text-gray-400">
+          <span className="text-sm truncate text-gray-500 dark:text-ink-400">
             {label}
           </span>
         </div>
@@ -105,7 +105,7 @@ export const DashboardStatTile: React.FC<Props> = ({
                 tabular-nums ${
                   pending.count > 0
                     ? "bg-orange-100 text-orange-700 dark:bg-orange-500/15 dark:text-orange-300"
-                    : "bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-400"
+                    : "bg-gray-100 text-gray-500 dark:bg-ink-700 dark:text-ink-400"
                 }`}
             >
               {pending.count} {pending.label}
@@ -119,7 +119,7 @@ export const DashboardStatTile: React.FC<Props> = ({
               <div className="flex items-center gap-2">
                 <div
                   className="flex-1 h-1.5 rounded-full overflow-hidden
-                    bg-gray-100 dark:bg-gray-700"
+                    bg-gray-100 dark:bg-ink-700"
                 >
                   <div
                     className={`h-full rounded-full ${barClassName}`}
@@ -152,7 +152,7 @@ export const DashboardStatTile: React.FC<Props> = ({
                 aria-disabled="true"
                 aria-label={create.disabledTooltip}
                 className={`${createButtonClassName} cursor-not-allowed
-                  opacity-40 text-gray-500 dark:text-gray-300`}
+                  opacity-40 text-gray-500 dark:text-ink-300`}
               >
                 <PlusOutlined />
               </span>
@@ -161,7 +161,7 @@ export const DashboardStatTile: React.FC<Props> = ({
                 href={create.href}
                 aria-label={create.tooltip}
                 className={`${createButtonClassName}
-                  text-gray-500 dark:text-gray-300
+                  text-gray-500 dark:text-ink-300
                   hover:bg-blue-500 hover:border-blue-500 hover:text-white
                   dark:hover:bg-blue-500 dark:hover:border-blue-500`}
               >

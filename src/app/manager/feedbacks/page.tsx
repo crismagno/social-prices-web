@@ -91,7 +91,7 @@ export default function ManagerFeedbacksPage() {
                 <div className="flex flex-col items-center">
                   <span>{feedback.name || "-"}</span>
 
-                  <span className="text-[11px] leading-tight italic text-gray-400 dark:text-gray-500">
+                  <span className="text-[11px] leading-tight italic text-gray-400 dark:text-ink-500">
                     {feedback.email}
                   </span>
 

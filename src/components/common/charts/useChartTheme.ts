@@ -37,11 +37,11 @@ const DARK_THEME: IChartTheme = {
   amount: DARK_SERIES[0],
   salesQuantity: DARK_SERIES[2],
   productQuantity: DARK_SERIES[1],
-  others: "#5f5e5a",
-  grid: "#2c2c2a",
-  axis: "#44443f",
-  tick: "#898781",
-  surface: "#1f2937",
+  others: "#64718b",
+  grid: "#252e40",
+  axis: "#343e53",
+  tick: "#8592ab",
+  surface: "#232c3e",
   cursor: "rgba(255, 255, 255, 0.06)",
 };
 

@@ -148,8 +148,8 @@ const Sidebar: React.FC<Props> = ({}) => {
           h-screen overflow-hidden z-40
           flex flex-col
           ${isTransitionEnabled ? "transition-all duration-200" : ""}
-          border-r border-gray-200 dark:border-gray-700
-          bg-white dark:bg-gray-900 dark:text-white`}
+          border-r border-gray-200 dark:border-ink-800
+          bg-white dark:bg-ink-850 dark:text-white`}
       >
         <div className="shrink-0 flex items-center justify-center px-2 pt-3 pb-1">
           <Link
@@ -185,7 +185,7 @@ const Sidebar: React.FC<Props> = ({}) => {
 
         <div
           className="shrink-0 flex flex-col items-center gap-2 px-3 py-2
-            border-t border-gray-100 dark:border-gray-700"
+            border-t border-gray-100 dark:border-ink-800"
         >
           {!isCustomer && (
             <div
@@ -250,7 +250,7 @@ const Sidebar: React.FC<Props> = ({}) => {
 
         <div
           className={`shrink-0 flex items-center gap-1
-            border-t border-gray-100 dark:border-gray-700
+            border-t border-gray-100 dark:border-ink-800
             ${isCollapsed ? "flex-col py-2" : "justify-between px-3 py-2"}`}
         >
           <Tooltip
@@ -261,7 +261,7 @@ const Sidebar: React.FC<Props> = ({}) => {
               href={Urls.PROFILE}
               aria-label={avatarTitle}
               className="flex items-center justify-center shrink-0 rounded-lg
-                p-1 transition-colors hover:bg-gray-100 dark:hover:bg-gray-800"
+                p-1 transition-colors hover:bg-gray-100 dark:hover:bg-ink-800"
             >
               <Avatar src={user.avatar} alt={userName} width={32} />
             </Link>
@@ -279,7 +279,7 @@ const Sidebar: React.FC<Props> = ({}) => {
                 isOnNotifications
                   ? "bg-blue-50 text-blue-600 dark:bg-blue-500/25 dark:text-white"
                   : `text-slate-500 hover:bg-gray-100 hover:text-blue-500
-                    dark:text-gray-300 dark:hover:bg-gray-700
+                    dark:text-ink-300 dark:hover:bg-ink-700
                     dark:hover:text-white`
               }`}
             >
@@ -310,7 +310,7 @@ const Sidebar: React.FC<Props> = ({}) => {
               aria-label={t("navigation.logout")}
               className={`${ICON_BUTTON_CLASS_NAME}
                 text-red-600 hover:bg-red-400 hover:text-white
-                dark:text-red-300 dark:hover:bg-slate-700`}
+                dark:text-red-300 dark:hover:bg-ink-700`}
             >
               {IconLogout}
             </button>
@@ -324,7 +324,7 @@ const Sidebar: React.FC<Props> = ({}) => {
               aria-expanded={!isCollapsed}
               className={`${ICON_BUTTON_CLASS_NAME}
                 text-slate-500 hover:bg-gray-100 hover:text-blue-500
-                dark:text-gray-300 dark:hover:bg-gray-700
+                dark:text-ink-300 dark:hover:bg-ink-700
                 dark:hover:text-white`}
             >
               {isCollapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}

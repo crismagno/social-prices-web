@@ -166,7 +166,7 @@ export const SalesTopProducts: React.FC<Props> = ({ salesAnalytics }) => {
               className="absolute inset-0 flex flex-col items-center
                 justify-center px-12 text-center pointer-events-none"
             >
-              <span className="w-full text-xs truncate text-gray-500 dark:text-gray-400">
+              <span className="w-full text-xs truncate text-gray-500 dark:text-ink-400">
                 {activeItem ? activeItem.name : t("common.total")}
               </span>
 
@@ -192,7 +192,7 @@ export const SalesTopProducts: React.FC<Props> = ({ salesAnalytics }) => {
                   className={`flex items-center gap-3 rounded-lg px-2 py-2
                     transition-colors ${
                       activeIndex === index
-                        ? "bg-gray-100 dark:bg-gray-700/60"
+                        ? "bg-gray-100 dark:bg-ink-700/60"
                         : ""
                     }`}
                 >
@@ -238,7 +238,7 @@ export const SalesTopProducts: React.FC<Props> = ({ salesAnalytics }) => {
                     <div className="mt-1 flex items-center gap-2">
                       <div
                         className="flex-1 h-1.5 rounded-full overflow-hidden
-                          bg-gray-100 dark:bg-gray-700"
+                          bg-gray-100 dark:bg-ink-700"
                       >
                         <div
                           className="h-full rounded-full"
@@ -288,9 +288,9 @@ export const SalesTopProducts: React.FC<Props> = ({ salesAnalytics }) => {
 
             <li
               className="mt-2 flex items-center justify-between gap-3 px-2 pt-3
-                border-t border-gray-200 dark:border-gray-700 text-sm"
+                border-t border-gray-200 dark:border-ink-800 text-sm"
             >
-              <span className="text-gray-500 dark:text-gray-400">
+              <span className="text-gray-500 dark:text-ink-400">
                 {t("common.total")}
               </span>
 
