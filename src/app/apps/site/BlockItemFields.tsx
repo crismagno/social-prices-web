@@ -19,7 +19,15 @@ import FeatureIconPicker from "./FeatureIconPicker";
 import ImageField from "./ImageField";
 
 type TField =
-  "imageUrl" | "icon" | "rating" | "title" | "subtitle" | "text" | "button";
+  | "imageUrl"
+  | "icon"
+  | "rating"
+  | "title"
+  | "subtitle"
+  | "text"
+  | "button"
+  // A question: what it shows when opened, and that alone below the choice.
+  | "answer";
 
 /** The fields each kind of block asks of its items, in the order shown. */
 export const ITEM_FIELDS: Partial<Record<StoreSitesEnum.BlockType, TField[]>> =
@@ -34,7 +42,7 @@ export const ITEM_FIELDS: Partial<Record<StoreSitesEnum.BlockType, TField[]>> =
     ],
     [StoreSitesEnum.BlockType.LOGOS]: ["imageUrl", "title"],
     [StoreSitesEnum.BlockType.FEATURES]: ["icon", "title", "text"],
-    [StoreSitesEnum.BlockType.FAQ]: ["title", "text"],
+    [StoreSitesEnum.BlockType.FAQ]: ["title", "answer"],
     [StoreSitesEnum.BlockType.STATS]: ["title", "subtitle"],
     [StoreSitesEnum.BlockType.STEPS]: ["title", "text"],
     [StoreSitesEnum.BlockType.IMAGE]: ["imageUrl", "text"],
@@ -114,6 +122,74 @@ const BlockItemFields = ({
                 />
               </Form.Item>
             );
+          case "answer": {
+            const answer: StoreSitesEnum.FaqAnswer =
+              item.answer ?? StoreSitesEnum.FaqAnswer.TEXT;
+
+            return (
+              <div key={field}>
+                <Form.Item label={label(field)}>
+                  <Segmented<StoreSitesEnum.FaqAnswer>
+                    block
+                    value={answer}
+                    // What was written for the other kinds is kept: going
+                    // back to one finds it as it was left.
+                    onChange={(next: StoreSitesEnum.FaqAnswer) =>
+                      onChange({
+                        answer: next,
+                        ...(next === StoreSitesEnum.FaqAnswer.BUTTON &&
+                        !item.button
+                          ? { button: newBlockButton() }
+                          : {}),
+                      })
+                    }
+                    options={Object.values(StoreSitesEnum.FaqAnswer).map(
+                      (kind: StoreSitesEnum.FaqAnswer) => ({
+                        value: kind,
+                        label: t(`storeSite.editor.blocks.faqAnswers.${kind}`),
+                      }),
+                    )}
+                  />
+                </Form.Item>
+                {answer === StoreSitesEnum.FaqAnswer.TEXT && (
+                  <Form.Item label={label("text")}>
+                    <Input.TextArea
+                      autoSize={{ minRows: 2, maxRows: 6 }}
+                      maxLength={BLOCK_LIMITS.itemText}
+                      showCount
+                      value={item.text ?? ""}
+                      onChange={(event) =>
+                        onChange({ text: event.target.value })
+                      }
+                    />
+                  </Form.Item>
+                )}
+                {answer === StoreSitesEnum.FaqAnswer.IMAGE && (
+                  <Form.Item label={label("imageUrl")}>
+                    <ImageField
+                      storeId={storeId}
+                      value={item.imageUrl}
+                      onChange={(imageUrl: string | null) =>
+                        onChange({ imageUrl })
+                      }
+                    />
+                  </Form.Item>
+                )}
+                {answer === StoreSitesEnum.FaqAnswer.BUTTON && item.button && (
+                  <ButtonFields
+                    button={item.button}
+                    pages={pages}
+                    withVariant
+                    onChange={(patch) =>
+                      onChange({
+                        button: newBlockButton({ ...item.button, ...patch }),
+                      })
+                    }
+                  />
+                )}
+              </div>
+            );
+          }
           case "button":
             return (
               <div key={field}>

@@ -440,6 +440,20 @@
   overflow-wrap: anywhere;
 }
 
+/* A question that opens to an image or to a button, not to words. */
+.faqImage {
+  display: block;
+  max-width: calc(100% - 44px);
+  max-height: 520px;
+  margin: 0 22px 20px;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.faqButton {
+  padding: 0 22px 20px;
+}
+
 /* ---------- Numbers ---------- */
 .stats {
   display: grid;

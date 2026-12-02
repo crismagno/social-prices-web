@@ -10,7 +10,11 @@ import {
 } from "react";
 
 import { isKnownPlayer } from "../../../../shared/business/store-sites/store-site-about";
-import { blockButtonHref } from "../../../../shared/business/store-sites/store-site-blocks";
+import {
+  IStoreSiteBlockItem,
+  blockButtonHref,
+  isUsableItem,
+} from "../../../../shared/business/store-sites/store-site-blocks";
 import {
   CANVAS_LIMITS,
   IStoreSiteCanvas,
@@ -25,6 +29,7 @@ import { cssUrl } from "../site-format";
 import { readableOver } from "../SiteThemeVars";
 import { IBlockProps } from "./blockTypes";
 import { CanvasBuilderContext, ICanvasBuilder } from "./canvas-builder";
+import FaqList from "./FaqList";
 import styles from "./PieceCanvas.module.css";
 import { MapView } from "./PieceMap";
 import SiteSearch from "../SiteSearch";
@@ -238,6 +243,19 @@ const PieceCanvas = ({ block, context }: IBlockProps) => {
             />
           </div>
         ) : null;
+      case Type.FAQ: {
+        // Only the questions with what they were chosen to show.
+        const questions: IStoreSiteBlockItem[] = (element.items ?? []).filter(
+          (item: IStoreSiteBlockItem) =>
+            isUsableItem(StoreSitesEnum.BlockType.FAQ, item),
+        );
+
+        return questions.length > 0 ? (
+          <div className={styles.faq}>
+            <FaqList items={questions} context={context} />
+          </div>
+        ) : null;
+      }
       case Type.BUTTON:
         return element.text;
       default:

@@ -50,6 +50,8 @@ export interface IStoreSiteBlockItem {
   button: IStoreSiteBlockButton | null;
   /** A card only: how this one is drawn. */
   card: IStoreSiteCardLook | null;
+  /** A question only: what it shows when opened. */
+  answer: StoreSitesEnum.FaqAnswer | null;
 }
 
 /** The button of a call-to-action block. */
@@ -238,7 +240,15 @@ export const isUsableItem = (
     case StoreSitesEnum.BlockType.LOGOS:
       return !!item.imageUrl || !!item.title?.trim();
     case StoreSitesEnum.BlockType.FAQ:
-      return !!item.title?.trim() && !!item.text?.trim();
+      // A question, and what it was chosen to show when opened.
+      return (
+        !!item.title?.trim() &&
+        (item.answer === StoreSitesEnum.FaqAnswer.IMAGE
+          ? !!item.imageUrl
+          : item.answer === StoreSitesEnum.FaqAnswer.BUTTON
+            ? !!item.button
+            : !!item.text?.trim())
+      );
     case StoreSitesEnum.BlockType.TEAM:
       return !!item.title?.trim() || !!item.imageUrl;
     case StoreSitesEnum.BlockType.IMAGE:
@@ -303,15 +313,29 @@ const itemOf = (
         : null,
     rating: type === StoreSitesEnum.BlockType.TESTIMONIALS ? rating : null,
     button:
-      type === StoreSitesEnum.BlockType.BOX && source.button
+      (type === StoreSitesEnum.BlockType.BOX ||
+        type === StoreSitesEnum.BlockType.FAQ) &&
+      source.button
         ? buttonOf(source.button)
         : null,
     card:
       type === StoreSitesEnum.BlockType.CARDS
         ? siteCardLookOf(source.card as Partial<IStoreSiteCardLook> | null)
         : null,
+    // A question saved before it could choose shows its text.
+    answer:
+      type === StoreSitesEnum.BlockType.FAQ
+        ? (oneOf(source.answer, Object.values(StoreSitesEnum.FaqAnswer)) ??
+          StoreSitesEnum.FaqAnswer.TEXT)
+        : null,
   };
 };
+
+/** The questions of a canvas element: read as those of the section. */
+export const faqItemsOf = (items: unknown): IStoreSiteBlockItem[] =>
+  (Array.isArray(items) ? items : [])
+    .map((item: unknown) => itemOf(StoreSitesEnum.BlockType.FAQ, item))
+    .slice(0, maxItemsOf(StoreSitesEnum.BlockType.FAQ));
 
 const buttonOf = (raw: unknown): IStoreSiteBlockButton => {
   const source: TRecord = recordOf(raw);
@@ -456,7 +480,7 @@ export const blockSettingsOf = (
     // The entrance has a background of its own.
     background: uses(T.HERO) ? null : sectionBackgroundOf(source.background),
     canvas: uses(T.CANVAS)
-      ? siteCanvasOf(source.canvas, { buttonOf, mediaOf })
+      ? siteCanvasOf(source.canvas, { buttonOf, mediaOf, faqItemsOf })
       : null,
     map: uses(T.MAP) ? siteMapOf(source.map) : null,
     form: uses(T.FORM)

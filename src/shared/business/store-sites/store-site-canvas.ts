@@ -1,5 +1,5 @@
 import { IStoreSiteAboutMedia } from "./store-site-about";
-import { IStoreSiteBlockButton } from "./store-site-blocks";
+import { IStoreSiteBlockButton, IStoreSiteBlockItem } from "./store-site-blocks";
 import { IStoreSiteMap, siteMapOf } from "./store-site-map";
 import { IStoreSiteContactForm, siteContactFormOf } from "./store-site-contact";
 import { IStoreSiteSearch, siteSearchOf } from "./store-site-search";
@@ -44,6 +44,8 @@ export interface IStoreSiteCanvasElement {
   form: IStoreSiteContactForm | null;
   /** A search: what it looks in and how it looks. */
   search: IStoreSiteSearch | null;
+  /** Questions that open and close: each with what it shows when opened. */
+  items: IStoreSiteBlockItem[] | null;
 }
 
 /** A free canvas: its height and what was placed on it, back to front. */
@@ -96,6 +98,7 @@ const numberOf = (
 export interface ICanvasChecks {
   buttonOf: (button: unknown) => IStoreSiteBlockButton;
   mediaOf: (media: unknown) => IStoreSiteAboutMedia | null;
+  faqItemsOf: (items: unknown) => IStoreSiteBlockItem[];
 }
 
 const Type = StoreSitesEnum.CanvasElementType;
@@ -127,7 +130,7 @@ export const boxWithin = (
  */
 export const siteCanvasOf = (
   raw: unknown,
-  { buttonOf, mediaOf }: ICanvasChecks,
+  { buttonOf, mediaOf, faqItemsOf }: ICanvasChecks,
 ): IStoreSiteCanvas => {
   const source: TRecord = recordOf(raw);
 
@@ -203,6 +206,7 @@ export const siteCanvasOf = (
               )
             : null,
         search: type === Type.SEARCH ? siteSearchOf(element.search) : null,
+        items: type === Type.FAQ ? faqItemsOf(element.items) : null,
       };
     });
 
@@ -233,6 +237,7 @@ const STARTS: Record<
   [Type.MAP]: { width: 520, height: 340, radius: 16 },
   [Type.FORM]: { width: 440, height: 520 },
   [Type.SEARCH]: { width: 420, height: 52 },
+  [Type.FAQ]: { width: 560, height: 320 },
 };
 
 /**
@@ -267,5 +272,7 @@ export const newCanvasElement = (
   map: type === Type.MAP ? siteMapOf(null) : null,
   form: type === Type.FORM ? siteContactFormOf(null) : null,
   search: type === Type.SEARCH ? siteSearchOf(null) : null,
+  // Its sample questions come from whoever adds it, in the panel's language.
+  items: type === Type.FAQ ? [] : null,
   ...STARTS[type],
 });

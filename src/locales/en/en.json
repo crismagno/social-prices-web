@@ -3495,7 +3495,9 @@
           },
           "FAQ": {
             "title": "Question",
-            "text": "Answer"
+            "text": "Answer",
+            "answer": "When opened, it shows",
+            "imageUrl": "Image"
           },
           "STATS": {
             "title": "Number (e.g. 1,200, 4.9 or 700k+)",
@@ -3695,6 +3697,11 @@
             "subtitle": "Get in touch and ask us anything.",
             "button": "See products"
           }
+        },
+        "faqAnswers": {
+          "TEXT": "Description",
+          "IMAGE": "Image",
+          "BUTTON": "Button"
         }
       },
       "builder": {
@@ -3992,7 +3999,8 @@
             "DIVIDER": "Divider",
             "MAP": "Map",
             "FORM": "Form",
-            "SEARCH": "Search"
+            "SEARCH": "Search",
+            "FAQ": "Questions"
           },
           "samples": {
             "TEXT": "Your text",

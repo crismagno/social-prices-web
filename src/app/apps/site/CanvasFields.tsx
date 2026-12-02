@@ -30,6 +30,8 @@ import useLanguageData from "../../../data/context/language/useLanguageData";
 import { embedUrlOf } from "../../../shared/business/store-sites/store-site-about";
 import {
   IStoreSiteBlock,
+  IStoreSiteBlockItem,
+  newBlock,
   newBlockButton,
 } from "../../../shared/business/store-sites/store-site-blocks";
 import {
@@ -46,6 +48,7 @@ import {
   toRichHtml,
 } from "../../../shared/utils/rich-text/rich-text";
 import ButtonFields from "./ButtonFields";
+import FaqItemsFields from "./FaqItemsFields";
 import ImageField from "./ImageField";
 import { MapEditor } from "./MapFields";
 import ContactFormFields from "./ContactFormFields";
@@ -156,6 +159,11 @@ const CanvasFields = ({
       canvas.elements.length,
       newBlockButton(),
     );
+
+    // Questions start with the sample ones of the questions section.
+    if (type === Type.FAQ) {
+      element.items = newBlock(StoreSitesEnum.BlockType.FAQ, t).items;
+    }
 
     setElements((elements) => [...elements, element]);
     onSelectElement(element.key);
@@ -487,6 +495,33 @@ const CanvasFields = ({
                   }))
                 }
               />
+            )}
+
+            {selected.type === Type.FAQ && (
+              <div className="mb-4">
+                <FaqItemsFields
+                  items={selected.items ?? []}
+                  storeId={storeId}
+                  pages={pages}
+                  // From the element as it is when applied.
+                  onChange={(change) =>
+                    setCanvas((current) => ({
+                      elements: current.elements.map(
+                        (element: IStoreSiteCanvasElement) =>
+                          element.key === selected.key
+                            ? {
+                                ...element,
+                                items: change(
+                                  (element.items ??
+                                    []) as IStoreSiteBlockItem[],
+                                ),
+                              }
+                            : element,
+                      ),
+                    }))
+                  }
+                />
+              </div>
             )}
 
             {selected.type === Type.FORM && (

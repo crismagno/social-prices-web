@@ -3498,7 +3498,9 @@
           },
           "FAQ": {
             "title": "Pergunta",
-            "text": "Resposta"
+            "text": "Resposta",
+            "answer": "Ao abrir, mostra",
+            "imageUrl": "Imagem"
           },
           "STATS": {
             "title": "Número (ex.: 1.200, 4,9 ou 700k+)",
@@ -3698,6 +3700,11 @@
             "subtitle": "Fale com a gente e tire suas dúvidas.",
             "button": "Ver produtos"
           }
+        },
+        "faqAnswers": {
+          "TEXT": "Descrição",
+          "IMAGE": "Imagem",
+          "BUTTON": "Botão"
         }
       },
       "builder": {
@@ -3995,7 +4002,8 @@
             "DIVIDER": "Divisor",
             "MAP": "Mapa",
             "FORM": "Formulário",
-            "SEARCH": "Busca"
+            "SEARCH": "Busca",
+            "FAQ": "Perguntas"
           },
           "samples": {
             "TEXT": "Seu texto",
