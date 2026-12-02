@@ -10,7 +10,8 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import handleClientError from "../../../../components/common/HandleClientError/HandleClientError";
-import HrCustom from "../../../../components/common/HrCustom/HrCustom";
+import SelectProducts from "../../../../components/common/SelectProducts/SelectProducts";
+import SelectProductItems from "../../../../components/common/SelectProductItems/SelectProductItems";
 import { ColorPickerCustomAntd } from "../../../../components/custom/antd/ColorPickerCustomAntd/ColorPickerCustomAntd";
 import { InputCustomAntd } from "../../../../components/custom/antd/InputCustomAntd/InputCustomAntd";
 import { SelectCustomAntd } from "../../../../components/custom/antd/SelectCustomAntd/SelectCustomAntd";
@@ -18,16 +19,21 @@ import { RichTextCustomAntd } from "../../../../components/custom/antd/RichTextC
 import useLanguageData from "../../../../data/context/language/useLanguageData";
 import CreateNoteDto from "../../../../services/social-prices-api/notes/dto/createNote.dto";
 import { serviceMethodsInstance } from "../../../../services/social-prices-api/service-methods";
+import { IEmployee } from "../../../../shared/business/employees/employee.interface";
 import { ICategory } from "../../../../shared/business/categories/categories.interface";
 import { parseColorPickerToHexString } from "../../../../shared/utils/antd/color-picker/color-picker";
 import { richTextToPlain } from "../../../../shared/utils/rich-text/rich-text";
 import { INote } from "../../../../shared/business/notes/note.interface";
 import NotesEnum from "../../../../shared/business/notes/notes.enum";
+import { INoteDefaultLinks } from "../../../../shared/business/notes/notes.types";
+import { IProduct } from "../../../../shared/business/products/products.interface";
+import { IProductItem } from "../../../../shared/business/product-items/product-items.interface";
 import { ISale } from "../../../../shared/business/sales/sale.interface";
 import { IStore } from "../../../../shared/business/stores/stores.interface";
 import { ITag } from "../../../../shared/business/tags/tags.interface";
 import { createTableState } from "../../../../shared/utils/table/table-state";
 import { ITableStateRequest } from "../../../../shared/utils/table/table-state.interface";
+import { useFindEmployeesByUser } from "../../../employees/useFindEmployeesByUser";
 import { useFindSalesByUserTableState } from "../../../sales/useFindSalesByUserTableState";
 import { SelectCustomer } from "../../../sales/create/components/SelectCustomer/SelectCustomer";
 
@@ -49,13 +55,16 @@ const buildFormSchema = (t: (key: string) => string) =>
     customerIds: z.array(z.string()),
     saleIds: z.array(z.string()),
     storeIds: z.array(z.string()),
+    productIds: z.array(z.string()),
+    productItemIds: z.array(z.string()),
+    employeeIds: z.array(z.string()),
   });
 
 type TFormSchema = z.infer<ReturnType<typeof buildFormSchema>>;
 
 const initialValues = (
   note: INote | null,
-  defaultCustomerIds: string[] = [],
+  defaultLinks: INoteDefaultLinks = {},
   defaultDate: Dayjs | null = null,
 ): TFormSchema => ({
   title: note?.title ?? "",
@@ -65,9 +74,17 @@ const initialValues = (
   status: note?.status ?? NotesEnum.Status.PENDING,
   tagsIds: note?.tagsIds ?? [],
   categoriesIds: note?.categoriesIds ?? [],
-  customerIds: note?.customerIds ?? defaultCustomerIds,
+  customerIds: note?.customerIds ?? defaultLinks.customerIds ?? [],
   saleIds: note?.saleIds ?? [],
-  storeIds: note?.storeIds ?? [],
+  storeIds: note?.storeIds ?? defaultLinks.storeIds ?? [],
+  // Notes saved before these could be linked have none of them.
+  productIds: note ? (note.productIds ?? []) : (defaultLinks.productIds ?? []),
+  productItemIds: note
+    ? (note.productItemIds ?? [])
+    : (defaultLinks.productItemIds ?? []),
+  employeeIds: note
+    ? (note.employeeIds ?? [])
+    : (defaultLinks.employeeIds ?? []),
 });
 
 interface Props {
@@ -76,8 +93,8 @@ interface Props {
   tags: ITag[];
   categories: ICategory[];
   stores: IStore[];
-  /** The customers a new note starts linked to: the one whose page opened it. */
-  defaultCustomerIds?: string[];
+  /** What a new note starts linked to: whose page opened it. */
+  defaultLinks?: INoteDefaultLinks;
   /** The moment a new note starts at: the one picked on the calendar. */
   defaultDate?: Dayjs | null;
   onClose: () => void;
@@ -90,7 +107,7 @@ export const NoteDetailDrawer: React.FC<Props> = ({
   tags,
   categories,
   stores,
-  defaultCustomerIds,
+  defaultLinks,
   defaultDate,
   onClose,
   onOk,
@@ -117,7 +134,7 @@ export const NoteDetailDrawer: React.FC<Props> = ({
 
   useEffect(() => {
     if (isOpen) {
-      reset(initialValues(note, defaultCustomerIds, defaultDate));
+      reset(initialValues(note, defaultLinks, defaultDate));
     }
     // The defaults are read when the drawer opens, not followed after.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -131,6 +148,9 @@ export const NoteDetailDrawer: React.FC<Props> = ({
   >(createTableState({ sort: { field: "createdAt", order: "descend" } }));
 
   const { sales } = useFindSalesByUserTableState(saleSearch);
+
+  // Asked only once the form is open.
+  const { employees } = useFindEmployeesByUser(isOpen);
 
   const onSubmit: SubmitHandler<TFormSchema> = async (data) => {
     try {
@@ -147,6 +167,9 @@ export const NoteDetailDrawer: React.FC<Props> = ({
         customerIds: data.customerIds,
         saleIds: data.saleIds,
         storeIds: data.storeIds,
+        productIds: data.productIds,
+        productItemIds: data.productItemIds,
+        employeeIds: data.employeeIds,
       };
 
       const saved: INote = note
@@ -170,12 +193,31 @@ export const NoteDetailDrawer: React.FC<Props> = ({
       open={isOpen}
       destroyOnHidden
       width={700}
+      styles={{ body: { paddingTop: 12, paddingBottom: 12 } }}
+      // Kept out of the scroll, so saving is always within reach.
+      footer={
+        <div className="flex justify-end gap-2">
+          <Button type="default" onClick={onClose} disabled={isSubmitting}>
+            {t("common.cancel")}
+          </Button>
+
+          <Button
+            type="primary"
+            onClick={handleSubmit(onSubmit)}
+            loading={isSubmitting}
+            disabled={isSubmitting}
+          >
+            {isEditMode ? t("common.save") : t("common.create")}
+          </Button>
+        </div>
+      }
     >
       <form onSubmit={handleSubmit(onSubmit)}>
-        <Row gutter={[16, 16]} className="mt-2">
+        <Row gutter={[12, 8]}>
           <Col xs={24}>
             <InputCustomAntd
               controller={{ control, name: "title" }}
+              divClassName="flex flex-col"
               label={t("notes.titleLabel")}
               placeholder={t("notes.enterTitle")}
               errorMessage={errors.title?.message}
@@ -186,6 +228,7 @@ export const NoteDetailDrawer: React.FC<Props> = ({
           <Col xs={24}>
             <RichTextCustomAntd
               controller={{ control, name: "text" }}
+              divClassName="flex flex-col"
               label={t("notes.text")}
               placeholder={t("notes.enterText")}
               errorMessage={errors.text?.message}
@@ -243,9 +286,10 @@ export const NoteDetailDrawer: React.FC<Props> = ({
             />
           </Col>
 
-          <Col xs={24}>
+          <Col xs={24} md={12}>
             <SelectCustomAntd
               controller={{ control, name: "categoriesIds" }}
+              divClassName="flex flex-col"
               label={t("notes.categories")}
               mode="multiple"
               allowClear
@@ -259,9 +303,10 @@ export const NoteDetailDrawer: React.FC<Props> = ({
             </SelectCustomAntd>
           </Col>
 
-          <Col xs={24}>
+          <Col xs={24} md={12}>
             <SelectCustomAntd
               controller={{ control, name: "tagsIds" }}
+              divClassName="flex flex-col"
               label={t("notes.tags")}
               mode="multiple"
               allowClear
@@ -275,9 +320,10 @@ export const NoteDetailDrawer: React.FC<Props> = ({
             </SelectCustomAntd>
           </Col>
 
-          <Col xs={24}>
+          <Col xs={24} md={12}>
             <SelectCustomAntd
               controller={{ control, name: "storeIds" }}
+              divClassName="flex flex-col"
               label={t("notes.stores")}
               mode="multiple"
               allowClear
@@ -291,7 +337,7 @@ export const NoteDetailDrawer: React.FC<Props> = ({
             </SelectCustomAntd>
           </Col>
 
-          <Col xs={24}>
+          <Col xs={24} md={12}>
             <div className="flex flex-col">
               <label className="text-sm">{t("notes.customers")}</label>
 
@@ -310,9 +356,10 @@ export const NoteDetailDrawer: React.FC<Props> = ({
             </div>
           </Col>
 
-          <Col xs={24}>
+          <Col xs={24} md={12}>
             <SelectCustomAntd
               controller={{ control, name: "saleIds" }}
+              divClassName="flex flex-col"
               label={t("notes.sales")}
               mode="multiple"
               allowClear
@@ -329,29 +376,68 @@ export const NoteDetailDrawer: React.FC<Props> = ({
               ))}
             </SelectCustomAntd>
           </Col>
+
+          <Col xs={24} md={12}>
+            <div className="flex flex-col">
+              <label className="text-sm">{t("notes.products")}</label>
+
+              <Controller
+                control={control}
+                name="productIds"
+                render={({ field }) => (
+                  <SelectProducts
+                    selectedProductIds={field.value}
+                    onSelectProducts={(products: IProduct[]) =>
+                      field.onChange(
+                        products.map((product: IProduct) => product._id),
+                      )
+                    }
+                  />
+                )}
+              />
+            </div>
+          </Col>
+
+          <Col xs={24} md={12}>
+            <div className="flex flex-col">
+              <label className="text-sm">{t("notes.productItems")}</label>
+
+              <Controller
+                control={control}
+                name="productItemIds"
+                render={({ field }) => (
+                  <SelectProductItems
+                    selectedProductItemIds={field.value}
+                    onSelectProductItems={(productItems: IProductItem[]) =>
+                      field.onChange(
+                        productItems.map(
+                          (productItem: IProductItem) => productItem._id,
+                        ),
+                      )
+                    }
+                  />
+                )}
+              />
+            </div>
+          </Col>
+
+          <Col xs={24} md={12}>
+            <SelectCustomAntd
+              controller={{ control, name: "employeeIds" }}
+              divClassName="flex flex-col"
+              label={t("notes.employees")}
+              mode="multiple"
+              allowClear
+              optionFilterProp="children"
+            >
+              {employees.map((employee: IEmployee) => (
+                <Select.Option key={employee._id} value={employee._id}>
+                  {employee.name}
+                </Select.Option>
+              ))}
+            </SelectCustomAntd>
+          </Col>
         </Row>
-
-        <HrCustom className="my-7" />
-
-        <div className="flex justify-center my-5">
-          <Button
-            type="default"
-            className="mr-2"
-            onClick={onClose}
-            disabled={isSubmitting}
-          >
-            {t("common.cancel")}
-          </Button>
-
-          <Button
-            type="primary"
-            onClick={handleSubmit(onSubmit)}
-            loading={isSubmitting}
-            disabled={isSubmitting}
-          >
-            {isEditMode ? t("common.save") : t("common.create")}
-          </Button>
-        </div>
       </form>
     </Drawer>
   );

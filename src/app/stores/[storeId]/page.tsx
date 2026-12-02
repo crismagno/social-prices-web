@@ -49,6 +49,7 @@ import Urls from "../../../shared/common/routes-app/routes-app";
 import DatesEnum from "../../../shared/utils/dates/dates.enum";
 import ImagesEnum from "../../../shared/utils/images/images.enum";
 import { useFindCategoriesByType } from "../../categories/useFindCategoriesByType";
+import LinkedNotesTab from "../../notes/components/LinkedNotesTab/LinkedNotesTab";
 import { SalesBalance } from "../../sales/components/SalesBalance/SalesBalance";
 import { SalesChart } from "../../sales/components/SalesChart/SalesChart";
 import { SalesChartsStatistics } from "../../sales/components/SalesChartsStatistics/SalesChartsStatistics";
@@ -539,6 +540,11 @@ export default function StorePage() {
               key: "4",
               label: t("stores.productsTab"),
               children: <StoreProductsTable storeId={storeId} />,
+            },
+            {
+              key: "5",
+              label: t("notes.title"),
+              children: <LinkedNotesTab storeId={storeId} />,
             },
           ]}
         />

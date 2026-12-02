@@ -12,35 +12,48 @@ import {
   PlusOutlined,
 } from "@ant-design/icons";
 
-import handleClientError from "../../../components/common/HandleClientError/HandleClientError";
-import TableCustomAntd2 from "../../../components/custom/antd/TableCustomAntd2/TableCustomAntd2";
-import useLanguageData from "../../../data/context/language/useLanguageData";
-import { serviceMethodsInstance } from "../../../services/social-prices-api/service-methods";
-import CategoriesEnum from "../../../shared/business/categories/categories.enum";
-import { INote } from "../../../shared/business/notes/note.interface";
-import NotesEnum from "../../../shared/business/notes/notes.enum";
-import TagsEnum from "../../../shared/business/tags/tags.enum";
-import DatesEnum from "../../../shared/utils/dates/dates.enum";
-import { richTextToPlain } from "../../../shared/utils/rich-text/rich-text";
-import { createTableState } from "../../../shared/utils/table/table-state";
-import { ITableStateRequest } from "../../../shared/utils/table/table-state.interface";
-import { useFindCategoriesByType } from "../../categories/useFindCategoriesByType";
-import { NoteDetailDrawer } from "../../notes/components/NoteDetailDrawer/NoteDetailDrawer";
-import { NoteViewDrawer } from "../../notes/components/NoteViewDrawer/NoteViewDrawer";
-import { useFindNotesByUserTableState } from "../../notes/useFindNotesByUserTableState";
-import { useFindStoresByUser } from "../../stores/useFindStoresByUser";
-import { useFindTagsByType } from "../../tags/useFindTagsByType";
+import handleClientError from "../../../../components/common/HandleClientError/HandleClientError";
+import TableCustomAntd2 from "../../../../components/custom/antd/TableCustomAntd2/TableCustomAntd2";
+import useLanguageData from "../../../../data/context/language/useLanguageData";
+import { serviceMethodsInstance } from "../../../../services/social-prices-api/service-methods";
+import CategoriesEnum from "../../../../shared/business/categories/categories.enum";
+import { INote } from "../../../../shared/business/notes/note.interface";
+import NotesEnum from "../../../../shared/business/notes/notes.enum";
+import { INoteDefaultLinks } from "../../../../shared/business/notes/notes.types";
+import TagsEnum from "../../../../shared/business/tags/tags.enum";
+import DatesEnum from "../../../../shared/utils/dates/dates.enum";
+import { richTextToPlain } from "../../../../shared/utils/rich-text/rich-text";
+import { createTableState } from "../../../../shared/utils/table/table-state";
+import { ITableStateRequest } from "../../../../shared/utils/table/table-state.interface";
+import { useFindCategoriesByType } from "../../../categories/useFindCategoriesByType";
+import { NoteDetailDrawer } from "../NoteDetailDrawer/NoteDetailDrawer";
+import { NoteViewDrawer } from "../NoteViewDrawer/NoteViewDrawer";
+import { useCustomersByIds } from "../../useCustomersByIds";
+import { useFindNotesByUserTableState } from "../../useFindNotesByUserTableState";
+import { useFindStoresByUser } from "../../../stores/useFindStoresByUser";
+import { useFindTagsByType } from "../../../tags/useFindTagsByType";
 
 interface Props {
-  customerId: string;
-  customerName: string;
+  /** What the notes are linked to: whose page this is. One of them is given. */
+  customerId?: string;
+  storeId?: string;
+  productId?: string;
+  productItemId?: string;
+  employeeId?: string;
 }
 
 /**
- * The notes of one customer: the same notes of the notes page, only the ones
- * linked to this customer. A note added here starts linked to them.
+ * The notes of one customer, store, product, product item or employee: the
+ * same notes of the notes page, only the ones linked to them. A note added
+ * here starts linked to them.
  */
-export default function CustomerNotesTab({ customerId, customerName }: Props) {
+export default function LinkedNotesTab({
+  customerId,
+  storeId,
+  productId,
+  productItemId,
+  employeeId,
+}: Props) {
   const { t } = useLanguageData();
 
   const { message } = App.useApp();
@@ -53,7 +66,20 @@ export default function CustomerNotesTab({ customerId, customerName }: Props) {
     ITableStateRequest<INote> | undefined
   >(createTableState({ sort: { field: "date", order: "descend" } }));
 
-  // Whatever the grid filters by, always within this customer's notes.
+  // The link of the page, as the filter of the grid and the start of a new
+  // note alike.
+  const links: INoteDefaultLinks = useMemo(
+    () => ({
+      ...(customerId ? { customerIds: [customerId] } : {}),
+      ...(storeId ? { storeIds: [storeId] } : {}),
+      ...(productId ? { productIds: [productId] } : {}),
+      ...(productItemId ? { productItemIds: [productItemId] } : {}),
+      ...(employeeId ? { employeeIds: [employeeId] } : {}),
+    }),
+    [customerId, storeId, productId, productItemId, employeeId],
+  );
+
+  // Whatever the grid filters by, always within the notes linked here.
   const request = useMemo(
     () => ({
       ...tableStateRequest,
@@ -63,10 +89,10 @@ export default function CustomerNotesTab({ customerId, customerName }: Props) {
             ([, value]) => value != null,
           ),
         ),
-        customerIds: [customerId],
+        ...links,
       },
     }),
-    [tableStateRequest, customerId],
+    [tableStateRequest, links],
   );
 
   const { isLoading, notes, total, refetch } = useFindNotesByUserTableState(
@@ -78,6 +104,11 @@ export default function CustomerNotesTab({ customerId, customerName }: Props) {
   );
 
   const [viewedNote, setViewedNote] = useState<INote | null>(null);
+
+  // Names of the customers of the note being viewed, looked up on demand.
+  const customersById: Record<string, string> = useCustomersByIds(
+    viewedNote?.customerIds ?? [],
+  );
 
   const namesById = (list: { _id: string; name: string }[]) =>
     Object.fromEntries(list.map((each) => [each._id, each.name]));
@@ -243,8 +274,8 @@ export default function CustomerNotesTab({ customerId, customerName }: Props) {
         tags={tags}
         categories={categories}
         stores={stores}
-        // A new note starts with this customer; they can still be taken out.
-        defaultCustomerIds={[customerId]}
+        // A new note starts linked here; the link can still be taken out.
+        defaultLinks={links}
         onClose={() => setDrawer({ isOpen: false, note: null })}
         onOk={async () => {
           setDrawer({ isOpen: false, note: null });
@@ -258,8 +289,7 @@ export default function CustomerNotesTab({ customerId, customerName }: Props) {
         categoriesById={namesById(categories)}
         tagsById={namesById(tags)}
         storesById={namesById(stores)}
-        // Other customers of the note show as they do when unknown here.
-        customersById={{ [customerId]: customerName }}
+        customersById={customersById}
         onClose={() => setViewedNote(null)}
       />
     </>

@@ -8,6 +8,9 @@ import { INote } from "../../../../shared/business/notes/note.interface";
 import NotesEnum from "../../../../shared/business/notes/notes.enum";
 import RichTextView from "../../../../components/common/RichText/RichTextView";
 import DatesEnum from "../../../../shared/utils/dates/dates.enum";
+import { useFindEmployeesByUser } from "../../../employees/useFindEmployeesByUser";
+import { useProductsByIds } from "../../../products/useProductsByIds";
+import { useProductItemsByIds } from "../../../product-items/useProductItemsByIds";
 
 interface Props {
   note: INote | null;
@@ -38,6 +41,36 @@ export const NoteViewDrawer: React.FC<Props> = ({
   onClose,
 }) => {
   const { t } = useLanguageData();
+
+  // Notes saved before product items could be linked have none.
+  const productItemIds: string[] = note?.productItemIds ?? [];
+
+  const productItemsById = useProductItemsByIds(productItemIds);
+
+  const productItemNamesById: Record<string, string> = Object.fromEntries(
+    Object.values(productItemsById).map((productItem) => [
+      productItem._id,
+      productItem.name,
+    ]),
+  );
+
+  const productIds: string[] = note?.productIds ?? [];
+
+  const productsById = useProductsByIds(productIds);
+
+  const productNamesById: Record<string, string> = Object.fromEntries(
+    Object.values(productsById).map((product) => [product._id, product.name]),
+  );
+
+  // Notes saved before employees could be linked have none.
+  const employeeIds: string[] = note?.employeeIds ?? [];
+
+  // Their names, asked only for a note that has some.
+  const { employees } = useFindEmployeesByUser(employeeIds.length > 0);
+
+  const employeeNamesById: Record<string, string> = Object.fromEntries(
+    employees.map((employee) => [employee._id, employee.name]),
+  );
 
   return (
     <Drawer
@@ -85,6 +118,18 @@ export const NoteViewDrawer: React.FC<Props> = ({
 
             <Descriptions.Item label={t("notes.customers")}>
               {idsAsTags(note.customerIds, customersById)}
+            </Descriptions.Item>
+
+            <Descriptions.Item label={t("notes.products")}>
+              {idsAsTags(productIds, productNamesById)}
+            </Descriptions.Item>
+
+            <Descriptions.Item label={t("notes.productItems")}>
+              {idsAsTags(productItemIds, productItemNamesById)}
+            </Descriptions.Item>
+
+            <Descriptions.Item label={t("notes.employees")}>
+              {idsAsTags(employeeIds, employeeNamesById)}
             </Descriptions.Item>
 
             <Descriptions.Item label={t("notes.createdAt")}>

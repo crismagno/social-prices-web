@@ -5,13 +5,11 @@ import {
   Select,
 } from 'antd';
 import {
-  filter,
-  includes,
-} from 'lodash';
-
-import {
   useFindProductItemsByUserTableState,
 } from '../../../app/product-items/useFindProductItemsByUserTableState';
+import {
+  useProductItemsByIds,
+} from '../../../app/product-items/useProductItemsByIds';
 import useLanguageData from '../../../data/context/language/useLanguageData';
 import {
   IProductItem,
@@ -48,14 +46,38 @@ const SelectProductItems: React.FC<Props> = ({
     createTableState({
       sort: { field: "createdAt", order: "descend" },
       pagination: { pageSize: 10, skip: 0, current: undefined, total: 0 },
-      filters: selectedProductItemIds
-        ? { productItemIds: selectedProductItemIds }
-        : undefined,
     })
   );
 
   const { productItems } =
     useFindProductItemsByUserTableState(tableStateRequest);
+
+  // The selected ones are asked apart from the list, so they keep their name
+  // (and stay selected) whatever page or search the list is showing.
+  const selectedById = useProductItemsByIds(selectedProductItemIds ?? []);
+
+  const knownById: Record<string, IProductItem> = {
+    ...selectedById,
+    ...Object.fromEntries(
+      productItems.map((productItem: IProductItem) => [
+        productItem._id,
+        productItem,
+      ])
+    ),
+  };
+
+  const options: IProductItem[] = [
+    ...(selectedProductItemIds ?? [])
+      .map((id: string) => selectedById[id])
+      .filter(
+        (selected: IProductItem | undefined) =>
+          !!selected &&
+          !productItems.some(
+            (productItem: IProductItem) => productItem._id === selected._id
+          )
+      ),
+    ...productItems,
+  ];
 
   const onSearch = (value: string) => {
     setTableStateRequest({
@@ -104,11 +126,9 @@ const SelectProductItems: React.FC<Props> = ({
         mode="multiple"
         value={selectedProductItemIds}
         onChange={(productItemIds: string[]) => {
-          const selectedProductItems: IProductItem[] = filter(
-            productItems,
-            (productItem: IProductItem) =>
-              includes(productItemIds, productItem._id)
-          );
+          const selectedProductItems: IProductItem[] = productItemIds
+            .map((id: string) => knownById[id])
+            .filter((productItem: IProductItem | undefined) => !!productItem);
           onSelectProductItems?.(selectedProductItems);
         }}
         styles={{ popup: { root: { maxHeight: containerHeight } } }}
@@ -119,7 +139,7 @@ const SelectProductItems: React.FC<Props> = ({
         disabled={disabled}
         placeholder={t("sales.selectProductItems")}
       >
-        {productItems?.map((productItem: IProductItem) => (
+        {options.map((productItem: IProductItem) => (
           <Select.Option key={productItem._id} value={productItem._id}>
             <div className="flex items-center">
               <Avatar

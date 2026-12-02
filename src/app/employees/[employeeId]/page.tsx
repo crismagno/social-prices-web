@@ -37,6 +37,7 @@ import Urls from "../../../shared/common/routes-app/routes-app";
 import DatesEnum from "../../../shared/utils/dates/dates.enum";
 import { useFindTagsByType } from "../../tags/useFindTagsByType";
 import { useFindEmployeeById } from "../detail/useFindEmployeeById";
+import LinkedNotesTab from "../../notes/components/LinkedNotesTab/LinkedNotesTab";
 
 // Lazy load dos componentes pesados com named exports
 const Modal = lazy(() =>
@@ -451,6 +452,11 @@ export default function EmployeePage() {
                   <SalesTable employeeId={employeeId} />
                 </Suspense>
               ),
+            },
+            {
+              key: "3",
+              label: t("notes.title"),
+              children: <LinkedNotesTab employeeId={employeeId} />,
             },
           ]}
         />

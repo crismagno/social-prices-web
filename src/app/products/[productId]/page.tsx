@@ -48,6 +48,7 @@ import { formatToMoneyDecimal } from "../../../shared/utils/strings/string";
 import { useFindCategoriesByType } from "../../categories/useFindCategoriesByType";
 import { ProductItemsTable } from "../../product-items/components/ProductItemsTable/ProductItemsTable";
 import { SalesBalance } from "../../sales/components/SalesBalance/SalesBalance";
+import LinkedNotesTab from "../../notes/components/LinkedNotesTab/LinkedNotesTab";
 import { SalesChart } from "../../sales/components/SalesChart/SalesChart";
 import SalesTable from "../../sales/components/SalesTable/SalesTable";
 import { useFindStoresByUser } from "../../stores/useFindStoresByUser";
@@ -500,6 +501,11 @@ export default function ProductPage() {
               key: "3",
               label: t("products.productItems"),
               children: <ProductItemsTable productId={productId} />,
+            },
+            {
+              key: "4",
+              label: t("notes.title"),
+              children: <LinkedNotesTab productId={productId} />,
             },
           ]}
         />

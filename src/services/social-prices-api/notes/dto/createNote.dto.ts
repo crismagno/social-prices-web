@@ -11,4 +11,7 @@ export default interface CreateNoteDto {
   customerIds: string[];
   saleIds: string[];
   storeIds: string[];
+  productIds: string[];
+  productItemIds: string[];
+  employeeIds: string[];
 }
