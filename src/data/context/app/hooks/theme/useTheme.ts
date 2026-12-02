@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 
+import { usePathname } from "next/navigation";
+
 import ThemeEnum from "../../../../../shared/common/enums/theme.enum";
 import { localStorageMethodsInstance } from "../../../../../shared/common/local-storage/local-storage-methods";
+import { isLightOnlyPath } from "../../../../../shared/common/theme/light-only-paths";
 
 export interface IAppContextTheme {
   theme: ThemeEnum.Theme;
@@ -27,7 +30,14 @@ export const applyThemeToDocument = (theme: ThemeEnum.Theme): void => {
 };
 
 export const useTheme = (): IAppContextTheme => {
+  const pathname: string | null = usePathname();
   const [theme, setTheme] = useState<ThemeEnum.Theme>(ThemeEnum.Theme.LIGHT);
+  const [isLoaded, setIsLoaded] = useState<boolean>(false);
+
+  // The saved choice is kept as is; light-only screens just don't show it.
+  const appliedTheme: ThemeEnum.Theme = isLightOnlyPath(pathname)
+    ? ThemeEnum.Theme.LIGHT
+    : theme;
 
   const changeTheme = () => {
     const selectedTheme: ThemeEnum.Theme =
@@ -36,7 +46,6 @@ export const useTheme = (): IAppContextTheme => {
         : ThemeEnum.Theme.LIGHT;
 
     setTheme(selectedTheme);
-    applyThemeToDocument(selectedTheme);
 
     localStorageMethodsInstance.localStorageThemeMethods.setTheme(
       selectedTheme
@@ -49,13 +58,23 @@ export const useTheme = (): IAppContextTheme => {
 
     if (selectedTheme) {
       setTheme(selectedTheme);
-      applyThemeToDocument(selectedTheme);
     }
+
+    setIsLoaded(true);
   }, []);
 
+  // Waits for the saved theme, so the class set by the inline script isn't
+  // dropped for a frame. Also re-runs when navigating to/from a light-only
+  // screen (e.g. panel -> logout).
+  useEffect(() => {
+    if (isLoaded) {
+      applyThemeToDocument(appliedTheme);
+    }
+  }, [appliedTheme, isLoaded]);
+
   return {
-    theme,
-    isDark: theme === ThemeEnum.Theme.DARK,
+    theme: appliedTheme,
+    isDark: appliedTheme === ThemeEnum.Theme.DARK,
     changeTheme,
   };
 };

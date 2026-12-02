@@ -5,13 +5,17 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 
 import { Providers } from "../data/Providers/Providers";
+import { LIGHT_ONLY_PATHS } from "../shared/common/theme/light-only-paths";
 
 const inter = Inter({ subsets: ["latin"] });
 
 // Runs before first paint so a dark-mode user doesn't see a light flash.
 // Keep the storage key/value in sync with LocalStorageEnum.keys.THEME and
-// ThemeEnum.Theme.DARK; the public site paths are skipped on purpose.
-const THEME_INIT_SCRIPT: string = `try{var p=location.pathname;if(p!=="/site-preview"&&p.indexOf("/site/")!==0&&localStorage.getItem("THEME")==="dark"){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark"}}catch(e){}`;
+// ThemeEnum.Theme.DARK; the public site paths and the light-only screens
+// (login, logout, ...) are skipped on purpose.
+const THEME_INIT_SCRIPT: string = `try{var p=location.pathname;if(p!=="/site-preview"&&p.indexOf("/site/")!==0&&${JSON.stringify(
+  LIGHT_ONLY_PATHS
+)}.indexOf(p)===-1&&localStorage.getItem("THEME")==="dark"){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark"}}catch(e){}`;
 
 export const metadata: Metadata = {
   title: "Create Next App",
