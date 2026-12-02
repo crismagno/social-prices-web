@@ -70,12 +70,7 @@ const submenuKeyByUrl = (url: string): string | null => {
       Urls.PRODUCTS,
       Urls.PRODUCT_ITEMS,
     ],
-    [SidebarMenuKeys.GENERAL]: [
-      Urls.NOTES,
-      Urls.TAGS,
-      Urls.CATEGORIES,
-      Urls.EMPLOYEES,
-    ],
+    [SidebarMenuKeys.GENERAL]: [Urls.TAGS, Urls.CATEGORIES, Urls.EMPLOYEES],
     [SidebarMenuKeys.CHATS]: [Urls.CHATS, Urls.QUICK_MESSAGES],
     [SidebarMenuKeys.APPS]: APPS_ROUTE_URLS,
   };
@@ -104,7 +99,6 @@ export const useSidebarMenuItems = (
   const pathname: string = usePathname() ?? "";
 
   const generalChildren: MenuItem[] = [
-    getItem(t("navigation.notes"), Urls.NOTES, <CalendarOutlined />),
     getItem(t("navigation.tags"), Urls.TAGS, <TagOutlined />),
     getItem(t("navigation.categories"), Urls.CATEGORIES, <BlockOutlined />),
   ];
@@ -295,6 +289,7 @@ export const useSidebarMenuItems = (
     ]),
     getItem(t("navigation.sales"), Urls.SALES, <ShoppingCartOutlined />),
     ...transactionsItems,
+    getItem(t("navigation.notes"), Urls.NOTES, <CalendarOutlined />),
     getItem(
       t("navigation.general"),
       SidebarMenuKeys.GENERAL,
