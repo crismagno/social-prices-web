@@ -74,7 +74,7 @@ export default function TelegramBotPhotoField({ photoUrl, onChange }: Props) {
   const { message } = App.useApp();
 
   // The bot's photo is square on Telegram: the editor starts square.
-  const { editIfImage, editor } = useImageEditStep("1:1");
+  const { editIfImage, editor } = useImageEditStep("1:1", true);
 
   const [isBusy, setIsBusy] = useState<boolean>(false);
 

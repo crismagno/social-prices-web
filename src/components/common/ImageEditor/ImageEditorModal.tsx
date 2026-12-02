@@ -41,6 +41,9 @@ const ASPECTS: Record<TAspect, number | null> = {
 const STAGE_MAX_WIDTH: number = 640;
 const STAGE_MAX_HEIGHT: number = 420;
 
+// The longest side a round picture (avatar, logo) is saved with.
+const ROUND_MAX_SIDE: number = 1024;
+
 // The kinds the editor writes back as they came; anything else becomes a PNG.
 const KEPT_TYPES: string[] = ["image/jpeg", "image/png", "image/webp"];
 
@@ -70,6 +73,12 @@ interface Props {
   cancelLabel?: string;
   /** The shape the crop starts in (a photo of a profile starts square). */
   initialAspect?: TAspect;
+  /**
+   * A picture that is shown round (an avatar, a logo): the crop stays square,
+   * so the circle shows the middle of what was chosen, and it is saved no
+   * larger than an avatar needs.
+   */
+  isRound?: boolean;
 }
 
 type TDrag =
@@ -86,9 +95,12 @@ const ImageEditorModal = ({
   onCancel,
   onSave,
   cancelLabel,
-  initialAspect = "free",
+  initialAspect: initialAspectProp = "free",
+  isRound = false,
 }: Props) => {
   const { t } = useLanguageData();
+
+  const initialAspect: TAspect = isRound ? "1:1" : initialAspectProp;
 
   const [image, setImage] = useState<HTMLImageElement | null>(null);
   const [rotation, setRotation] = useState<number>(0);
@@ -288,9 +300,19 @@ const ImageEditorModal = ({
       const sw: number = Math.max(1, Math.round(crop.w * turnedWidth));
       const sh: number = Math.max(1, Math.round(crop.h * turnedHeight));
 
-      cut.width = sw;
-      cut.height = sh;
-      cut.getContext("2d")?.drawImage(full, sx, sy, sw, sh, 0, 0, sw, sh);
+      // A round picture is only ever shown small: no need to send it huge.
+      const shrink: number = isRound
+        ? Math.min(1, ROUND_MAX_SIDE / Math.max(sw, sh))
+        : 1;
+      const cutContext: CanvasRenderingContext2D | null = cut.getContext("2d");
+
+      cut.width = Math.max(1, Math.round(sw * shrink));
+      cut.height = Math.max(1, Math.round(sh * shrink));
+
+      if (cutContext) {
+        cutContext.imageSmoothingQuality = "high";
+        cutContext.drawImage(full, sx, sy, sw, sh, 0, 0, cut.width, cut.height);
+      }
 
       const type: string = KEPT_TYPES.includes(file.type)
         ? file.type
@@ -336,16 +358,21 @@ const ImageEditorModal = ({
       ]}
     >
       <div className={styles.tools}>
-        <Segmented<TAspect>
-          value={aspect}
-          onChange={changeAspect}
-          options={[
-            { value: "free", label: t("imageEditor.free") },
-            { value: "1:1", label: t("imageEditor.square") },
-            { value: "4:3", label: "4:3" },
-            { value: "16:9", label: "16:9" },
-          ]}
-        />
+        {/* A round picture has one shape only; the gap keeps the tools right. */}
+        {isRound ? (
+          <span />
+        ) : (
+          <Segmented<TAspect>
+            value={aspect}
+            onChange={changeAspect}
+            options={[
+              { value: "free", label: t("imageEditor.free") },
+              { value: "1:1", label: t("imageEditor.square") },
+              { value: "4:3", label: "4:3" },
+              { value: "16:9", label: "16:9" },
+            ]}
+          />
+        )}
         <Space size={4}>
           <Tooltip title={t("imageEditor.rotateLeft")}>
             <Button icon={<RotateLeftOutlined />} onClick={() => turn(-90)} />

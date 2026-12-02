@@ -28,6 +28,7 @@ interface IWaiting {
  */
 export const useImageEditStep = (
   initialAspect: TAspect = "free",
+  isRound: boolean = false,
 ): IImageEditStep => {
   const { t } = useLanguageData();
 
@@ -57,6 +58,7 @@ export const useImageEditStep = (
       <ImageEditorModal
         file={current?.file ?? null}
         initialAspect={initialAspect}
+        isRound={isRound}
         cancelLabel={t("imageEditor.useOriginal")}
         // Leaving keeps the picture as it was picked.
         onCancel={() => current && finish(current.file)}

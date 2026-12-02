@@ -79,7 +79,7 @@ const ImageModal: React.FC<Props> = ({ isVisible, onCancel, onOk, url }) => {
       destroyOnHidden
     >
       <div className="content-edit-modal">
-        <ImageEditUpload>
+        <ImageEditUpload isRound>
           <Upload
             action="https://run.mocky.io/v3/435e224c-44fb-4773-9faf-380c5e6a2188"
             listType="picture-circle"
