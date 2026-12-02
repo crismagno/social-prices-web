@@ -34,6 +34,7 @@ import {
 } from "../../shared/business/transactions/transactions.types";
 import Urls from "../../shared/common/routes-app/routes-app";
 import DatesEnum from "../../shared/utils/dates/dates.enum";
+import { richTextToPlain } from "../../shared/utils/rich-text/rich-text";
 import { formatToMoneyDecimal } from "../../shared/utils/strings/string";
 import { createTableState } from "../../shared/utils/table/table-state";
 import { ITableStateRequest } from "../../shared/utils/table/table-state.interface";
@@ -221,8 +222,8 @@ export default function TransactionsPage() {
                   <span>{name}</span>
 
                   {transaction.note && (
-                    <span className="text-[11px] leading-tight italic text-gray-400 dark:text-ink-500">
-                      {transaction.note}
+                    <span className="text-[11px] leading-tight italic text-gray-400 dark:text-ink-500 truncate max-w-xs">
+                      {richTextToPlain(transaction.note)}
                     </span>
                   )}
                 </div>

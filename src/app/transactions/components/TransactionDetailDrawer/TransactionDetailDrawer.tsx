@@ -14,7 +14,7 @@ import HrCustom from "../../../../components/common/HrCustom/HrCustom";
 import { InputCustomAntd } from "../../../../components/custom/antd/InputCustomAntd/InputCustomAntd";
 import { InputNumberCustomAntd } from "../../../../components/custom/antd/InputNumberCustomAntd/InputNumberCustomAntd";
 import { SelectCustomAntd } from "../../../../components/custom/antd/SelectCustomAntd/SelectCustomAntd";
-import { TextareaCustomAntd } from "../../../../components/custom/antd/TextareaCustomAntd/TextareaCustomAntd";
+import { RichTextCustomAntd } from "../../../../components/custom/antd/RichTextCustomAntd/RichTextCustomAntd";
 import useLanguageData from "../../../../data/context/language/useLanguageData";
 import { serviceMethodsInstance } from "../../../../services/social-prices-api/service-methods";
 import CreateTransactionDto from "../../../../services/social-prices-api/transactions/dto/createTransaction.dto";
@@ -281,11 +281,10 @@ export const TransactionDetailDrawer: React.FC<Props> = ({
           </Col>
 
           <Col xs={24}>
-            <TextareaCustomAntd
+            <RichTextCustomAntd
               controller={{ control, name: "note" }}
               label={t("transactions.note")}
               placeholder={t("transactions.enterNote")}
-              rows={3}
               maxLength={2000}
             />
           </Col>

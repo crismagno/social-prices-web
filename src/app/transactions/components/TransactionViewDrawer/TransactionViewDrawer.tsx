@@ -3,6 +3,7 @@
 import { Descriptions, Drawer, Tag } from "antd";
 import moment from "moment";
 
+import RichTextView from "../../../../components/common/RichText/RichTextView";
 import { TagCategoriesCustomAntd } from "../../../../components/common/TagCategoriesCustomAntd/TagCategoriesCustomAntd";
 import { TagStoresCustomAntd } from "../../../../components/common/TagStoresCustomAntd/TagStoresCustomAntd";
 import { TagTagsCustomAntd } from "../../../../components/common/TagTagsCustomAntd/TagTagsCustomAntd";
@@ -119,9 +120,7 @@ export const TransactionViewDrawer: React.FC<Props> = ({
                 {t("transactions.note")}
               </h3>
 
-              <p className="whitespace-pre-wrap break-words">
-                {transaction.note}
-              </p>
+              <RichTextView value={transaction.note} className="break-words" />
             </>
           )}
         </>

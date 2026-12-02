@@ -15,6 +15,8 @@ interface Props<T> {
   divClassName?: string;
   labelClassName?: string;
   errorMessage?: string;
+  /** Shows how many characters the words take, against this limit. */
+  maxLength?: number;
 }
 
 /** A form field with the text editor: formatting, lists, links and emojis. */
@@ -26,6 +28,7 @@ export function RichTextCustomAntd<T extends object = any>({
   divClassName,
   labelClassName,
   errorMessage,
+  maxLength,
 }: Props<T>) {
   return (
     <div
@@ -46,6 +49,7 @@ export function RichTextCustomAntd<T extends object = any>({
             onChange={onChange}
             placeholder={placeholder}
             disabled={disabled}
+            maxLength={maxLength}
           />
         )}
       />
