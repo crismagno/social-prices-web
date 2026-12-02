@@ -314,8 +314,19 @@ export default function NotesPage() {
               key: "date",
               align: "center",
               sorter: true,
-              render: (date: Date) =>
-                moment(date).format(DatesEnum.Format.DDMMYYYYhhmmss),
+              render: (date: Date) => (
+                <div className="flex flex-col items-center gap-1">
+                  <span>
+                    {moment(date).format(DatesEnum.Format.DDMMYYYYhhmmss)}
+                  </span>
+
+                  {dayjs(date).isSame(dayjs(), "day") && (
+                    <Tag color="gold" className="mr-0">
+                      {t("notes.views.today")}
+                    </Tag>
+                  )}
+                </div>
+              ),
             },
             {
               title: t("notes.status"),
@@ -450,6 +461,12 @@ export default function NotesPage() {
             },
           ]}
           search={{ placeholder: t("notes.searchNotes") }}
+          // The notes of today stand out from the rest of the grid.
+          rowClassName={(note: INote) =>
+            dayjs(note.date).isSame(dayjs(), "day")
+              ? "bg-amber-50 dark:bg-amber-500/10"
+              : ""
+          }
           loading={isLoadingGrid}
           tableStateRequest={tableStateRequest}
           setTableStateRequest={setTableStateRequest}

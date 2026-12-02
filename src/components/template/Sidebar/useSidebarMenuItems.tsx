@@ -28,6 +28,7 @@ import {
   useFeaturesUsage,
 } from "../../common/FeatureUsageBadge/useFeaturesUsage";
 import { useStoreChatUnread } from "./useStoreChatUnread";
+import { useTodayPendingNotes } from "./useTodayPendingNotes";
 import useLanguageData from "../../../data/context/language/useLanguageData";
 import EmployeesEnum from "../../../shared/business/employees/employees.enum";
 import UsersEnum from "../../../shared/business/users/users.enum";
@@ -166,6 +167,22 @@ export const useSidebarMenuItems = (
       <MessageOutlined />
     );
 
+  // The reminder of the day: today's notes still pending. A customer account
+  // has no notes.
+  const todayPendingNotes: number = useTodayPendingNotes(
+    isLogged && !!user && !isCustomer && user.type !== UsersEnum.Type.CUSTOMER,
+  );
+
+  // Collapsed there is no label, so a dot is kept on the icon.
+  const notesIcon: React.ReactNode =
+    todayPendingNotes > 0 && isCollapsed ? (
+      <Badge dot offset={[-3, 3]}>
+        <CalendarOutlined />
+      </Badge>
+    ) : (
+      <CalendarOutlined />
+    );
+
   const unreadInApps: number = connectedApps.reduce(
     (sum: number, app: IAppCatalogItem) => sum + unreadShownInApps(app),
     0,
@@ -289,7 +306,11 @@ export const useSidebarMenuItems = (
     ]),
     getItem(t("navigation.sales"), Urls.SALES, <ShoppingCartOutlined />),
     ...transactionsItems,
-    getItem(t("navigation.notes"), Urls.NOTES, <CalendarOutlined />),
+    getItem(
+      labelWithCount(t("navigation.notes"), todayPendingNotes),
+      Urls.NOTES,
+      notesIcon,
+    ),
     getItem(
       t("navigation.general"),
       SidebarMenuKeys.GENERAL,

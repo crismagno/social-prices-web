@@ -1,6 +1,7 @@
 "use client";
 
 import { INote } from "../../../shared/business/notes/note.interface";
+import { notifyNotesChanged } from "../../../shared/business/notes/notes-events";
 import NotesEnum from "../../../shared/business/notes/notes.enum";
 import {
   INoteCalendarMarker,
@@ -29,6 +30,8 @@ export default class NotesServiceMethods extends ServiceMethodsBase {
       { headers: this._headers() },
     );
 
+    notifyNotesChanged();
+
     return response.data;
   }
 
@@ -38,6 +41,8 @@ export default class NotesServiceMethods extends ServiceMethodsBase {
       dto,
       { headers: this._headers() },
     );
+
+    notifyNotesChanged();
 
     return response.data;
   }
@@ -52,6 +57,8 @@ export default class NotesServiceMethods extends ServiceMethodsBase {
       { headers: this._headers() },
     );
 
+    notifyNotesChanged();
+
     return response.data;
   }
 
@@ -60,6 +67,8 @@ export default class NotesServiceMethods extends ServiceMethodsBase {
       `${this._socialPricesApiV1}${NotesServiceEnum.Methods.REMOVE.replace(":id", id)}`,
       { headers: this._headers() },
     );
+
+    notifyNotesChanged();
   }
 
   public async findByUserTableState(
