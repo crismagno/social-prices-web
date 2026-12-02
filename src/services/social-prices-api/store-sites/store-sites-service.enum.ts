@@ -7,6 +7,7 @@ namespace StoreSitesServiceEnum {
     UNPUBLISH = "/store-sites/store/:storeId/unpublish",
     UPLOAD_IMAGE = "/store-sites/store/:storeId/images",
     UPLOAD_VIDEO = "/store-sites/store/:storeId/videos",
+    UPLOAD_MODEL = "/store-sites/store/:storeId/models",
     MOCKS = "/store-sites/store/:storeId/mocks",
     MOCK = "/store-sites/mocks/:mockId",
     PUBLIC_FIND_BY_SLUG = "/public/store-sites/:slug",

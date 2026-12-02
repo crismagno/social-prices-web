@@ -46,6 +46,7 @@ import { CanvasBuilderContext, ICanvasBuilder } from "./canvas-builder";
 import PieceCanvas from "./PieceCanvas";
 import PieceForm from "./PieceForm";
 import PieceSearch from "./PieceSearch";
+import PieceViewer from "./PieceViewer";
 import PieceMap from "./PieceMap";
 import SectionBackground from "./SectionBackground";
 import SectionHeight from "./SectionHeight";
@@ -103,6 +104,7 @@ export const SECTION_COMPONENTS: Partial<
   [StoreSitesEnum.BlockType.MAP]: PieceMap,
   [StoreSitesEnum.BlockType.FORM]: PieceForm,
   [StoreSitesEnum.BlockType.SEARCH]: PieceSearch,
+  [StoreSitesEnum.BlockType.VIEWER]: PieceViewer,
   [StoreSitesEnum.BlockType.DIVIDER]: PieceDivider,
   [StoreSitesEnum.BlockType.BOX]: PieceBox,
   [StoreSitesEnum.BlockType.TESTIMONIALS]: BlockTestimonials,

@@ -68,6 +68,8 @@ import TabsFields from "./TabsFields";
 import { ISiteBuilder } from "./useSiteBuilder";
 import { IStoreSiteEditor } from "./useStoreSiteEditor";
 import SearchFields from "./SearchFields";
+import ViewerFields from "./ViewerFields";
+import { siteViewerOf } from "../../../shared/business/store-sites/store-site-viewer";
 import { siteSearchOf } from "../../../shared/business/store-sites/store-site-search";
 
 const T = StoreSitesEnum.BlockType;
@@ -94,6 +96,7 @@ const WITH_BLOCK_FIELDS: StoreSitesEnum.BlockType[] = [
   T.MAP,
   T.FORM,
   T.SEARCH,
+  T.VIEWER,
 ];
 
 const HOME: string = "__home__";
@@ -636,7 +639,8 @@ const BuilderTab = ({
                       selected.type !== T.TEXT &&
                       selected.type !== T.MAP &&
                       selected.type !== T.FORM &&
-                      selected.type !== T.SEARCH
+                      selected.type !== T.SEARCH &&
+                      selected.type !== T.VIEWER
                     }
                     onChange={(change) =>
                       builder.updateSection(selected.key, change)
@@ -651,6 +655,25 @@ const BuilderTab = ({
                     section={selected}
                     onChange={(change) =>
                       builder.updateSection(selected.key, change)
+                    }
+                  />
+                )}
+                {selected.type === T.VIEWER && (
+                  <ViewerFields
+                    viewer={siteViewerOf(selected.settings.viewer)}
+                    storeId={storeId}
+                    products={editor.storeProducts}
+                    onChange={(change) =>
+                      builder.updateSection(selected.key, (current) => {
+                        const viewer = siteViewerOf(current.settings.viewer);
+
+                        return {
+                          settings: {
+                            ...current.settings,
+                            viewer: { ...viewer, ...change(viewer) },
+                          },
+                        };
+                      })
                     }
                   />
                 )}
@@ -695,6 +718,7 @@ const BuilderTab = ({
                     section={selected}
                     pages={pages}
                     storeId={storeId}
+                    products={editor.storeProducts}
                     selectedElementKey={builder.selectedElementKey}
                     onSelectElement={builder.selectElement}
                     onChange={(change) =>

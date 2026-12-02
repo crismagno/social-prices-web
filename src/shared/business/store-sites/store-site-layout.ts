@@ -21,6 +21,7 @@ import { IStoreSitePage, sitePagesOf } from "./store-site-pages";
 import { IStoreSiteMarquee, IStoreSiteSection } from "./store-site.interface";
 import { IStoreSiteMarqueeStyle } from "./store-site-marquee-style";
 import { siteSearchOf } from "./store-site-search";
+import { siteViewerOf } from "./store-site-viewer";
 import StoreSitesEnum from "./store-sites.enum";
 
 /** The template's own parts a section can be. */
@@ -459,6 +460,12 @@ export const newSection = (
           ...newBlockItem(T.TABS),
           title: t(`${SAMPLE}.TABS.items.${index}`),
         })),
+      };
+    case T.VIEWER:
+      // An empty card: the owner gives it an image, photos or a model below.
+      return {
+        ...base,
+        settings: blockSettingsOf(type, { viewer: siteViewerOf(null) }),
       };
     case T.SEARCH:
       // A field that looks everywhere: the owner styles it below.

@@ -3918,7 +3918,8 @@
           "CANVAS": "Tela livre",
           "MAP": "Mapa",
           "FORM": "Formulário",
-          "SEARCH": "Busca"
+          "SEARCH": "Busca",
+          "VIEWER": "Vitrine 3D"
         },
         "hints": {
           "HERO": "A entrada desta página: palavras, fotos, botões, cores e tamanhos próprios.",
@@ -3946,7 +3947,8 @@
           "CANVAS": "Coloque texto, botões, caixas, imagens, vídeo e linhas em qualquer lugar, um sobre o outro, e redimensione",
           "MAP": "Um mapa com quantos pins você quiser, cada um com nome e algumas palavras",
           "FORM": "Um formulário seu: os campos, o botão e para onde vão as respostas",
-          "SEARCH": "Uma busca em todo o site: produtos, páginas e textos"
+          "SEARCH": "Uma busca em todo o site: produtos, páginas e textos",
+          "VIEWER": "Um produto ou uma imagem que o visitante pode girar: um cartão que inclina, um giro de fotos ou um modelo 3D"
         },
         "tabs": {
           "title": "Título acima do menu",
@@ -4006,7 +4008,8 @@
             "MAP": "Mapa",
             "FORM": "Formulário",
             "SEARCH": "Busca",
-            "FAQ": "Perguntas"
+            "FAQ": "Perguntas",
+            "VIEWER": "Vitrine 3D"
           },
           "samples": {
             "TEXT": "Seu texto",
@@ -4058,6 +4061,39 @@
         },
         "form": {
           "heading": "Formulário"
+        },
+        "viewer": {
+          "mode": "Como é mostrado",
+          "modes": {
+            "TILT": "Cartão 3D",
+            "SPIN": "Giro 360°",
+            "MODEL": "Modelo 3D"
+          },
+          "hints": {
+            "TILT": "Uma imagem em um cartão com profundidade: ao arrastar, ele dá a volta completa e inclina.",
+            "SPIN": "Fotos tiradas em volta do produto, em ordem: ao arrastar, ele gira de uma para a outra.",
+            "MODEL": "Um modelo 3D de verdade, girado para qualquer lado e com zoom."
+          },
+          "product": "Usar as imagens de um produto",
+          "productHint": "Preenche o cartão e o giro com as imagens que o produto já tem.",
+          "productPlaceholder": "Escolha um produto",
+          "front": "Imagem da frente",
+          "back": "Imagem do verso",
+          "backHint": "Vazio, o verso mostra a frente de novo.",
+          "frames": "Fotos do giro",
+          "framesHint": "Tire as fotos em volta do produto, girando um pouco a cada uma, e adicione nessa ordem. De 12 a 36 fotos dão um giro suave.",
+          "addFrames": "Adicionar fotos",
+          "model": "Modelo 3D",
+          "modelHint": "Um arquivo .glb, de até 20MB.",
+          "chooseModel": "Escolher modelo",
+          "changeModel": "Trocar",
+          "modelSet": "Modelo adicionado",
+          "modelInvalid": "O modelo precisa ser um arquivo .glb.",
+          "modelTooLarge": "O modelo pode ter no máximo 20MB.",
+          "autoRotate": "Gira sozinho",
+          "height": "Altura",
+          "background": "Fundo",
+          "noBackground": "Nenhum"
         }
       },
       "mocks": {
@@ -4380,7 +4416,8 @@
       "ctaButton": "Fale com a gente",
       "tabsLabel": "Escolha o que ver",
       "tabsOpen": "Abrir o menu",
-      "tabsClose": "Fechar o menu"
+      "tabsClose": "Fechar o menu",
+      "viewerHint": "Arraste para girar"
     }
   },
   "imageEditor": {

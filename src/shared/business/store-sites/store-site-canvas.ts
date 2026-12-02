@@ -3,6 +3,7 @@ import { IStoreSiteBlockButton, IStoreSiteBlockItem } from "./store-site-blocks"
 import { IStoreSiteMap, siteMapOf } from "./store-site-map";
 import { IStoreSiteContactForm, siteContactFormOf } from "./store-site-contact";
 import { IStoreSiteSearch, siteSearchOf } from "./store-site-search";
+import { IStoreSiteViewer, siteViewerOf } from "./store-site-viewer";
 import StoreSitesEnum from "./store-sites.enum";
 
 /**
@@ -46,6 +47,8 @@ export interface IStoreSiteCanvasElement {
   search: IStoreSiteSearch | null;
   /** Questions that open and close: each with what it shows when opened. */
   items: IStoreSiteBlockItem[] | null;
+  /** A 3D showcase: what it shows and how. */
+  viewer: IStoreSiteViewer | null;
 }
 
 /** A free canvas: its height and what was placed on it, back to front. */
@@ -207,6 +210,7 @@ export const siteCanvasOf = (
             : null,
         search: type === Type.SEARCH ? siteSearchOf(element.search) : null,
         items: type === Type.FAQ ? faqItemsOf(element.items) : null,
+        viewer: type === Type.VIEWER ? siteViewerOf(element.viewer) : null,
       };
     });
 
@@ -238,6 +242,7 @@ const STARTS: Record<
   [Type.FORM]: { width: 440, height: 520 },
   [Type.SEARCH]: { width: 420, height: 52 },
   [Type.FAQ]: { width: 560, height: 320 },
+  [Type.VIEWER]: { width: 420, height: 420 },
 };
 
 /**
@@ -274,5 +279,6 @@ export const newCanvasElement = (
   search: type === Type.SEARCH ? siteSearchOf(null) : null,
   // Its sample questions come from whoever adds it, in the panel's language.
   items: type === Type.FAQ ? [] : null,
+  viewer: type === Type.VIEWER ? siteViewerOf(null) : null,
   ...STARTS[type],
 });

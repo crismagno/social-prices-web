@@ -55,12 +55,17 @@ import ContactFormFields from "./ContactFormFields";
 import { siteContactFormOf } from "../../../shared/business/store-sites/store-site-contact";
 import VideoField from "./VideoField";
 import SearchFields from "./SearchFields";
+import ViewerFields from "./ViewerFields";
+import { IProduct } from "../../../shared/business/products/products.interface";
+import { siteViewerOf } from "../../../shared/business/store-sites/store-site-viewer";
 import { siteSearchOf } from "../../../shared/business/store-sites/store-site-search";
 
 interface Props {
   section: IStoreSiteBlock;
   pages: IStoreSitePage[];
   storeId: string;
+  /** The store's products: a showcase can show their images. */
+  products: IProduct[];
   /** The element picked, here or in the preview. */
   selectedElementKey: string | null;
   onSelectElement: (elementKey: string | null) => void;
@@ -101,6 +106,7 @@ const CanvasFields = ({
   section,
   pages,
   storeId,
+  products,
   selectedElementKey,
   onSelectElement,
   onChange,
@@ -497,6 +503,34 @@ const CanvasFields = ({
               />
             )}
 
+            {selected.type === Type.VIEWER && (
+              <ViewerFields
+                viewer={siteViewerOf(selected.viewer)}
+                storeId={storeId}
+                products={products}
+                hasHeight={false}
+                // From the element as it is when applied.
+                onChange={(change) =>
+                  setCanvas((current) => ({
+                    elements: current.elements.map(
+                      (element: IStoreSiteCanvasElement) => {
+                        if (element.key !== selected.key) {
+                          return element;
+                        }
+
+                        const viewer = siteViewerOf(element.viewer);
+
+                        return {
+                          ...element,
+                          viewer: { ...viewer, ...change(viewer) },
+                        };
+                      },
+                    ),
+                  }))
+                }
+              />
+            )}
+
             {selected.type === Type.FAQ && (
               <div className="mb-4">
                 <FaqItemsFields
@@ -639,6 +673,7 @@ const CanvasFields = ({
               {selected.type !== Type.MAP &&
                 selected.type !== Type.FORM &&
                 selected.type !== Type.SEARCH &&
+                selected.type !== Type.VIEWER &&
                 colorField(selected, "color")}
               {WITH_BACKGROUND.includes(selected.type) &&
                 colorField(selected, "background")}

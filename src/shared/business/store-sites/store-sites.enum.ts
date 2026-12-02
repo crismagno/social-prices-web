@@ -300,6 +300,18 @@ namespace StoreSitesEnum {
     SEARCH = "SEARCH",
     // Questions that open and close, like the questions section.
     FAQ = "FAQ",
+    // A 3D showcase, like the showcase section.
+    VIEWER = "VIEWER",
+  }
+
+  /** How a 3D showcase shows its thing. */
+  export enum ViewerMode {
+    // One image (or two) on a card that tilts and flips.
+    TILT = "TILT",
+    // Photos taken around it, one after the other as it is dragged.
+    SPIN = "SPIN",
+    // A real 3D model, turned any way.
+    MODEL = "MODEL",
   }
 
   /** What a question shows when it is opened. */
@@ -414,6 +426,8 @@ namespace StoreSitesEnum {
     FORM = "FORM",
     // A search over the whole site, styled as the owner wants.
     SEARCH = "SEARCH",
+    // A 3D showcase: a card that tilts, a spin of photos or a 3D model.
+    VIEWER = "VIEWER",
   }
 
   /** The template's own parts: each at most once on a page. */
@@ -447,6 +461,7 @@ namespace StoreSitesEnum {
     BlockType.MAP,
     BlockType.FORM,
     BlockType.SEARCH,
+    BlockType.VIEWER,
     BlockType.TABS,
     BlockType.SPACER,
     BlockType.DIVIDER,
@@ -672,6 +687,8 @@ namespace StoreSitesEnum {
   export const MAX_ORDER_ITEM_QUANTITY = 99;
 
   export const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024;
+  /** A 3D model (.glb) of a showcase. */
+  export const MAX_MODEL_SIZE_BYTES = 20 * 1024 * 1024;
 
   export enum ErrorCodes {
     SLUG_TAKEN = "STORE_SITE_SLUG_TAKEN",

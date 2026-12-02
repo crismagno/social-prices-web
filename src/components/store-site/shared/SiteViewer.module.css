@@ -1,0 +1,213 @@
+/*
+ * A 3D showcase. The stage is a container of its own, so what is on it is
+ * sized against the stage whatever holds it: a section or a canvas element.
+ */
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  container-type: size;
+  user-select: none;
+  -webkit-user-select: none;
+  /* The page still scrolls up and down under a finger; sideways turns it. */
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.stage[data-fill] {
+  height: 100%;
+}
+
+.stage[data-dragging] {
+  cursor: grabbing;
+}
+
+/* In the editor's canvas the element is dragged, not what is on it. */
+.stage[data-still] {
+  pointer-events: none;
+}
+
+/* ---------- a card that tilts and flips ---------- */
+.scene {
+  perspective: 1400px;
+  display: grid;
+  place-items: center;
+}
+
+/* A box: two faces and four sides, as thick as --depth. */
+.card {
+  --depth: 14px;
+  --half: calc(var(--depth) / 2);
+  --round: 8px;
+
+  position: relative;
+  display: block;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* The front gives the card its size: the image, as large as the stage lets. */
+.front {
+  display: block;
+  max-width: 72cqw;
+  max-height: 82cqh;
+  border-radius: var(--round);
+  transform: translateZ(var(--half));
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+
+.back,
+.shine {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--round);
+}
+
+.back {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: rotateY(180deg) translateZ(var(--half));
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+
+/*
+ * Its thickness: a strip on each edge, standing between the two faces. They
+ * stop short of the corners, which the faces round.
+ */
+.side {
+  position: absolute;
+  background: color-mix(in srgb, currentColor 45%, #9a9a9a);
+  pointer-events: none;
+}
+
+.side[data-side="left"],
+.side[data-side="right"] {
+  top: var(--round);
+  bottom: var(--round);
+  width: var(--depth);
+}
+
+.side[data-side="left"] {
+  left: 0;
+  transform: translateX(calc(var(--half) * -1)) rotateY(-90deg);
+}
+
+.side[data-side="right"] {
+  left: 100%;
+  transform: translateX(calc(var(--half) * -1)) rotateY(90deg);
+}
+
+.side[data-side="top"],
+.side[data-side="bottom"] {
+  left: var(--round);
+  right: var(--round);
+  height: var(--depth);
+}
+
+.side[data-side="top"] {
+  top: 0;
+  transform: translateY(calc(var(--half) * -1)) rotateX(90deg);
+}
+
+.side[data-side="bottom"] {
+  top: 100%;
+  transform: translateY(calc(var(--half) * -1)) rotateX(-90deg);
+}
+
+/*
+ * A light that crosses the front as the card turns. Plain white, with no
+ * blend mode: one on a child would flatten the card and lose its sides.
+ */
+.shine {
+  transform: translateZ(calc(var(--half) + 0.5px));
+  backface-visibility: hidden;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 65%
+  );
+  background-size: 300% 100%;
+  background-position: calc(var(--shine, 0.5) * 100%) 0;
+}
+
+/* The ground under it. */
+.shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 4cqh;
+  width: 46cqw;
+  height: 5cqh;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(0, 0, 0, 0.3),
+    transparent
+  );
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+/* ---------- a spin through photos ---------- */
+.frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.frame[data-shown] {
+  visibility: visible;
+}
+
+/* ---------- a 3D model ---------- */
+.model {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  --poster-color: transparent;
+}
+
+/* ---------- what tells it can be turned ---------- */
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.hint[data-hidden] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint {
+    transition: none;
+  }
+}

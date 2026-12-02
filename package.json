@@ -16,6 +16,7 @@
     "@ant-design/cssinjs": "^1.17.2",
     "@ant-design/icons": "^5.2.6",
     "@breezystack/lamejs": "^1.2.7",
+    "@google/model-viewer": "^4.4.0",
     "@hookform/resolvers": "^3.3.2",
     "@syncfusion/ej2-barcode-generator": "^25.1.39",
     "@tiptap/extension-highlight": "^3.35.0",

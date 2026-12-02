@@ -3915,7 +3915,8 @@
           "CANVAS": "Free canvas",
           "MAP": "Map",
           "FORM": "Form",
-          "SEARCH": "Search"
+          "SEARCH": "Search",
+          "VIEWER": "3D showcase"
         },
         "hints": {
           "HERO": "The entrance of this page: its own words, pictures, buttons, colours and sizes.",
@@ -3943,7 +3944,8 @@
           "CANVAS": "Place text, buttons, boxes, images, video and lines anywhere, one over the other, and resize them",
           "MAP": "A map with as many pins as you want, each with a name and a few words",
           "FORM": "A form of your own: its fields, its button and where the answers go",
-          "SEARCH": "A search over the whole site: products, pages and texts"
+          "SEARCH": "A search over the whole site: products, pages and texts",
+          "VIEWER": "A product or an image the visitor can turn: a card that tilts, a spin of photos or a 3D model"
         },
         "tabs": {
           "title": "Title above the menu",
@@ -4003,7 +4005,8 @@
             "MAP": "Map",
             "FORM": "Form",
             "SEARCH": "Search",
-            "FAQ": "Questions"
+            "FAQ": "Questions",
+            "VIEWER": "3D showcase"
           },
           "samples": {
             "TEXT": "Your text",
@@ -4055,6 +4058,39 @@
         },
         "form": {
           "heading": "Form"
+        },
+        "viewer": {
+          "mode": "How it is shown",
+          "modes": {
+            "TILT": "3D card",
+            "SPIN": "360° spin",
+            "MODEL": "3D model"
+          },
+          "hints": {
+            "TILT": "One image on a card with depth: dragged, it turns all the way round and leans.",
+            "SPIN": "Photos taken around the product, in order: dragged, it turns from one to the next.",
+            "MODEL": "A real 3D model, turned any way and zoomed."
+          },
+          "product": "Use the images of a product",
+          "productHint": "Fills the card and the spin with the images the product already has.",
+          "productPlaceholder": "Choose a product",
+          "front": "Front image",
+          "back": "Back image",
+          "backHint": "Empty, the back shows the front again.",
+          "frames": "Photos of the spin",
+          "framesHint": "Take them around the product, turning it a little each time, and add them in that order. 12 to 36 photos make a smooth turn.",
+          "addFrames": "Add photos",
+          "model": "3D model",
+          "modelHint": "A .glb file, up to 20MB.",
+          "chooseModel": "Choose model",
+          "changeModel": "Change",
+          "modelSet": "Model added",
+          "modelInvalid": "The model must be a .glb file.",
+          "modelTooLarge": "The model can be at most 20MB.",
+          "autoRotate": "Turns by itself",
+          "height": "Height",
+          "background": "Background",
+          "noBackground": "None"
         }
       },
       "mocks": {
@@ -4377,7 +4413,8 @@
       "ctaButton": "Contact us",
       "tabsLabel": "Choose what to see",
       "tabsOpen": "Open the menu",
-      "tabsClose": "Close the menu"
+      "tabsClose": "Close the menu",
+      "viewerHint": "Drag to turn"
     }
   },
   "imageEditor": {

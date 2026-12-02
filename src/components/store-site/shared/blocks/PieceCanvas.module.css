@@ -96,6 +96,12 @@ a.element[data-kind="BUTTON"]:hover {
   max-width: none;
 }
 
+/* A showcase fills its box; the box is what the owner sizes. */
+.element[data-kind="VIEWER"] {
+  align-items: stretch;
+  overflow: hidden;
+}
+
 .picture,
 .video {
   position: absolute;

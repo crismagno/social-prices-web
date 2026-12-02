@@ -24,6 +24,11 @@ import { IStoreSiteCanvas, siteCanvasOf } from "./store-site-canvas";
 import { IStoreSiteMap, siteMapOf } from "./store-site-map";
 import { IStoreSiteContactForm, siteContactFormOf } from "./store-site-contact";
 import { IStoreSiteSearch, siteSearchOf } from "./store-site-search";
+import {
+  IStoreSiteViewer,
+  hasViewerContent,
+  siteViewerOf,
+} from "./store-site-viewer";
 import StoreSitesEnum from "./store-sites.enum";
 
 /** One entry of a block; which fields count depends on the block's type. */
@@ -118,6 +123,8 @@ export interface IStoreSiteBlockSettings {
   boxHeight: number | null;
   /** A search only: what it looks in and how it looks. */
   search: IStoreSiteSearch | null;
+  /** A 3D showcase only: what it shows and how. */
+  viewer: IStoreSiteViewer | null;
 }
 
 /**
@@ -487,7 +494,7 @@ export const blockSettingsOf = (
       ? siteContactFormOf(source.form as Partial<IStoreSiteContactForm> | null)
       : null,
     boxHeight:
-      !uses(T.SPACER, T.CANVAS, T.MAP) &&
+      !uses(T.SPACER, T.CANVAS, T.MAP, T.VIEWER) &&
       typeof source.boxHeight === "number" &&
       Number.isFinite(source.boxHeight)
         ? Math.min(
@@ -496,6 +503,7 @@ export const blockSettingsOf = (
           )
         : null,
     search: uses(T.SEARCH) ? siteSearchOf(source.search) : null,
+    viewer: uses(T.VIEWER) ? siteViewerOf(source.viewer) : null,
   };
 };
 
@@ -656,6 +664,8 @@ export const showableSection = (
       return block.settings.form ? shown : null;
     case T.SEARCH:
       return block.settings.search ? shown : null;
+    case T.VIEWER:
+      return hasViewerContent(block.settings.viewer) ? shown : null;
     case T.SPACER:
     case T.DIVIDER:
       return shown;

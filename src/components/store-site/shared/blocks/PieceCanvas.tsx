@@ -33,6 +33,7 @@ import FaqList from "./FaqList";
 import styles from "./PieceCanvas.module.css";
 import { MapView } from "./PieceMap";
 import SiteSearch from "../SiteSearch";
+import SiteViewer from "../SiteViewer";
 import SiteContactForm from "../SiteContactForm";
 import { FORM_KEY_SEPARATOR } from "../../../../shared/business/store-sites/store-site-contact";
 
@@ -229,6 +230,11 @@ const PieceCanvas = ({ block, context }: IBlockProps) => {
       case Type.SEARCH:
         return element.search ? (
           <SiteSearch search={element.search} isFill />
+        ) : null;
+      case Type.VIEWER:
+        // In the builder the element is dragged, not what it shows.
+        return element.viewer ? (
+          <SiteViewer viewer={element.viewer} isFill isStill={!!builder} />
         ) : null;
       case Type.MAP:
         return <MapView map={element.map} isFill />;
