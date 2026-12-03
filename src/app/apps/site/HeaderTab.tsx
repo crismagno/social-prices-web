@@ -48,6 +48,7 @@ import ButtonFields from "./ButtonFields";
 import ChoiceList from "./ChoiceList";
 import HomeMenuFields from "./HomeMenuFields";
 import MenuOrderFields from "./MenuOrderFields";
+import SubmenuFields from "./SubmenuFields";
 import ImageField from "./ImageField";
 import SizeFields from "./SizeFields";
 import useDragReorder from "./useDragReorder";
@@ -304,6 +305,9 @@ const HeaderTab = ({ editor, storeId, storeName }: Props) => {
 
       {/* The home and the pages of the menu, in the order they are shown. */}
       <MenuOrderFields editor={editor} />
+
+      {/* What opens under each item of the menu. */}
+      <SubmenuFields editor={editor} />
 
       <Form.Item
         label={t("storeSite.editor.header.clean")}

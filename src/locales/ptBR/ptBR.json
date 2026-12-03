@@ -4220,6 +4220,18 @@
         "addButton": "Adicionar botão",
         "newButton": "Botão",
         "menuOrder": "Ordem do menu",
+        "submenus": {
+          "title": "Submenus",
+          "hint": "Abra um item do menu para adicionar links e botões embaixo dele. No site eles abrem quando o visitante aponta para o item; no celular aparecem embaixo dele.",
+          "item": "Entrada",
+          "kind": "Mostrar como",
+          "kinds": {
+            "LINK": "Link",
+            "BUTTON": "Botão"
+          },
+          "add": "Adicionar ao submenu",
+          "newItem": "Novo link"
+        },
         "menuOrderHint": "Arraste um item ou use as setas. Mover uma página muda também a ordem das páginas.",
         "menuOrderEmpty": "Nenhuma página está no menu. Ative uma em Páginas.",
         "actionsOrder": "Ordem dos botões",

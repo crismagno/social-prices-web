@@ -68,6 +68,7 @@ const SiteHeader = ({ site, store, cart, page }: Props) => {
     logoShadow,
     search,
     home,
+    submenus,
     color,
     background,
     height,
@@ -230,6 +231,7 @@ const SiteHeader = ({ site, store, cart, page }: Props) => {
           siteSlug={site.slug}
           currentKey={page?.key}
           home={home}
+          submenus={submenus}
           hasAbout={
             siteHasAbout(site.about, store.about) ||
             // A text with media of its own, wherever the owner put it.

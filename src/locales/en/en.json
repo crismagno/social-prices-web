@@ -4217,6 +4217,18 @@
         "addButton": "Add a button",
         "newButton": "Button",
         "menuOrder": "Order of the menu",
+        "submenus": {
+          "title": "Submenus",
+          "hint": "Open an item of the menu to add links and buttons under it. On the site they open when the visitor points at the item; on a phone they show under it.",
+          "item": "Entry",
+          "kind": "Shown as",
+          "kinds": {
+            "LINK": "Link",
+            "BUTTON": "Button"
+          },
+          "add": "Add to the submenu",
+          "newItem": "New link"
+        },
         "menuOrderHint": "Drag an item, or use the arrows. Moving a page changes the order of the pages too.",
         "menuOrderEmpty": "No page is in the menu. Turn one on in Pages.",
         "actionsOrder": "Order of the buttons",

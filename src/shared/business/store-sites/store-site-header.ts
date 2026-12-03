@@ -68,7 +68,55 @@ export interface IStoreSiteHeader {
   >;
   /** The link to the first page, at the start of the menu. */
   home: IStoreSiteHeaderHome;
+  /** What opens under an item of the menu; an item with none is not here. */
+  submenus: IStoreSiteHeaderSubmenu[];
 }
+
+/** The submenu of one item of the menu: links and buttons, in order. */
+export interface IStoreSiteHeaderSubmenu {
+  /** The key of the page the item is of, or MENU_HOME_KEY for the home. */
+  parentKey: string;
+  items: IStoreSiteHeaderSubmenuItem[];
+}
+
+/** One entry of a submenu: where it goes, drawn as a link or as a button. */
+export interface IStoreSiteHeaderSubmenuItem {
+  isButton: boolean;
+  button: IStoreSiteBlockButton;
+}
+
+/**
+ * The submenus of the menu, checked the way the API checks them: one per
+ * item of the menu. One being filled, still empty, is kept here: the API
+ * leaves it out when the site is saved.
+ */
+const submenusOf = (
+  submenus: IStoreSiteHeaderSubmenu[] | null | undefined,
+): IStoreSiteHeaderSubmenu[] => {
+  const taken: Set<string> = new Set();
+
+  return (Array.isArray(submenus) ? submenus : [])
+    .filter((submenu: IStoreSiteHeaderSubmenu) => {
+      const key: unknown = submenu?.parentKey;
+
+      if (typeof key !== "string" || !key || taken.has(key)) {
+        return false;
+      }
+
+      taken.add(key);
+
+      return true;
+    })
+    .map((submenu: IStoreSiteHeaderSubmenu): IStoreSiteHeaderSubmenu => ({
+      parentKey: submenu.parentKey,
+      items: (Array.isArray(submenu.items) ? submenu.items : [])
+        .slice(0, StoreSitesEnum.MAX_SUBMENU_ITEMS)
+        .map((item: IStoreSiteHeaderSubmenuItem) => ({
+          isButton: item?.isButton === true,
+          button: blockButtonOf(item?.button),
+        })),
+    }));
+};
 
 /** The "home" of the menu: whether it is there and what it says. */
 export interface IStoreSiteHeaderHome {
@@ -274,5 +322,6 @@ export const siteHeaderOf = (
             )
           : 0,
     },
+    submenus: submenusOf(header?.submenus),
   };
 };

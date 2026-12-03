@@ -84,3 +84,112 @@
     translate: none;
   }
 }
+
+/* The mark of an item of the menu that opens a submenu. */
+.caret {
+  margin-left: 0.35em;
+  font-size: 0.7em;
+  opacity: 0.7;
+}
+
+/*
+ * The submenu of an item, open under it. It is out of the flow of the menu,
+ * placed where its item is, so the links of the menu stay as each template
+ * lays them out.
+ */
+.submenu {
+  position: absolute;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 200px;
+  max-width: 280px;
+  margin-top: 10px;
+  padding: 8px;
+  border-radius: 16px;
+  background: var(--site-bg);
+  color: var(--site-text);
+  font-size: 14px;
+  font-weight: 400;
+  text-align: left;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+  animation: panelIn 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* The way from the item down to its submenu keeps it open. */
+.submenu::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+}
+
+.submenu .subLink {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  opacity: 1;
+  translate: none;
+  box-shadow: none;
+}
+
+.submenu .subLink::after {
+  display: none;
+}
+
+.submenu .subLink:hover,
+.submenu .subLink:focus-visible {
+  background: color-mix(in srgb, var(--site-primary) 14%, transparent);
+}
+
+/* An entry drawn as a button: the site's main colour, or its outline. */
+.submenu .subButton,
+.panel .subButton,
+.submenu .subButtonOutline,
+.panel .subButtonOutline {
+  justify-content: center;
+  margin-top: 4px;
+  border: 1.5px solid var(--site-primary);
+  font-weight: 600;
+  text-align: center;
+}
+
+.submenu .subButton,
+.panel .subButton {
+  background: var(--site-primary);
+  color: var(--site-on-primary, #fff);
+}
+
+.submenu .subButton:hover,
+.submenu .subButton:focus-visible,
+.panel .subButton:hover {
+  background: color-mix(in srgb, var(--site-primary) 86%, #000);
+}
+
+.submenu .subButtonOutline,
+.panel .subButtonOutline {
+  background: none;
+  color: var(--site-primary);
+}
+
+/* On a phone: a step in from the item it is under. */
+.panel .panelSubLink {
+  margin-left: 18px;
+  padding-block: 11px;
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .submenu {
+    animation: none;
+  }
+}
