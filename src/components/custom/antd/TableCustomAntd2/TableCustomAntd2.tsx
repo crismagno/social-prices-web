@@ -30,6 +30,8 @@ interface Props<T> extends TableProps<T> {
   search?: {
     placeholder?: string;
     value?: string;
+    // Shown beside the search field: filters, actions.
+    extra?: React.ReactNode;
   };
   setTableStateRequest: Dispatch<
     SetStateAction<ITableStateRequest<T> | undefined>
@@ -72,9 +74,9 @@ function TableCustomAntd2<T extends object = any>({
 
     return (
       <Row gutter={[16, 16]}>
-        <Col xs={24}>
+        <Col xs={24} className="flex items-center gap-2">
           <Search
-            style={{ margin: ".7rem 0px", width: "100%" }}
+            style={{ margin: ".7rem 0px", flex: 1, minWidth: 0 }}
             placeholder={search.placeholder}
             allowClear
             enterButton={<Button icon={<SearchOutlined />} type="primary" />}
@@ -83,6 +85,7 @@ function TableCustomAntd2<T extends object = any>({
             onChange={onSearchChange}
             value={searchValue}
           />
+          {search.extra}
         </Col>
       </Row>
     );

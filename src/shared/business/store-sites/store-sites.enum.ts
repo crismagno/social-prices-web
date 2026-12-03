@@ -237,6 +237,16 @@ namespace StoreSitesEnum {
     LARGE = "LARGE",
   }
 
+  /**
+   * How an item of a strip with pictures, descriptions or buttons is laid
+   * out: all side by side, the button under the words, or all in a column.
+   */
+  export enum MarqueeItemLayout {
+    ROW = "ROW",
+    BUTTON_BELOW = "BUTTON_BELOW",
+    STACKED = "STACKED",
+  }
+
   /** The icon beside the words of the cart button. */
   export enum CartButtonIcon {
     NONE = "NONE",
@@ -416,6 +426,8 @@ namespace StoreSitesEnum {
     SPACER = "SPACER",
     DIVIDER = "DIVIDER",
     BOX = "BOX",
+    // Slides side by side, one at a time in the middle: dragged or stepped.
+    SLIDER = "SLIDER",
     // A menu of tabs: each item shows one other section of its page.
     TABS = "TABS",
     // A free canvas: anything placed anywhere on it, one over the other.
@@ -457,6 +469,7 @@ namespace StoreSitesEnum {
     BlockType.IMAGE,
     BlockType.VIDEO,
     BlockType.BOX,
+    BlockType.SLIDER,
     BlockType.CANVAS,
     BlockType.MAP,
     BlockType.FORM,

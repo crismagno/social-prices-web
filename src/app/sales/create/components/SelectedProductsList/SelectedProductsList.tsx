@@ -1,14 +1,10 @@
-import { Button, Card, Col, Empty, Image, Row, Space, Tooltip } from "antd";
-import TextArea from "antd/es/input/TextArea";
+import { Card, Col, Empty, Image, Row, Tooltip } from "antd";
 import { find } from "lodash";
 import { Control, UseFormSetValue, UseFormWatch } from "react-hook-form";
 
 import {
   CheckCircleTwoTone,
-  CheckOutlined,
   CloseCircleTwoTone,
-  CloseOutlined,
-  EditOutlined,
   ProfileOutlined,
   QuestionCircleTwoTone,
 } from "@ant-design/icons";
@@ -17,7 +13,6 @@ import ButtonCommon from "../../../../../components/common/ButtonCommon/ButtonCo
 import { IconTrash } from "../../../../../components/common/icons/icons";
 import { CheckboxCustomAntd } from "../../../../../components/custom/antd/CheckboxCustomAntd/CheckboxCustomAntd";
 import { InputNumberCustomAntd } from "../../../../../components/custom/antd/InputNumberCustomAntd/InputNumberCustomAntd";
-import { TextareaCustomAntd } from "../../../../../components/custom/antd/TextareaCustomAntd/TextareaCustomAntd";
 import useLanguageData from "../../../../../data/context/language/useLanguageData";
 import SalesEnum from "../../../../../shared/business/sales/sales.enum";
 import { IStore } from "../../../../../shared/business/stores/stores.interface";
@@ -34,6 +29,7 @@ import {
   TSaleStoreProductFormSchema,
 } from "../../page";
 import { EditSelectedProductNoteButton } from "./EditSelectedProductNoteButton";
+import { SaleAmountNoteRow } from "./SaleAmountNoteRow";
 
 interface Props {
   stores: IStore[];
@@ -328,262 +324,45 @@ export const SelectedProductsList: React.FC<Props> = ({
           </Col>
         </Row>
 
-        {/* Discount */}
-        <Row className="border-b px-4 border-slate-100 p-2">
-          <Col xs={4}>
-            <label className="font-semibold mr-2">
-              {t("common.discount")}:
-            </label>
-            {!watch("discount.show") ? (
-              <Tooltip title={t("sales.editDiscount")}>
-                <Button
-                  icon={<EditOutlined />}
-                  size="small"
-                  onClick={() => {
-                    setValue("discount.show", true);
-                  }}
-                />
-              </Tooltip>
-            ) : (
-              <Space.Compact>
-                <Tooltip title={t("sales.useDiscount")}>
-                  <Button
-                    icon={<CheckOutlined />}
-                    size="small"
-                    type="success"
-                    onClick={() => {
-                      setValue("discount.show", false);
-                    }}
-                  />
-                </Tooltip>
-                <Tooltip title={t("sales.removeDiscount")}>
-                  <Button
-                    icon={<CloseOutlined />}
-                    size="small"
-                    type="danger"
-                    onClick={() => {
-                      setValue("discount.note", null);
-                      setValue("discount.amount", 0);
-                      setValue("discount.show", false);
-                    }}
-                  />
-                </Tooltip>
-              </Space.Compact>
-            )}
-          </Col>
-
-          <Col xs={17} className="flex justify-end">
-            {watch("discount.show") ? (
-              <InputNumberCustomAntd
-                divClassName="w-28"
-                formatter={formatterMoney}
-                parser={parserMoney}
-                min={0}
-                max={subtotal}
-                controller={{
-                  control,
-                  name: `discount.amount`,
-                }}
-              />
-            ) : (
-              <Tooltip title={t("sales.discountAmount")} className="mr-4">
-                - {formatToMoneyDecimal(watch("discount.amount") ?? 0)}
-              </Tooltip>
-            )}
-          </Col>
-
-          <Col xs={24} className="py-2">
-            <label className="font-semibold">{t("common.note")}: </label>
-            {watch("discount.show") ? (
-              <TextareaCustomAntd
-                divClassName="w-full"
-                controller={{
-                  control,
-                  name: `discount.note`,
-                }}
-              />
-            ) : (
-              <Tooltip title={watch("discount.note")}>
-                <TextArea readOnly value={watch("discount.note") || ""} />
-              </Tooltip>
-            )}
-          </Col>
-        </Row>
+        <SaleAmountNoteRow
+          control={control}
+          name="discount"
+          label={t("common.discount")}
+          amountLabel={t("sales.discountAmount")}
+          max={subtotal}
+        />
 
         {/* Total Discount */}
         <Row className="p-2 px-4 bg-zinc-100 text-black font-bold dark:bg-ink-900 dark:text-ink-100">
-          <Col xs={5}>{t("sales.subtotalAfterDiscount")}</Col>
+          <Col flex="none" className="whitespace-nowrap">
+            {t("sales.subtotalAfterDiscount")}
+          </Col>
 
-          <Col xs={16} className="text-end">
+          <Col flex="auto" className="text-end">
             <Tooltip title={t("sales.sumTotalAfterDiscounts")} className="mr-4">
               - {formatToMoneyDecimal(totalAfterDiscount)}
             </Tooltip>
           </Col>
+
+          {/* Keeps the value under the other totals, which end at 21 of 24. */}
+          <Col xs={3} />
         </Row>
 
-        {/* Shipping */}
         {deliveryType === SalesEnum.DeliveryType.DELIVERY && (
-          <Row className="border-b px-4 border-slate-100 p-2">
-            <Col xs={4}>
-              <label className="font-semibold mr-2">
-                {t("common.shipping")}:
-              </label>
-
-              {!watch("shipping.show") ? (
-                <Tooltip title={t("sales.editShipping")}>
-                  <Button
-                    icon={<EditOutlined />}
-                    size="small"
-                    onClick={() => {
-                      setValue("shipping.show", true);
-                    }}
-                  />
-                </Tooltip>
-              ) : (
-                <Space.Compact>
-                  <Tooltip title={t("sales.useShipping")}>
-                    <Button
-                      icon={<CheckOutlined />}
-                      size="small"
-                      type="success"
-                      onClick={() => {
-                        setValue("shipping.show", false);
-                      }}
-                    />
-                  </Tooltip>
-                  <Tooltip title={t("sales.removeShipping")}>
-                    <Button
-                      icon={<CloseOutlined />}
-                      size="small"
-                      type="danger"
-                      onClick={() => {
-                        setValue("shipping.note", null);
-                        setValue("shipping.amount", 0);
-                        setValue("shipping.show", false);
-                      }}
-                    />
-                  </Tooltip>
-                </Space.Compact>
-              )}
-            </Col>
-
-            <Col xs={17} className="flex justify-end">
-              {watch("shipping.show") ? (
-                <InputNumberCustomAntd
-                  divClassName="w-28"
-                  formatter={formatterMoney}
-                  parser={parserMoney}
-                  min={0}
-                  controller={{
-                    control,
-                    name: `shipping.amount`,
-                  }}
-                />
-              ) : (
-                <Tooltip title={t("sales.shippingAmount")} className="mr-4">
-                  {formatToMoneyDecimal(watch("shipping.amount") ?? 0)}
-                </Tooltip>
-              )}
-            </Col>
-
-            <Col xs={24}>
-              <label className="font-semibold">{t("common.note")}: </label>
-              {watch("shipping.show") ? (
-                <TextareaCustomAntd
-                  divClassName="w-full"
-                  controller={{
-                    control,
-                    name: `shipping.note`,
-                  }}
-                />
-              ) : (
-                <Tooltip title={watch("shipping.note")}>
-                  <TextArea readOnly value={watch("shipping.note") || ""} />
-                </Tooltip>
-              )}
-            </Col>
-          </Row>
+          <SaleAmountNoteRow
+            control={control}
+            name="shipping"
+            label={t("common.shipping")}
+            amountLabel={t("sales.shippingAmount")}
+          />
         )}
 
-        {/* Tax */}
-        <Row className="border-b px-4 border-slate-100 p-2">
-          <Col xs={4}>
-            <label className="font-semibold mr-2">{t("common.tax")}:</label>
-
-            {!watch("tax.show") ? (
-              <Tooltip title={t("sales.editTax")}>
-                <Button
-                  icon={<EditOutlined />}
-                  size="small"
-                  onClick={() => {
-                    setValue("tax.show", true);
-                  }}
-                />
-              </Tooltip>
-            ) : (
-              <Space.Compact>
-                <Tooltip title={t("sales.useTax")}>
-                  <Button
-                    icon={<CheckOutlined />}
-                    size="small"
-                    type="success"
-                    onClick={() => {
-                      setValue("tax.show", false);
-                    }}
-                  />
-                </Tooltip>
-                <Tooltip title={t("sales.removeTax")}>
-                  <Button
-                    icon={<CloseOutlined />}
-                    size="small"
-                    type="danger"
-                    onClick={() => {
-                      setValue("tax.note", null);
-                      setValue("tax.amount", 0);
-                      setValue("tax.show", false);
-                    }}
-                  />
-                </Tooltip>
-              </Space.Compact>
-            )}
-          </Col>
-
-          <Col xs={17} className="flex justify-end">
-            {watch("tax.show") ? (
-              <InputNumberCustomAntd
-                divClassName="w-28"
-                formatter={formatterMoney}
-                parser={parserMoney}
-                min={0}
-                controller={{
-                  control,
-                  name: `tax.amount`,
-                }}
-              />
-            ) : (
-              <Tooltip title={t("sales.taxAmount")} className="mr-4">
-                {formatToMoneyDecimal(watch("tax.amount") ?? 0)}
-              </Tooltip>
-            )}
-          </Col>
-
-          <Col xs={24}>
-            <label className="font-semibold">{t("common.note")}: </label>
-            {watch("tax.show") ? (
-              <TextareaCustomAntd
-                divClassName="w-full"
-                controller={{
-                  control,
-                  name: `tax.note`,
-                }}
-              />
-            ) : (
-              <Tooltip title={watch("tax.note")}>
-                <TextArea readOnly value={watch("tax.note") || ""} />
-              </Tooltip>
-            )}
-          </Col>
-        </Row>
+        <SaleAmountNoteRow
+          control={control}
+          name="tax"
+          label={t("common.tax")}
+          amountLabel={t("sales.taxAmount")}
+        />
 
         {/* Total */}
         <Row className="p-2 px-4 bg-emerald-50 text-black font-bold dark:bg-emerald-950/60 dark:text-emerald-300">

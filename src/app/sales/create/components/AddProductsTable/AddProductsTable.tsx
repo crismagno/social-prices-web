@@ -1,37 +1,38 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import {
   App,
   Button,
-  Col,
   Divider,
   Empty,
   Image,
-  Row,
-  Select,
+  Popover,
   Tooltip,
 } from "antd";
-import { find, includes, map } from "lodash";
+import { find, includes, isEqual, map } from "lodash";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
 import { PlusOutlined } from "@ant-design/icons";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import { TagCategoryCustomAntd } from "../../../../../components/common/TagCategoryCustomAntd/TagCategoryCustomAntd";
-import { TagTagCustomAntd } from "../../../../../components/common/TagTagCustomAntd/TagTagCustomAntd";
+import {
+  countProductFilters,
+  EMPTY_PRODUCT_FILTERS,
+  filtersRequestOf,
+  IProductFilters,
+} from "../../../../../components/common/ProductFilters/product-filters";
+import { ProductFiltersButton } from "../../../../../components/common/ProductFilters/ProductFiltersButton";
+import { ProductFiltersPanel } from "../../../../../components/common/ProductFilters/ProductFiltersPanel";
 import { InputNumberCustomAntd } from "../../../../../components/custom/antd/InputNumberCustomAntd/InputNumberCustomAntd";
 import TableCustomAntd2 from "../../../../../components/custom/antd/TableCustomAntd2/TableCustomAntd2";
 import useLanguageData from "../../../../../data/context/language/useLanguageData";
 import { serviceMethodsInstance } from "../../../../../services/social-prices-api/service-methods";
 import CategoriesEnum from "../../../../../shared/business/categories/categories.enum";
-import { ICategory } from "../../../../../shared/business/categories/categories.interface";
 import { IProductItem } from "../../../../../shared/business/product-items/product-items.interface";
 import { IProduct } from "../../../../../shared/business/products/products.interface";
 import { IStore } from "../../../../../shared/business/stores/stores.interface";
 import TagsEnum from "../../../../../shared/business/tags/tags.enum";
-import { ITag } from "../../../../../shared/business/tags/tags.interface";
-import { sortArray } from "../../../../../shared/utils/array/array-functions";
 import { getImageUrl } from "../../../../../shared/utils/images/images-url";
 import ImagesEnum from "../../../../../shared/utils/images/images.enum";
 import {
@@ -59,6 +60,11 @@ const formSchema = z.object({
 });
 
 type TFormSchema = z.infer<typeof formSchema>;
+
+// How long the filters wait for the user to stop typing before they search.
+const FILTERS_DEBOUNCE_MS: number = 400;
+
+const FILTERS_PANEL_WIDTH_PX: number = 420;
 
 export interface IProductToAddOnSale {
   productId: string;
@@ -95,11 +101,24 @@ export const AddProductsTable: React.FC<Props> = ({
 
   const [formValues, setFormValues] = useState<TFormSchema>();
 
-  const [categoriesIds, setCategoriesIds] = useState<string[]>([]);
+  const [filters, setFilters] = useState<IProductFilters>(
+    EMPTY_PRODUCT_FILTERS,
+  );
 
-  const [tagsIds, setTagsIds] = useState<string[]>([]);
+  const [appliedFilters, setAppliedFilters] = useState<
+    Record<string, unknown>
+  >(filtersRequestOf(EMPTY_PRODUCT_FILTERS, selectedStoreIds));
 
-  const [isActive, setIsActive] = useState<Array<boolean | null>>();
+  const [isFiltersOpen, setIsFiltersOpen] = useState<boolean>(false);
+
+  // The filters live outside the table's own state, which the table replaces
+  // on every page or sort change.
+  const productsTableStateRequest = useMemo<
+    ITableStateRequest<IProduct> | undefined
+  >(
+    () => ({ ...tableStateRequest, filters: appliedFilters }),
+    [tableStateRequest, appliedFilters],
+  );
 
   const { control, getValues } = useForm<TFormSchema>({
     values: formValues,
@@ -107,7 +126,7 @@ export const AddProductsTable: React.FC<Props> = ({
   });
 
   const { isLoading, products, total, fetchFindProductsByUserTableState } =
-    useFindProductsByUserTableState(tableStateRequest);
+    useFindProductsByUserTableState(productsTableStateRequest);
 
   const { categories, isLoading: isLoadingCategories } =
     useFindCategoriesByType(CategoriesEnum.Type.PRODUCT);
@@ -139,11 +158,32 @@ export const AddProductsTable: React.FC<Props> = ({
   }, [products]);
 
   useEffect(() => {
-    setTableStateRequest((prevState) => ({
-      ...prevState,
-      filters: { storeIds: selectedStoreIds, categoriesIds, tagsIds, isActive },
-    }));
-  }, [selectedStoreIds, categoriesIds, tagsIds, isActive]);
+    const nextFilters: Record<string, unknown> = filtersRequestOf(
+      filters,
+      selectedStoreIds,
+    );
+
+    const timeout = setTimeout(() => {
+      if (isEqual(nextFilters, appliedFilters)) {
+        return;
+      }
+
+      setAppliedFilters(nextFilters);
+
+      // A new filter starts over from the first page.
+      setTableStateRequest((prevState) => ({
+        ...prevState,
+        pagination: { ...prevState?.pagination, current: 1, skip: undefined },
+      }));
+    }, FILTERS_DEBOUNCE_MS);
+
+    return () => clearTimeout(timeout);
+  }, [filters, selectedStoreIds, appliedFilters]);
+
+  const changeFilters = (changes: Partial<IProductFilters>) =>
+    setFilters((prevState) => ({ ...prevState, ...changes }));
+
+  const filtersCount: number = countProductFilters(filters);
 
   const getStore = (storeId: string): IStore | undefined =>
     find(stores, { _id: storeId });
@@ -288,70 +328,6 @@ export const AddProductsTable: React.FC<Props> = ({
 
   return (
     <div>
-      <Row gutter={[4, 4]}>
-        <Col md={8}>
-          <Select
-            onChange={setCategoriesIds}
-            allowClear
-            placeholder={t("sales.filterByCategories")}
-            mode="multiple"
-            style={{ width: "100%" }}
-          >
-            {map(categories, (category: ICategory) => (
-              <Select.Option key={category._id} value={category._id}>
-                <TagCategoryCustomAntd category={category} useTag={false} />
-              </Select.Option>
-            ))}
-          </Select>
-        </Col>
-
-        <Col md={8}>
-          <Select
-            onChange={setTagsIds}
-            allowClear
-            placeholder={t("sales.filterByTags")}
-            mode="multiple"
-            style={{ width: "100%" }}
-          >
-            {map(sortArray(tags, "name"), (tag: ITag) => (
-              <Select.Option key={tag._id} value={tag._id}>
-                <TagTagCustomAntd tag={tag} useTag={false} />
-              </Select.Option>
-            ))}
-          </Select>
-        </Col>
-
-        <Col md={3}>
-          <Select
-            defaultValue={null}
-            onChange={(value: boolean | null) =>
-              setIsActive(value == null ? [] : [value])
-            }
-            placeholder={t("sales.filterByActive")}
-            style={{ width: "100%" }}
-          >
-            <Select.Option key={"BOTH"} value={null}>
-              {t("sales.both")}
-            </Select.Option>
-
-            <Select.Option key={"ACTIVE"} value={true}>
-              {t("common.active")}
-            </Select.Option>
-
-            <Select.Option key={"INACTIVE"} value={false}>
-              {t("common.inactive")}
-            </Select.Option>
-          </Select>
-        </Col>
-
-        <Col md={5} className="flex justify-end">
-          <AddProductButton
-            buttonProps={{ text: t("sales.product"), className: "ml-1" }}
-            onCreate={handleAddProductToSaleByCreate}
-          />
-        </Col>
-      </Row>
-
       <TableCustomAntd2<IProduct>
         rowKey={"_id"}
         tableStateRequest={tableStateRequest}
@@ -489,7 +465,46 @@ export const AddProductsTable: React.FC<Props> = ({
           ),
           rowExpandable: () => true,
         }}
-        search={{ placeholder: t("products.searchProducts") }}
+        search={{
+          placeholder: t("products.searchProducts"),
+          extra: (
+            <>
+              <Popover
+                trigger="click"
+                placement="bottomRight"
+                open={isFiltersOpen}
+                onOpenChange={setIsFiltersOpen}
+                content={
+                  <div
+                    style={{ width: FILTERS_PANEL_WIDTH_PX, maxWidth: "80vw" }}
+                  >
+                    <ProductFiltersPanel
+                      compact
+                      showActive
+                      filters={filters}
+                      categories={categories}
+                      tags={tags}
+                      onChange={changeFilters}
+                      onClear={() => setFilters(EMPTY_PRODUCT_FILTERS)}
+                    />
+                  </div>
+                }
+              >
+                <span>
+                  <ProductFiltersButton
+                    count={filtersCount}
+                    isOpen={isFiltersOpen}
+                  />
+                </span>
+              </Popover>
+
+              <AddProductButton
+                buttonProps={{ text: t("sales.product") }}
+                onCreate={handleAddProductToSaleByCreate}
+              />
+            </>
+          ),
+        }}
         loading={isLoading || isLoadingCategories || isLoadingTags}
         total={total}
         className="overflow-auto"

@@ -45,6 +45,7 @@ const OPTIONS: Partial<
   [T.IMAGE]: ["width", "align"],
   [T.VIDEO]: ["width"],
   [T.BOX]: ["tone", "align", "width"],
+  [T.SLIDER]: ["width"],
   [T.TABS]: [
     "menuStyle",
     "menuSide",

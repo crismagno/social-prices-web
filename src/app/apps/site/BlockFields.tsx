@@ -39,6 +39,8 @@ interface Props {
   showItems?: boolean;
   /** Cards have no heading of their own: only their items. */
   showHeading?: boolean;
+  /** A part placed on the page by the builder does not ask for its page. */
+  showPage?: boolean;
 }
 
 const move = <T,>(list: T[], from: number, to: number): T[] => {
@@ -58,6 +60,7 @@ const BlockFields = ({
   onChange,
   showItems = true,
   showHeading = true,
+  showPage = true,
 }: Props) => {
   const { t } = useLanguageData();
 
@@ -101,26 +104,32 @@ const BlockFields = ({
   return (
     <>
       <Form layout="vertical">
-        <Form.Item label={t("storeSite.editor.blocks.page")}>
-          <Select
-            value={block.pageKey ?? HOME_PAGE}
-            options={
-              block.pageKey &&
-              !pages.some((page: IStoreSitePage) => page.key === block.pageKey)
-                ? [
-                    ...pageOptions,
-                    {
-                      value: block.pageKey,
-                      label: t("storeSite.editor.blocks.removedPage"),
-                    },
-                  ]
-                : pageOptions
-            }
-            onChange={(value: string) =>
-              onChange(() => ({ pageKey: value === HOME_PAGE ? null : value }))
-            }
-          />
-        </Form.Item>
+        {showPage && (
+          <Form.Item label={t("storeSite.editor.blocks.page")}>
+            <Select
+              value={block.pageKey ?? HOME_PAGE}
+              options={
+                block.pageKey &&
+                !pages.some(
+                  (page: IStoreSitePage) => page.key === block.pageKey,
+                )
+                  ? [
+                      ...pageOptions,
+                      {
+                        value: block.pageKey,
+                        label: t("storeSite.editor.blocks.removedPage"),
+                      },
+                    ]
+                  : pageOptions
+              }
+              onChange={(value: string) =>
+                onChange(() => ({
+                  pageKey: value === HOME_PAGE ? null : value,
+                }))
+              }
+            />
+          </Form.Item>
+        )}
         {showHeading && (
           <>
             <Form.Item label={t("storeSite.editor.blocks.kicker")}>

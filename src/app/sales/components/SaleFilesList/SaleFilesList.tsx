@@ -10,10 +10,8 @@ import { Empty, Upload, UploadFile } from "antd";
 import { map } from "lodash";
 
 import { ISale } from "../../../../shared/business/sales/sale.interface";
-import {
-  getFileUrl,
-  isImageFile,
-} from "../../../../shared/utils/images/images-helper";
+import { useUploadFilePreview } from "../../../../components/common/FilePreview/useUploadFilePreview";
+import { isImageFile } from "../../../../shared/utils/images/images-helper";
 import { getImageUrl } from "../../../../shared/utils/images/images-url";
 import ImagesEnum from "../../../../shared/utils/images/images.enum";
 
@@ -24,6 +22,7 @@ interface Props {
 export const SaleFilesList: React.FC<Props> = ({ sale }) => {
   const { t } = useLanguageData();
   const [fileList, setFileList] = useState<UploadFile[]>([]);
+  const { onPreview, previewModal } = useUploadFilePreview();
 
   useEffect(() => {
     if (sale?.filesUrl?.length) {
@@ -40,25 +39,6 @@ export const SaleFilesList: React.FC<Props> = ({ sale }) => {
       setFileList(saleFilesUrlToFileList);
     }
   }, [sale]);
-
-  const onPreview = async (file: UploadFile) => {
-    const src: string | null = (file.url || (await getFileUrl(file))) as
-      | string
-      | null;
-
-    const newWindow: Window | null = window.open();
-
-    if (newWindow) {
-      newWindow.document.write(
-        `<iframe 
-            src="${src}" 
-            frameborder="0" 
-            style="border:0; top:0; left:0; bottom:0; right:0; width:100%; height:100%; position:fixed;"
-            allowfullscreen>
-          </iframe>`
-      );
-    }
-  };
 
   if (fileList.length === 0) {
     return (
@@ -80,6 +60,7 @@ export const SaleFilesList: React.FC<Props> = ({ sale }) => {
           listType="picture-card"
           fileList={fileList}
           onPreview={onPreview}
+          isImageUrl={isImageFile}
           showUploadList={{ showRemoveIcon: false }}
           iconRender={(file) =>
             isImageFile(file) ? (
@@ -101,6 +82,8 @@ export const SaleFilesList: React.FC<Props> = ({ sale }) => {
           }
         ></Upload>
       </div>
+
+      {previewModal}
     </div>
   );
 };

@@ -93,6 +93,7 @@ const WITH_BLOCK_FIELDS: StoreSitesEnum.BlockType[] = [
   T.TEXT,
   T.IMAGE,
   T.BOX,
+  T.SLIDER,
   T.MAP,
   T.FORM,
   T.SEARCH,
@@ -526,6 +527,8 @@ const BuilderTab = ({
             {selected.type === T.MARQUEE ? (
               <MarqueeFields
                 block={selected}
+                pages={pages}
+                storeId={storeId}
                 onChange={(change) =>
                   builder.updateSection(selected.key, change)
                 }

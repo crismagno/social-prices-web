@@ -405,6 +405,21 @@
     "filterByCategories": "Filter by Categories",
     "filterByTags": "Filter by Tags",
     "filterByActive": "Filter by Active",
+    "amountNotePlaceholder": "Description (optional)",
+    "moreFilters": "More filters",
+    "clearFilters": "Clear filters",
+    "filterByBrand": "Filter by brand",
+    "filterByLocation": "Filter by location",
+    "filterByStock": "Filter by stock",
+    "inStock": "In stock",
+    "outOfStock": "Out of stock",
+    "filterByPriceMin": "Min price",
+    "filterByPriceMax": "Max price",
+    "filterByYear": "Made for the year",
+    "filterMin": "Min",
+    "filterMax": "Max",
+    "filterByDynamicFieldName": "Custom field name",
+    "filterByDynamicFieldValue": "Custom field value",
     "productNotFound": "Product not found",
     "productQuantityInvalid": "Product quantity invalid",
     "productHasNoActiveProductItems": "This product has no active product items",
@@ -2994,7 +3009,7 @@
       "marquee": {
         "show": "Show the running strip",
         "items": "Phrases",
-        "itemsHint": "One short phrase per line, up to 20.",
+        "itemsHint": "Add up to 20 items. Each one is a short phrase and, if you want, an image, a description and a button. With any of those, the strip shows them side by side and stops under the pointer.",
         "style": {
           "title": "Strip style",
           "speed": "Speed",
@@ -3021,6 +3036,13 @@
           "background": "Background colour",
           "color": "Text colour",
           "colorHint": "Empty uses the template's colour.",
+          "itemLayout": "Item layout",
+          "itemLayoutHint": "Used when an item has an image, a description or a button.",
+          "itemLayouts": {
+            "ROW": "Side by side",
+            "BUTTON_BELOW": "Button below",
+            "STACKED": "Image on top"
+          },
           "pause": "Pause under the pointer"
         }
       },
@@ -3520,6 +3542,18 @@
             "text": "Text",
             "button": "Show a button"
           },
+          "SLIDER": {
+            "imageUrl": "Image (optional)",
+            "title": "Title",
+            "text": "Text",
+            "button": "Show a button"
+          },
+          "MARQUEE": {
+            "title": "Phrase",
+            "text": "Description (optional)",
+            "imageUrl": "Image (optional)",
+            "button": "Show a button"
+          },
           "CARDS": {
             "imageUrl": "Photo (optional)",
             "title": "Title",
@@ -3847,6 +3881,23 @@
               }
             ]
           },
+          "SLIDER": {
+            "title": "Get to know it",
+            "items": [
+              {
+                "title": "Design",
+                "text": "A look made to last."
+              },
+              {
+                "title": "Performance",
+                "text": "Fast when it matters."
+              },
+              {
+                "title": "Details",
+                "text": "Every part thought through."
+              }
+            ]
+          },
           "TABS": {
             "items": [
               "First item",
@@ -3901,6 +3952,7 @@
           "IMAGE": "Image",
           "VIDEO": "Video",
           "BOX": "Box",
+          "SLIDER": "Slider",
           "SPACER": "Spacer",
           "DIVIDER": "Divider",
           "FEATURES": "Features",
@@ -3930,6 +3982,7 @@
           "IMAGE": "One image with a caption",
           "VIDEO": "An uploaded or YouTube/Vimeo video",
           "BOX": "1 to 20 boxes with image, text and button",
+          "SLIDER": "Slides with image, text and button to drag sideways",
           "SPACER": "Empty space between sections",
           "DIVIDER": "A line, dots or a wave",
           "FEATURES": "Cards with icon, title and text",

@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 import {
   ColorPicker,
   Divider,
@@ -10,76 +8,45 @@ import {
   Segmented,
   Space,
   Switch,
+  Typography,
 } from "antd";
 
 import { ArrowLeftOutlined, ArrowRightOutlined } from "@ant-design/icons";
 
 import useLanguageData from "../../../data/context/language/useLanguageData";
-import {
-  BLOCK_LIMITS,
-  IStoreSiteBlock,
-  IStoreSiteBlockItem,
-  maxItemsOf,
-  newBlockItem,
-} from "../../../shared/business/store-sites/store-site-blocks";
+import { IStoreSiteBlock } from "../../../shared/business/store-sites/store-site-blocks";
 import {
   IStoreSiteMarqueeStyle,
   MARQUEE_SEPARATORS,
   MARQUEE_SEPARATOR_MAX,
   siteMarqueeStyleOf,
 } from "../../../shared/business/store-sites/store-site-marquee-style";
+import { IStoreSitePage } from "../../../shared/business/store-sites/store-site-pages";
 import StoreSitesEnum from "../../../shared/business/store-sites/store-sites.enum";
+import BlockFields from "./BlockFields";
 
 interface Props {
   /** A strip with content of its own (see ownPartOf). */
   block: IStoreSiteBlock;
+  /** Where a button of a phrase can lead. */
+  pages: IStoreSitePage[];
+  storeId: string;
   /** Applied to the block as it is then. */
   onChange: (
     change: (block: IStoreSiteBlock) => Partial<IStoreSiteBlock>,
   ) => void;
 }
 
-const phrasesOf = (block: IStoreSiteBlock): string =>
-  block.items.map((item: IStoreSiteBlockItem) => item.title ?? "").join("\n");
-
 /**
- * One strip of phrases: what it says, one phrase per line, and how it looks
- * and runs. Each strip on the site has its own.
+ * One strip of phrases: what it says, each phrase with a picture, a
+ * description and a button if the owner wants them, and how it looks and runs. Each strip on the site has its own.
  */
-const MarqueeFields = ({ block, onChange }: Props) => {
+const MarqueeFields = ({ block, pages, storeId, onChange }: Props) => {
   const { t } = useLanguageData();
 
   const marqueeStyle: IStoreSiteMarqueeStyle = siteMarqueeStyleOf(
     block.settings.marquee,
   );
-
-  // The text as typed, empty lines and all: the block keeps only the phrases.
-  const [phrases, setPhrasesState] = useState<string>(phrasesOf(block));
-
-  // Another strip picked: its own phrases.
-  useEffect(() => {
-    setPhrasesState(phrasesOf(block));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [block.key]);
-
-  const setPhrases = (text: string): void => {
-    setPhrasesState(text);
-
-    const lines: string[] = text
-      .split("\n")
-      .map((line: string) => line.trim().slice(0, BLOCK_LIMITS.itemTitle))
-      .filter(Boolean)
-      .slice(0, maxItemsOf(block.type));
-
-    onChange((current: IStoreSiteBlock) => ({
-      // A phrase that did not change keeps its item.
-      items: lines.map((line: string, index: number): IStoreSiteBlockItem => ({
-        ...(current.items[index] ?? newBlockItem(current.type)),
-        title: line,
-      })),
-      settings: { ...current.settings, isOwn: true },
-    }));
-  };
 
   const setStyle = (patch: Partial<IStoreSiteMarqueeStyle>): void =>
     onChange((current: IStoreSiteBlock) => ({
@@ -95,19 +62,27 @@ const MarqueeFields = ({ block, onChange }: Props) => {
     !MARQUEE_SEPARATORS.includes(marqueeStyle.separator);
 
   return (
-    <Form layout="vertical">
-      <Form.Item
-        label={t("storeSite.editor.marquee.items")}
-        extra={t("storeSite.editor.marquee.itemsHint")}
-      >
-        <Input.TextArea
-          rows={5}
-          value={phrases}
-          onChange={(event) => setPhrases(event.target.value)}
-        />
-      </Form.Item>
+    <>
+      <Typography.Paragraph type="secondary">
+        {t("storeSite.editor.marquee.itemsHint")}
+      </Typography.Paragraph>
 
-      <>
+      {/* Each phrase with its picture, description and button, if any. */}
+      <BlockFields
+        block={block}
+        pages={pages}
+        storeId={storeId}
+        showHeading={false}
+        showPage={false}
+        onChange={(change) =>
+          onChange((current: IStoreSiteBlock) => ({
+            ...change(current),
+            settings: { ...current.settings, isOwn: true },
+          }))
+        }
+      />
+
+      <Form layout="vertical">
         <Divider orientation="left" plain>
           {t("storeSite.editor.marquee.style.title")}
         </Divider>
@@ -190,6 +165,28 @@ const MarqueeFields = ({ block, onChange }: Props) => {
             )}
           </Space>
         </Form.Item>
+        <Form.Item
+          label={t("storeSite.editor.marquee.style.itemLayout")}
+          extra={t("storeSite.editor.marquee.style.itemLayoutHint")}
+        >
+          <Segmented<StoreSitesEnum.MarqueeItemLayout>
+            value={marqueeStyle.itemLayout}
+            onChange={(itemLayout) => setStyle({ itemLayout })}
+            options={Object.values(StoreSitesEnum.MarqueeItemLayout).map(
+              (itemLayout: StoreSitesEnum.MarqueeItemLayout) => ({
+                value: itemLayout,
+                label: t(
+                  `storeSite.editor.marquee.style.itemLayouts.${itemLayout}`,
+                ),
+              }),
+            )}
+            style={{
+              flexWrap: "wrap",
+              display: "inline-flex",
+              maxWidth: "100%",
+            }}
+          />
+        </Form.Item>
         <Form.Item label={t("storeSite.editor.marquee.style.size")}>
           <Segmented<StoreSitesEnum.MarqueeSize>
             value={marqueeStyle.size}
@@ -235,8 +232,8 @@ const MarqueeFields = ({ block, onChange }: Props) => {
             onChange={(pauseOnHover: boolean) => setStyle({ pauseOnHover })}
           />
         </Form.Item>
-      </>
-    </Form>
+      </Form>
+    </>
   );
 };
 

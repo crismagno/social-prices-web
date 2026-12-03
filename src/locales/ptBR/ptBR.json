@@ -405,6 +405,21 @@
     "filterByCategories": "Filtrar por Categorias",
     "filterByTags": "Filtrar por Etiquetas",
     "filterByActive": "Filtrar por Ativo",
+    "amountNotePlaceholder": "Descrição (opcional)",
+    "moreFilters": "Mais filtros",
+    "clearFilters": "Limpar filtros",
+    "filterByBrand": "Filtrar por marca",
+    "filterByLocation": "Filtrar por localização",
+    "filterByStock": "Filtrar por estoque",
+    "inStock": "Com estoque",
+    "outOfStock": "Sem estoque",
+    "filterByPriceMin": "Preço mínimo",
+    "filterByPriceMax": "Preço máximo",
+    "filterByYear": "Feito para o ano",
+    "filterMin": "Mín",
+    "filterMax": "Máx",
+    "filterByDynamicFieldName": "Nome do campo personalizado",
+    "filterByDynamicFieldValue": "Valor do campo personalizado",
     "productNotFound": "Produto não encontrado",
     "productQuantityInvalid": "Quantidade de produto inválida",
     "productHasNoActiveProductItems": "Este produto não possui itens de produto ativos",
@@ -2997,7 +3012,7 @@
       "marquee": {
         "show": "Mostrar a faixa rolando",
         "items": "Frases",
-        "itemsHint": "Uma frase curta por linha, até 20.",
+        "itemsHint": "Adicione até 20 itens. Cada um é uma frase curta e, se quiser, uma imagem, uma descrição e um botão. Com qualquer um deles, a faixa mostra tudo lado a lado e para sob o ponteiro.",
         "style": {
           "title": "Estilo da faixa",
           "speed": "Velocidade",
@@ -3024,6 +3039,13 @@
           "background": "Cor de fundo",
           "color": "Cor do texto",
           "colorHint": "Vazio usa a cor do template.",
+          "itemLayout": "Disposição do item",
+          "itemLayoutHint": "Vale quando um item tem imagem, descrição ou botão.",
+          "itemLayouts": {
+            "ROW": "Lado a lado",
+            "BUTTON_BELOW": "Botão abaixo",
+            "STACKED": "Imagem acima"
+          },
           "pause": "Pausar ao passar o mouse"
         }
       },
@@ -3523,6 +3545,18 @@
             "text": "Texto",
             "button": "Mostrar um botão"
           },
+          "SLIDER": {
+            "imageUrl": "Imagem (opcional)",
+            "title": "Título",
+            "text": "Texto",
+            "button": "Mostrar um botão"
+          },
+          "MARQUEE": {
+            "title": "Frase",
+            "text": "Descrição (opcional)",
+            "imageUrl": "Imagem (opcional)",
+            "button": "Mostrar um botão"
+          },
           "CARDS": {
             "imageUrl": "Foto (opcional)",
             "title": "Título",
@@ -3850,6 +3884,23 @@
               }
             ]
           },
+          "SLIDER": {
+            "title": "Conheça de perto",
+            "items": [
+              {
+                "title": "Design",
+                "text": "Um visual feito para durar."
+              },
+              {
+                "title": "Desempenho",
+                "text": "Rápido quando importa."
+              },
+              {
+                "title": "Detalhes",
+                "text": "Cada parte bem pensada."
+              }
+            ]
+          },
           "TABS": {
             "items": [
               "Primeiro item",
@@ -3904,6 +3955,7 @@
           "IMAGE": "Imagem",
           "VIDEO": "Vídeo",
           "BOX": "Caixa",
+          "SLIDER": "Slider",
           "SPACER": "Espaçador",
           "DIVIDER": "Divisor",
           "FEATURES": "Diferenciais",
@@ -3933,6 +3985,7 @@
           "IMAGE": "Uma imagem com legenda",
           "VIDEO": "Um vídeo enviado ou do YouTube/Vimeo",
           "BOX": "1 a 20 caixas com imagem, texto e botão",
+          "SLIDER": "Slides com imagem, texto e botão para arrastar para o lado",
           "SPACER": "Espaço vazio entre faixas",
           "DIVIDER": "Uma linha, pontos ou onda",
           "FEATURES": "Cards com ícone, título e texto",

@@ -1,16 +1,30 @@
 import { useEffect, useMemo, useState } from "react";
 
-import { App, Select } from "antd";
+import { App, Popover, Select } from "antd";
+import { isEqual } from "lodash";
 
 import useLanguageData from "../../../data/context/language/useLanguageData";
+import { useFindCategoriesByType } from "../../../app/categories/useFindCategoriesByType";
 import { useFindProductsByUserTableState } from "../../../app/products/useFindProductsByUserTableState";
+import { useFindTagsByType } from "../../../app/tags/useFindTagsByType";
 import { SelectProductItemModal } from "../../../app/sales/create/components/SelectProductItemModal/SelectProductItemModal";
 import { serviceMethodsInstance } from "../../../services/social-prices-api/service-methods";
+import CategoriesEnum from "../../../shared/business/categories/categories.enum";
 import { IProductItem } from "../../../shared/business/product-items/product-items.interface";
 import { IProduct } from "../../../shared/business/products/products.interface";
+import TagsEnum from "../../../shared/business/tags/tags.enum";
 import { createTableState } from "../../../shared/utils/table/table-state";
 import { ITableStateRequest } from "../../../shared/utils/table/table-state.interface";
 import { formatToMoneyDecimal } from "../../../shared/utils/strings/string";
+
+import {
+  countProductFilters,
+  EMPTY_PRODUCT_FILTERS,
+  filtersRequestOf,
+  IProductFilters,
+} from "../ProductFilters/product-filters";
+import { ProductFiltersButton } from "../ProductFilters/ProductFiltersButton";
+import { ProductFiltersPanel } from "../ProductFilters/ProductFiltersPanel";
 
 export interface IFastSaleItem {
   storeId: string;
@@ -31,6 +45,11 @@ interface Props {
 
 const SEARCH_DEBOUNCE_MS: number = 300;
 
+// How long the filters wait for the user to stop typing before they search.
+const FILTERS_DEBOUNCE_MS: number = 400;
+
+const FILTERS_PANEL_WIDTH_PX: number = 420;
+
 export const FastSaleProductPicker: React.FC<Props> = ({
   storeId,
   onAddItem,
@@ -44,6 +63,31 @@ export const FastSaleProductPicker: React.FC<Props> = ({
   const [pendingProductItems, setPendingProductItems] = useState<
     IProductItem[]
   >([]);
+
+  const [filters, setFilters] = useState<IProductFilters>(
+    EMPTY_PRODUCT_FILTERS,
+  );
+  const [debouncedFilters, setDebouncedFilters] = useState<IProductFilters>(
+    EMPTY_PRODUCT_FILTERS,
+  );
+  const [isFiltersOpen, setIsFiltersOpen] = useState<boolean>(false);
+
+  const { categories } = useFindCategoriesByType(CategoriesEnum.Type.PRODUCT);
+
+  // The same tags the sale creation page filters products by.
+  const { tags } = useFindTagsByType(TagsEnum.Type.SALE);
+
+  useEffect(() => {
+    const timeout = setTimeout(
+      () =>
+        setDebouncedFilters((prevState) =>
+          isEqual(prevState, filters) ? prevState : filters,
+        ),
+      FILTERS_DEBOUNCE_MS,
+    );
+
+    return () => clearTimeout(timeout);
+  }, [filters]);
 
   useEffect(() => {
     const timeout = setTimeout(
@@ -59,11 +103,15 @@ export const FastSaleProductPicker: React.FC<Props> = ({
     () =>
       createTableState({
         search: debouncedSearch,
-        filters: { isActive: [true], storeIds: storeId ? [storeId] : [] },
+        // Only active products can be sold here, whatever the filters say.
+        filters: {
+          ...filtersRequestOf(debouncedFilters, storeId ? [storeId] : []),
+          isActive: [true],
+        },
         sort: { field: "createdAt", order: "descend" },
         pagination: { current: undefined, pageSize: 10, skip: 0, total: 0 },
       }),
-    [debouncedSearch, storeId],
+    [debouncedSearch, debouncedFilters, storeId],
   );
 
   const { products, isLoading } = useFindProductsByUserTableState(tableState);
@@ -119,6 +167,8 @@ export const FastSaleProductPicker: React.FC<Props> = ({
     }
   };
 
+  const filtersCount: number = countProductFilters(filters);
+
   const closePendingModal = () => {
     setPendingProduct(null);
     setPendingProductItems([]);
@@ -126,30 +176,57 @@ export const FastSaleProductPicker: React.FC<Props> = ({
 
   return (
     <>
-      <Select
-        showSearch
-        value={undefined}
-        filterOption={false}
-        loading={isLoading}
-        disabled={!storeId}
-        onSearch={setSearch}
-        onSelect={(productId) => {
-          if (productId) handleSelectProduct(productId as string);
-        }}
-        placeholder={t("sales.fastSaleSearchProducts")}
-        className="w-full"
-        options={products.map((product: IProduct) => ({
-          value: product._id,
-          label: (
-            <div className="flex justify-between">
-              <span className="truncate">{product.name}</span>
-              <span className="ml-2 text-gray-400">
-                {formatToMoneyDecimal(product.price)}
-              </span>
+      <div className="flex items-center gap-2">
+        <Select
+          showSearch
+          value={undefined}
+          filterOption={false}
+          loading={isLoading}
+          disabled={!storeId}
+          onSearch={setSearch}
+          onSelect={(productId) => {
+            if (productId) handleSelectProduct(productId as string);
+          }}
+          placeholder={t("sales.fastSaleSearchProducts")}
+          className="min-w-0 flex-1"
+          options={products.map((product: IProduct) => ({
+            value: product._id,
+            label: (
+              <div className="flex justify-between">
+                <span className="truncate">{product.name}</span>
+                <span className="ml-2 text-gray-400">
+                  {formatToMoneyDecimal(product.price)}
+                </span>
+              </div>
+            ),
+          }))}
+        />
+
+        <Popover
+          trigger="click"
+          placement="bottomRight"
+          open={isFiltersOpen}
+          onOpenChange={setIsFiltersOpen}
+          content={
+            <div style={{ width: FILTERS_PANEL_WIDTH_PX, maxWidth: "80vw" }}>
+              <ProductFiltersPanel
+                compact
+                filters={filters}
+                categories={categories}
+                tags={tags}
+                onChange={(changes: Partial<IProductFilters>) =>
+                  setFilters((prevState) => ({ ...prevState, ...changes }))
+                }
+                onClear={() => setFilters(EMPTY_PRODUCT_FILTERS)}
+              />
             </div>
-          ),
-        }))}
-      />
+          }
+        >
+          <span>
+            <ProductFiltersButton count={filtersCount} isOpen={isFiltersOpen} />
+          </span>
+        </Popover>
+      </div>
 
       <SelectProductItemModal
         product={pendingProduct}

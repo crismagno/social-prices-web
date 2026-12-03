@@ -47,7 +47,9 @@ export const ITEM_FIELDS: Partial<Record<StoreSitesEnum.BlockType, TField[]>> =
     [StoreSitesEnum.BlockType.STEPS]: ["title", "text"],
     [StoreSitesEnum.BlockType.IMAGE]: ["imageUrl", "text"],
     [StoreSitesEnum.BlockType.BOX]: ["imageUrl", "title", "text", "button"],
+    [StoreSitesEnum.BlockType.SLIDER]: ["imageUrl", "title", "text", "button"],
     [StoreSitesEnum.BlockType.CTA]: [],
+    [StoreSitesEnum.BlockType.MARQUEE]: ["title", "text", "imageUrl", "button"],
     [StoreSitesEnum.BlockType.CARDS]: ["imageUrl", "title", "text"],
   };
 

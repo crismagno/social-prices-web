@@ -39,6 +39,8 @@ import BlockSteps from "./BlockSteps";
 import BlockTeam from "./BlockTeam";
 import BlockTestimonials from "./BlockTestimonials";
 import MarqueeStyle from "./MarqueeStyle";
+import PieceMarquee, { isRichMarquee } from "./PieceMarquee";
+import PieceSlider from "./PieceSlider";
 import SectionFrame from "./SectionFrame";
 import SiteTabs from "./SiteTabs";
 import frameStyles from "./SectionFrame.module.css";
@@ -107,6 +109,7 @@ export const SECTION_COMPONENTS: Partial<
   [StoreSitesEnum.BlockType.VIEWER]: PieceViewer,
   [StoreSitesEnum.BlockType.DIVIDER]: PieceDivider,
   [StoreSitesEnum.BlockType.BOX]: PieceBox,
+  [StoreSitesEnum.BlockType.SLIDER]: PieceSlider,
   [StoreSitesEnum.BlockType.TESTIMONIALS]: BlockTestimonials,
   [StoreSitesEnum.BlockType.LOGOS]: BlockLogos,
   [StoreSitesEnum.BlockType.FEATURES]: BlockFeatures,
@@ -247,6 +250,7 @@ const drawPart = (
   section: IStoreSiteBlock,
   renderPart: (type: TPartType, section: IStoreSiteBlock) => ReactNode,
   marqueeStyle: Partial<IStoreSiteMarqueeStyle> | null | undefined,
+  context: IBlockContext,
 ): ReactNode => {
   const type = section.type as TPartType;
 
@@ -263,7 +267,13 @@ const drawPart = (
           : marqueeStyle
       }
     >
-      {renderPart(type, section)}
+      {/* A strip with pictures, descriptions or buttons is the same in every
+          template; one of phrases alone is the template's. */}
+      {isRichMarquee(section) ? (
+        <PieceMarquee block={section} context={context} />
+      ) : (
+        renderPart(type, section)
+      )}
     </MarqueeStyle>
   ) : (
     renderPart(type, section)
@@ -553,7 +563,11 @@ const BuilderSections = ({
             section.type === StoreSitesEnum.BlockType.TABS
               ? tabs.length > 0 && <SiteTabs block={section} entries={tabs} />
               : isPart
-                ? drawPart(sized, renderPart, marqueeStyle)
+                ? drawPart(sized, renderPart, marqueeStyle, {
+                    siteSlug: rest.siteSlug,
+                    pages: rest.pages,
+                    mode: rest.mode,
+                  })
                 : shown && <BlockSection block={shown} {...rest} />;
 
           return (
@@ -646,7 +660,11 @@ const SiteSections = ({
     <SectionHeight section={section}>
       <SectionBackground background={section.settings.background}>
         {isPartType(section.type) ? (
-          drawPart(section, renderPart, marqueeStyle)
+          drawPart(section, renderPart, marqueeStyle, {
+            siteSlug: rest.siteSlug,
+            pages: rest.pages,
+            mode: rest.mode,
+          })
         ) : (
           <BlockSection block={section} {...rest} />
         )}

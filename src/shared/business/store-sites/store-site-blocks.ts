@@ -211,6 +211,7 @@ const WITH_ITEMS: StoreSitesEnum.BlockType[] = [
   StoreSitesEnum.BlockType.STEPS,
   StoreSitesEnum.BlockType.IMAGE,
   StoreSitesEnum.BlockType.BOX,
+  StoreSitesEnum.BlockType.SLIDER,
   StoreSitesEnum.BlockType.TABS,
   // Components with content of their own: the phrases, the cards.
   StoreSitesEnum.BlockType.MARQUEE,
@@ -261,6 +262,9 @@ export const isUsableItem = (
     case StoreSitesEnum.BlockType.IMAGE:
       return !!item.imageUrl;
     case StoreSitesEnum.BlockType.BOX:
+    case StoreSitesEnum.BlockType.SLIDER:
+    // A phrase of a strip may come with a picture, a description, a button.
+    case StoreSitesEnum.BlockType.MARQUEE:
       return (
         !!item.title?.trim() ||
         !!item.text?.trim() ||
@@ -321,7 +325,9 @@ const itemOf = (
     rating: type === StoreSitesEnum.BlockType.TESTIMONIALS ? rating : null,
     button:
       (type === StoreSitesEnum.BlockType.BOX ||
-        type === StoreSitesEnum.BlockType.FAQ) &&
+        type === StoreSitesEnum.BlockType.SLIDER ||
+        type === StoreSitesEnum.BlockType.FAQ ||
+        type === StoreSitesEnum.BlockType.MARQUEE) &&
       source.button
         ? buttonOf(source.button)
         : null,
@@ -417,7 +423,7 @@ export const blockSettingsOf = (
       ? (oneOf(source.align, Object.values(StoreSitesEnum.SectionAlign)) ??
         StoreSitesEnum.SectionAlign.CENTER)
       : null,
-    width: uses(T.IMAGE, T.VIDEO, T.BOX)
+    width: uses(T.IMAGE, T.VIDEO, T.BOX, T.SLIDER)
       ? (oneOf(source.width, Object.values(StoreSitesEnum.SectionWidth)) ??
         StoreSitesEnum.SectionWidth.WIDE)
       : null,

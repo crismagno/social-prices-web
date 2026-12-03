@@ -5,14 +5,12 @@ import React, { useEffect, useState } from "react";
 import { Upload, UploadFile, UploadProps } from "antd";
 import { map } from "lodash";
 
+import { useUploadFilePreview } from "../../../../../components/common/FilePreview/useUploadFilePreview";
 import ImageEditUpload from "../../../../../components/common/ImageEditor/ImageEditUpload";
 import useLanguageData from "../../../../../data/context/language/useLanguageData";
 import { ISale } from "../../../../../shared/business/sales/sale.interface";
 import FilesEnum from "../../../../../shared/utils/files/files.enum";
-import {
-  getFileUrl,
-  isImageFile,
-} from "../../../../../shared/utils/images/images-helper";
+import { isImageFile } from "../../../../../shared/utils/images/images-helper";
 import { getImageUrl } from "../../../../../shared/utils/images/images-url";
 import ImagesEnum from "../../../../../shared/utils/images/images.enum";
 
@@ -24,6 +22,7 @@ interface Props {
 export const AddSaleFiles: React.FC<Props> = ({ sale, onSetFileList }) => {
   const { t } = useLanguageData();
   const [fileList, setFileList] = useState<UploadFile[]>([]);
+  const { onPreview, previewModal } = useUploadFilePreview();
 
   useEffect(() => {
     if (sale?.filesUrl?.length) {
@@ -46,27 +45,17 @@ export const AddSaleFiles: React.FC<Props> = ({ sale, onSetFileList }) => {
   }, [sale?.filesUrl]);
 
   const onChange: UploadProps["onChange"] = ({ fileList: newFileList }) => {
-    setFileList(newFileList);
-    onSetFileList(newFileList);
-  };
+    // The list only offers the preview (the eye) for a file with an address,
+    // and a file just picked that is not a picture has none: it is given one.
+    const previewableFileList: UploadFile[] = newFileList.map(
+      (file: UploadFile): UploadFile =>
+        file.url || file.thumbUrl || !file.originFileObj
+          ? file
+          : { ...file, thumbUrl: URL.createObjectURL(file.originFileObj) },
+    );
 
-  const onPreview = async (file: UploadFile) => {
-    const src: string | null = (file.url || (await getFileUrl(file))) as
-      | string
-      | null;
-
-    const newWindow: Window | null = window.open();
-
-    if (newWindow) {
-      newWindow.document.write(
-        `<iframe 
-            src="${src}" 
-            frameborder="0" 
-            style="border:0; top:0; left:0; bottom:0; right:0; width:100%; height:100%; position:fixed;"
-            allowfullscreen>
-          </iframe>`,
-      );
-    }
+    setFileList(previewableFileList);
+    onSetFileList(previewableFileList);
   };
 
   return (
@@ -82,6 +71,7 @@ export const AddSaleFiles: React.FC<Props> = ({ sale, onSetFileList }) => {
           fileList={fileList}
           onChange={onChange}
           onPreview={onPreview}
+          isImageUrl={isImageFile}
           multiple={true}
           iconRender={(file) =>
             isImageFile(file) ? (
@@ -106,6 +96,8 @@ export const AddSaleFiles: React.FC<Props> = ({ sale, onSetFileList }) => {
         </Upload>
         </ImageEditUpload>
       </div>
+
+      {previewModal}
     </div>
   );
 };

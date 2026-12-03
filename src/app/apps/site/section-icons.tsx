@@ -27,6 +27,7 @@ import {
   StarOutlined,
   TeamOutlined,
   ThunderboltOutlined,
+  InteractionOutlined,
 } from "@ant-design/icons";
 
 import StoreSitesEnum from "../../../shared/business/store-sites/store-sites.enum";
@@ -46,6 +47,7 @@ export const SECTION_ICONS: Record<StoreSitesEnum.BlockType, ReactNode> = {
   [T.IMAGE]: <PictureOutlined />,
   [T.VIDEO]: <PlaySquareOutlined />,
   [T.BOX]: <BorderOutlined />,
+  [T.SLIDER]: <InteractionOutlined />,
   [T.TABS]: <MenuOutlined />,
   [T.SPACER]: <ColumnHeightOutlined />,
   [T.CANVAS]: <DragOutlined />,

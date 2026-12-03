@@ -449,6 +449,17 @@ export const newSection = (
           text: t(`${SAMPLE}.BOX.items.${index}.text`),
         })),
       };
+    case T.SLIDER:
+      return {
+        ...base,
+        settings,
+        title: t(`${SAMPLE}.SLIDER.title`),
+        items: [0, 1, 2].map((index: number) => ({
+          ...newBlockItem(T.SLIDER),
+          title: t(`${SAMPLE}.SLIDER.items.${index}.title`),
+          text: t(`${SAMPLE}.SLIDER.items.${index}.text`),
+        })),
+      };
     case T.IMAGE:
       return { ...base, settings, items: [newBlockItem(T.IMAGE)] };
     case T.TABS:

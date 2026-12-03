@@ -10,6 +10,8 @@ export interface IStoreSiteMarqueeStyle {
   background: string | null;
   color: string | null;
   pauseOnHover: boolean;
+  /** A strip with pictures, descriptions or buttons only. */
+  itemLayout: StoreSitesEnum.MarqueeItemLayout;
 }
 
 /** Ready separators the owner can pick; any other of up to 3 characters too. */
@@ -62,4 +64,9 @@ export const siteMarqueeStyleOf = (
     style?.background && HEX.test(style.background) ? style.background : null,
   color: style?.color && HEX.test(style.color) ? style.color : null,
   pauseOnHover: style?.pauseOnHover === true,
+  itemLayout: oneOf(
+    style?.itemLayout,
+    Object.values(StoreSitesEnum.MarqueeItemLayout),
+    StoreSitesEnum.MarqueeItemLayout.ROW,
+  ),
 });
