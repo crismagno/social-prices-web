@@ -281,7 +281,7 @@ const SiteProductModal = ({
                 {(isPriceShown || !shown.isAvailable) && (
                   <div className={styles.priceRow}>
                     {isPriceShown && (
-                      <span className={styles.price}>
+                      <span className={styles.price} data-site-text="price">
                         {formatSiteMoney(shown.price)}
                       </span>
                     )}

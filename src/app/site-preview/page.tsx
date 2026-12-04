@@ -167,7 +167,7 @@ export default function SitePreviewPage() {
   };
 
   return (
-    <SiteFonts fonts={data.site.fonts}>
+    <SiteFonts fonts={data.site.fonts} textStyles={data.site.textStyles}>
       <div
         className={`${base.salesWrap} ${sells ? "" : base.salesOff} ${
           view.isTitleShown ? "" : base.productsTitleOff

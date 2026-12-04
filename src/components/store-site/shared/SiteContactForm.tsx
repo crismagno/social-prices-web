@@ -371,6 +371,7 @@ const SiteContactForm = ({ slug, contact, isPreview, formKey }: Props) => {
 
       <button
         type="submit"
+        data-site-text="button"
         className={buttonClassName}
         disabled={isSending || isPreview}
       >

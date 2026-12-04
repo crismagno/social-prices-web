@@ -9,6 +9,7 @@ import { IStoreSiteCheckout } from "./store-site-checkout";
 import { IStoreSiteHeader } from "./store-site-header";
 import { IStoreSiteMarqueeStyle } from "./store-site-marquee-style";
 import { IStoreSiteFonts } from "./store-site-fonts";
+import { TStoreSiteTextStyles } from "./store-site-text-styles";
 import { IStoreSiteFooter } from "./store-site-footer";
 import { IStoreSiteHeroOptions } from "./store-site-hero";
 import { IStoreSitePage } from "./store-site-pages";
@@ -94,6 +95,8 @@ export interface ISaveStoreSite {
   marqueeStyle: IStoreSiteMarqueeStyle;
   /** The typefaces, when the owner changed the template's. */
   fonts: IStoreSiteFonts;
+  /** The colour and the typeface of each kind of text; empty is the template's. */
+  textStyles?: Partial<TStoreSiteTextStyles>;
   /** What lies behind the whole site; a page can have its own. */
   backdrop: IStoreSiteBackdrop;
   /** The owner arranged the pages: only the blocks list says what shows where. */

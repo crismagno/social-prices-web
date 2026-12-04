@@ -215,6 +215,7 @@ const BlockSection = ({
           {heading}
           {href !== null && (
             <a
+              data-site-text="button"
               className={`${styles.ctaButton} ${styles.item}`}
               style={step(0)}
               href={href}

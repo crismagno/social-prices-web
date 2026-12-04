@@ -273,7 +273,12 @@ const SiteFooter = ({
 
   if (!isActive) {
     return (
-      <footer className={`${styles.footer} ${styles.bare}`}>{closing}</footer>
+      <footer
+        data-site-text="footer"
+        className={`${styles.footer} ${styles.bare}`}
+      >
+        {closing}
+      </footer>
     );
   }
 
@@ -284,7 +289,12 @@ const SiteFooter = ({
   );
 
   return (
-    <footer ref={ref} data-phase={phase} className={styles.footer}>
+    <footer
+      ref={ref}
+      data-phase={phase}
+      data-site-text="footer"
+      className={styles.footer}
+    >
       <div
         className={styles.inner}
         data-columns={sections.length}

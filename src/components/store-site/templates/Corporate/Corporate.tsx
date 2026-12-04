@@ -241,7 +241,11 @@ const Corporate = ({
                                 </span>
                               )}
                               {catalog.view.isPriceShown && (
-                                <span className={styles.price} data-part="2">
+                                <span
+                                  className={styles.price}
+                                  data-site-text="price"
+                                  data-part="2"
+                                >
                                   {formatSiteMoney(product.price)}
                                 </span>
                               )}

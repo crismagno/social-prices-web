@@ -283,7 +283,7 @@ const Mare = ({
                           {product.name}
                         </span>
                       )}
-                      <span className={styles.price}>
+                      <span className={styles.price} data-site-text="price">
                         {product.isAvailable
                           ? catalog.view.isPriceShown &&
                             formatSiteMoney(product.price)

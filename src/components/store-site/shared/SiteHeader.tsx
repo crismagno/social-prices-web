@@ -258,6 +258,7 @@ const SiteHeader = ({ site, store, cart, page }: Props) => {
     <header
       ref={ref}
       className={styles.header}
+      data-site-text="header"
       data-site-header={position}
       data-style={style}
       data-fixed={isFixed || undefined}

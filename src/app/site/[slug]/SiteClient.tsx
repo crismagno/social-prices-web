@@ -191,7 +191,7 @@ const SiteClient = ({
   };
 
   return (
-    <SiteFonts fonts={site.fonts}>
+    <SiteFonts fonts={site.fonts} textStyles={site.textStyles}>
       <div
         className={`${base.salesWrap} ${sells ? "" : base.salesOff} ${
           view.isTitleShown ? "" : base.productsTitleOff

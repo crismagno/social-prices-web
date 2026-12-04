@@ -2832,7 +2832,25 @@
         "template": "The template's own",
         "reset": "Back to the template's fonts"
       },
+      "textStyles": {
+        "title": "Texts by kind",
+        "hint": "A color and a font for each kind of text, on the whole site. What you leave empty stays as the template has it.",
+        "reset": "Back to the template's texts",
+        "resetOne": "Back to the template's",
+        "color": "Color",
+        "font": "Font",
+        "kinds": {
+          "heading": "Titles",
+          "paragraph": "Texts",
+          "link": "Links",
+          "button": "Buttons",
+          "price": "Prices",
+          "header": "Top bar and menu",
+          "footer": "Footer"
+        }
+      },
       "colors": {
+        "resetOne": "Back to the original color",
         "primary": "Main color",
         "secondary": "Second color",
         "accent": "Detail color",

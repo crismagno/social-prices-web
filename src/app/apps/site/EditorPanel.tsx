@@ -36,7 +36,7 @@ import { IStore } from "../../../shared/business/stores/stores.interface";
 import Urls from "../../../shared/common/routes-app/routes-app";
 import { ProductsTab, PublishTab } from "./CatalogPublishTabs";
 import { HeroTab } from "./ContentTabs";
-import { ColorsTab, FontsTab, TemplateTab } from "./DesignTabs";
+import { ColorsTab, FontsTab, TextStylesTab, TemplateTab } from "./DesignTabs";
 import BuilderTab from "./BuilderTab";
 import CartTab from "./CartTab";
 import ChatTab from "./ChatTab";
@@ -263,7 +263,12 @@ const EditorPanel = ({
     ),
     template: <TemplateTab editor={editor} />,
     colors: <ColorsTab editor={editor} />,
-    fonts: <FontsTab editor={editor} />,
+    fonts: (
+      <>
+        <FontsTab editor={editor} />
+        <TextStylesTab editor={editor} />
+      </>
+    ),
     header: (
       <HeaderTab
         editor={editor}

@@ -64,6 +64,7 @@ const SiteButton = ({
 
   return (
     <a
+      data-site-text="button"
       className={`${styles.siteButton} ${isOutline ? styles.outline : ""} ${
         className ?? ""
       }`}

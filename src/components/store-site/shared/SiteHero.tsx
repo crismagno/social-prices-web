@@ -219,6 +219,7 @@ export const SiteHeroButtons = ({
           {...link(mainHref)}
           className={className}
           data-hero="cta"
+          data-site-text="button"
           data-shine
           data-intro={intro}
         >
@@ -240,6 +241,7 @@ export const SiteHeroButtons = ({
               ? "cta-outline"
               : "cta"
           }
+          data-site-text="button"
           data-intro={intro}
         >
           {second.label}

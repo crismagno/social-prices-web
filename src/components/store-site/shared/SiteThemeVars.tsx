@@ -120,6 +120,7 @@ const SiteThemeVars = ({ theme, sizes, className, children }: Props) => {
       className={`${className ?? ""} ${fonts.className}`.trim() || undefined}
       style={style}
       data-site-root=""
+      {...fonts.attributes}
     >
       {children}
     </div>

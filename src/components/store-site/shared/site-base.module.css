@@ -552,6 +552,110 @@
 }
 
 /*
+ * A colour and a typeface for each kind of text, when the owner set one: see
+ * SiteFonts. The root lists the kinds that have one, so a kind left alone gets
+ * no rule. Every rule weighs the same (the class three times, `:where` for the
+ * rest), enough to pass the templates' own, and the order below decides
+ * between two kinds on one element: the general ones first, a button last.
+ * A title often writes its words inside a span with a colour of its own (a
+ * marker, a highlight), so those follow the title. A colour set on one text
+ * in particular (inline) still wins.
+ */
+.textStyles.textStyles[data-text-color~="paragraph"] :where(p) {
+  color: var(--site-tc-paragraph);
+}
+
+.textStyles.textStyles[data-text-font~="paragraph"] :where(p) {
+  font-family: var(--site-tf-paragraph);
+}
+
+.textStyles.textStyles[data-text-color~="heading"]
+  :where(
+    h1,
+    h2,
+    h3,
+    h4,
+    :global(.site-display),
+    :is(h1, h2, h3, h4) :is(span, em, strong, mark)
+  ) {
+  color: var(--site-tc-heading);
+}
+
+.textStyles.textStyles[data-text-font~="heading"]
+  :where(
+    h1,
+    h2,
+    h3,
+    h4,
+    :global(.site-display),
+    :is(h1, h2, h3, h4) :is(span, em, strong, mark)
+  ) {
+  font-family: var(--site-tf-heading);
+}
+
+.textStyles.textStyles[data-text-color~="link"]
+  :where(a:not([data-site-text], [data-navlink])) {
+  color: var(--site-tc-link);
+}
+
+.textStyles.textStyles[data-text-font~="link"]
+  :where(a:not([data-site-text], [data-navlink])) {
+  font-family: var(--site-tf-link);
+}
+
+.textStyles.textStyles[data-text-color~="header"]
+  :where(
+    [data-site-text="header"],
+    [data-site-text="header"] :is(a, button, span, strong)
+  ) {
+  color: var(--site-tc-header);
+}
+
+.textStyles.textStyles[data-text-font~="header"]
+  :where(
+    [data-site-text="header"],
+    [data-site-text="header"] :is(a, button, span, strong)
+  ) {
+  font-family: var(--site-tf-header);
+}
+
+.textStyles.textStyles[data-text-color~="footer"]
+  :where(
+    [data-site-text="footer"],
+    [data-site-text="footer"] :is(a, p, span, strong, li, h2, h3, h4)
+  ) {
+  color: var(--site-tc-footer);
+}
+
+.textStyles.textStyles[data-text-font~="footer"]
+  :where(
+    [data-site-text="footer"],
+    [data-site-text="footer"] :is(a, p, span, strong, li, h2, h3, h4)
+  ) {
+  font-family: var(--site-tf-footer);
+}
+
+.textStyles.textStyles[data-text-color~="price"]
+  :where([data-site-text="price"], [data-site-text="price"] *) {
+  color: var(--site-tc-price);
+}
+
+.textStyles.textStyles[data-text-font~="price"]
+  :where([data-site-text="price"], [data-site-text="price"] *) {
+  font-family: var(--site-tf-price);
+}
+
+.textStyles.textStyles[data-text-color~="button"]
+  :where([data-site-text="button"], [data-site-text="button"] *) {
+  color: var(--site-tc-button);
+}
+
+.textStyles.textStyles[data-text-font~="button"]
+  :where([data-site-text="button"], [data-site-text="button"] *) {
+  font-family: var(--site-tf-button);
+}
+
+/*
  * A backdrop behind the whole site (see SiteBackdrop): the page lets it
  * show. Its own colour goes see-through, and so does everything the templates
  * build from that colour, which become panes of it over the backdrop; what

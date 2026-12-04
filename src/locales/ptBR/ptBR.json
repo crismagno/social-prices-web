@@ -2835,7 +2835,25 @@
         "template": "A do template",
         "reset": "Voltar às fontes do template"
       },
+      "textStyles": {
+        "title": "Textos por tipo",
+        "hint": "Uma cor e uma fonte para cada tipo de texto, no site todo. O que ficar vazio continua como o template define.",
+        "reset": "Voltar aos textos do template",
+        "resetOne": "Voltar ao do template",
+        "color": "Cor",
+        "font": "Fonte",
+        "kinds": {
+          "heading": "Títulos",
+          "paragraph": "Textos",
+          "link": "Links",
+          "button": "Botões",
+          "price": "Preços",
+          "header": "Barra do topo e menu",
+          "footer": "Rodapé"
+        }
+      },
       "colors": {
+        "resetOne": "Voltar para a cor original",
         "primary": "Cor principal",
         "secondary": "Segunda cor",
         "accent": "Cor de detalhe",

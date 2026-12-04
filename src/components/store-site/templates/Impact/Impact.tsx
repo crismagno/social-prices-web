@@ -245,7 +245,11 @@ const Impact = ({
                             </span>
                           )}
                           {catalog.view.isPriceShown && (
-                            <span className={styles.price} data-part="2">
+                            <span
+                              className={styles.price}
+                              data-site-text="price"
+                              data-part="2"
+                            >
                               {formatSiteMoney(product.price)}
                             </span>
                           )}
@@ -375,7 +379,11 @@ const Impact = ({
               mode={mode}
             />
             {hasAbout && (
-              <a href={aboutHref} className={styles.ctaGhost}>
+              <a
+                href={aboutHref}
+                className={styles.ctaGhost}
+                data-site-text="button"
+              >
                 {t("storeSite.public.ourStory")}
               </a>
             )}

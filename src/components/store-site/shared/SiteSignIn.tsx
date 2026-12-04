@@ -38,6 +38,7 @@ const SiteSignIn = ({ signIn, storeId, className, isCompact }: Props) => {
   return (
     <a
       href={path}
+      data-site-text="button"
       className={`${styles.button} ${isCompact ? styles.compact : ""} ${
         className ?? ""
       }`}
