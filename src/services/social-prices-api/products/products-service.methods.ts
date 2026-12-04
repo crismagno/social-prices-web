@@ -1,7 +1,11 @@
 "use client";
 
 import { IProduct } from "../../../shared/business/products/products.interface";
-import { IFiltersDownloadProducts } from "../../../shared/business/products/products.type";
+import {
+  IFiltersDownloadProducts,
+  IUpdateProductsStoreRequest,
+  IUpdateProductsStoreResponse,
+} from "../../../shared/business/products/products.type";
 import {
   ITableStateRequest,
   ITableStateResponse,
@@ -77,6 +81,23 @@ export default class ProductsServiceMethods extends ServiceMethodsBase {
   public async findByUser(): Promise<IProduct[]> {
     const response = await this._fetchAxios.get<IProduct[]>(
       `${this._socialPricesApiV1}${ProductsServiceEnum.Methods.FIND_BY_USER}`,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: this.formatAuthorizationWithToken(),
+        },
+      },
+    );
+
+    return response.data;
+  }
+
+  public async updateProductsStore(
+    request: IUpdateProductsStoreRequest,
+  ): Promise<IUpdateProductsStoreResponse> {
+    const response = await this._fetchAxios.put<IUpdateProductsStoreResponse>(
+      `${this._socialPricesApiV1}${ProductsServiceEnum.Methods.UPDATE_PRODUCTS_STORE}`,
+      request,
       {
         headers: {
           "Content-Type": "application/json",

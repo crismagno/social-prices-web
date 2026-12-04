@@ -31,3 +31,14 @@ export interface IFiltersDownloadCustomers {
   sortField: string;
   sortOrder: string;
 }
+
+export interface IUpdateCustomersStoreRequest {
+  storeId: string;
+  customerIds: string[];
+  /** true adds the store to the customers, false takes it away. */
+  isAssociated: boolean;
+}
+
+export interface IUpdateCustomersStoreResponse {
+  updatedCount: number;
+}

@@ -1354,7 +1354,7 @@ export default function CreateSalePage() {
             size="small"
             className="w-full bg-white dark:bg-ink-800 border-l-4 border-l-indigo-500 shadow-sm"
           >
-            <div className="flex justify-between w-full items-center">
+            <div className="flex flex-wrap justify-between w-full items-center gap-3">
               <div className="flex items-center gap-3">
                 <ShoppingCartOutlined className="text-indigo-500 text-xl" />
                 <span className="text-base font-medium text-gray-500 dark:text-ink-400">
@@ -1371,7 +1371,7 @@ export default function CreateSalePage() {
                 )}
               </div>
 
-              <Space>
+              <Space wrap>
                 {renderGoToSaleButton()}
 
                 <Tooltip title={t("sales.seeSummaryTooltip")}>
@@ -1386,7 +1386,6 @@ export default function CreateSalePage() {
 
                 <Tooltip title={t("sales.openCreateSaleTooltip")}>
                   <Button
-                    type="primary"
                     href={Urls.SALES_CREATE}
                     target="_blank"
                     icon={<ShoppingCartOutlined />}
@@ -1397,7 +1396,6 @@ export default function CreateSalePage() {
 
                 <Tooltip title={t("sales.openSalesTooltip")}>
                   <Button
-                    type="primary"
                     onClick={() => setIsOpenSalesTable(true)}
                     icon={<TableOutlined />}
                   >
@@ -1407,7 +1405,6 @@ export default function CreateSalePage() {
 
                 <Tooltip title={t("sales.goToSalesTooltip")}>
                   <Button
-                    type="primary"
                     onClick={() => router.push(Urls.SALES)}
                     icon={<TableOutlined />}
                   >
@@ -1430,7 +1427,7 @@ export default function CreateSalePage() {
 
       <Row gutter={[16, 16]} className="mt-4">
         {/* Customer Info */}
-        <Col xs={24} md={12} className="flex flex-col">
+        <Col xs={24} xl={12} className="flex flex-col">
           <Card
             title={
               <div className="flex items-center gap-2">
@@ -1456,14 +1453,18 @@ export default function CreateSalePage() {
             }
             className="flex-1 border-l-4 border-l-blue-500"
           >
-            <Row gutter={[8, 8]}>
+            <Row gutter={[16, 8]}>
               <Col xs={24} md={4} className="flex flex-col items-center pt-1">
                 <Tooltip title={t("profile.seeAvatar")}>
-                  <ImageOrDefault width={96} src={selectedCustomer?.avatar} />
+                  <ImageOrDefault
+                    width={96}
+                    src={selectedCustomer?.avatar}
+                    className="rounded-full"
+                  />
                 </Tooltip>
               </Col>
 
-              <Col xs={24} md={10}>
+              <Col xs={24} sm={12} md={10}>
                 <InputCustomAntd
                   controller={{ control, name: "customer.name" }}
                   label={t("common.name")}
@@ -1502,7 +1503,7 @@ export default function CreateSalePage() {
                 />
               </Col>
 
-              <Col xs={24} md={10}>
+              <Col xs={24} sm={12} md={10}>
                 <InputCustomAntd
                   controller={{ control, name: "customer.birthDate" }}
                   label={t("sales.birthDate")}
@@ -1549,7 +1550,7 @@ export default function CreateSalePage() {
         </Col>
 
         {/* Customer Address */}
-        <Col xs={24} md={12} className="flex flex-col">
+        <Col xs={24} xl={12} className="flex flex-col">
           <Card
             title={
               <div className="flex items-center gap-2">
@@ -1579,7 +1580,7 @@ export default function CreateSalePage() {
               selectedCustomer &&
               !isEditMode && (
                 <Select
-                  style={{ width: 250 }}
+                  style={{ width: "min(250px, 45vw)" }}
                   onChange={handleSelectAddress}
                   defaultValue={null}
                   value={selectedAddressUid}
@@ -1601,7 +1602,7 @@ export default function CreateSalePage() {
             className="flex-1 border-l-4 border-l-green-500"
           >
             {/* Delivery Type banner */}
-            <div className="flex items-center gap-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg px-5 py-3 mb-4">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg px-4 py-3 mb-4">
               <div className="flex items-center gap-2 text-green-600 dark:text-green-400 whitespace-nowrap">
                 <CarOutlined className="text-lg" />
                 <span className="font-semibold text-sm">
@@ -1640,7 +1641,7 @@ export default function CreateSalePage() {
               )}
             </div>
 
-            <Row gutter={[8, 8]}>
+            <Row gutter={[16, 8]}>
               <Col xs={24} md={8}>
                 <SelectCustomAntd
                   controller={{
@@ -1766,7 +1767,7 @@ export default function CreateSalePage() {
 
       <Row gutter={[16, 16]} className="mt-4">
         {/* Select Products */}
-        <Col xs={24} md={12} className="flex flex-col">
+        <Col xs={24} xl={12} className="flex flex-col">
           <Card
             title={
               <div className="flex items-center gap-2">
@@ -1779,7 +1780,7 @@ export default function CreateSalePage() {
             }
             extra={
               <div className="flex items-center">
-                <label className="mr-2 text-gray-600 dark:text-ink-300 font-normal">
+                <label className="hidden sm:inline mr-2 text-gray-600 dark:text-ink-300 font-normal">
                   {t("stores.selectStores")}
                 </label>
                 <SelectCustomAntd
@@ -1793,7 +1794,7 @@ export default function CreateSalePage() {
                   }
                   mode="multiple"
                   divClassName="mt-0"
-                  style={{ width: 300 }}
+                  style={{ width: "min(300px, 50vw)" }}
                 >
                   {stores.map((store: IStore) => (
                     <Select.Option key={store._id} value={store._id}>
@@ -1814,7 +1815,7 @@ export default function CreateSalePage() {
         </Col>
 
         {/* Selected Products */}
-        <Col xs={24} md={12} className="flex flex-col">
+        <Col xs={24} xl={12} className="flex flex-col">
           <SelectedProductsList
             stores={stores}
             control={control}
@@ -1833,7 +1834,7 @@ export default function CreateSalePage() {
 
       <Row gutter={[16, 16]} className="mt-4">
         {/* Payment */}
-        <Col xs={24} md={12}>
+        <Col xs={24} xl={12}>
           <SalePayments
             control={control}
             errors={errors}
@@ -1844,7 +1845,7 @@ export default function CreateSalePage() {
         </Col>
 
         {/* Confirmation */}
-        <Col xs={24} md={12}>
+        <Col xs={24} xl={12}>
           <Card
             title={
               <div className="flex items-center gap-2">
@@ -1940,7 +1941,7 @@ export default function CreateSalePage() {
               {t("common.status")}
             </Divider>
 
-            <Row>
+            <Row gutter={[16, 8]}>
               <Col xs={24} md={12}>
                 <SelectCustomAntd
                   controller={{
@@ -1984,7 +1985,7 @@ export default function CreateSalePage() {
                     name: `paymentStatus`,
                   }}
                   label={t("sales.paymentStatus")}
-                  errorMessage={errors?.status?.message}
+                  errorMessage={errors?.paymentStatus?.message}
                   placeholder={t("sales.selectPaymentStatus")}
                   style={{ width: "100%" }}
                 >
@@ -2014,8 +2015,8 @@ export default function CreateSalePage() {
               {t("common.details")}
             </Divider>
 
-            <Row className="mt-3">
-              <Col xs={24} md={8} className="pr-5">
+            <Row gutter={[16, 8]} className="mt-3">
+              <Col xs={24} md={8}>
                 <InputCustomAntd
                   controller={{ control, name: "deliveryAt" }}
                   label={t("sales.deliveryDate")}
@@ -2026,7 +2027,7 @@ export default function CreateSalePage() {
                 />
               </Col>
 
-              <Col xs={24} md={8} className="pr-5">
+              <Col xs={24} md={8}>
                 <InputCustomAntd
                   controller={{ control, name: "createdDate" }}
                   label={t("sales.createdDate")}
@@ -2036,7 +2037,7 @@ export default function CreateSalePage() {
                   errorMessage={errors?.createdDate?.message}
                 />
               </Col>
-              <Col xs={24} md={8} className="pr-5">
+              <Col xs={24} md={8}>
                 <InputCustomAntd
                   controller={{ control, name: "numberManual" }}
                   label={t("sales.saleNumberManual")}
@@ -2144,6 +2145,7 @@ export default function CreateSalePage() {
           totalAfterDiscount={totalAfterDiscount}
           totalPayment={totalPayment}
           totalAfterPayment={totalAfterPayment}
+          saleNumber={saleById?.number}
         />
       </Modal>
 

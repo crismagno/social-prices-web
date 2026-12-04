@@ -1,7 +1,11 @@
 "use client";
 
 import { ICustomer } from "../../../shared/business/customers/customer.interface";
-import { IFiltersDownloadCustomers } from "../../../shared/business/customers/customers.type";
+import {
+  IFiltersDownloadCustomers,
+  IUpdateCustomersStoreRequest,
+  IUpdateCustomersStoreResponse,
+} from "../../../shared/business/customers/customers.type";
 import { CreateAddressDto } from "../../../shared/business/shared/address/CreateAddress.dto";
 import {
   ITableStateRequest,
@@ -68,6 +72,23 @@ export default class CustomersServiceMethods extends ServiceMethodsBase {
     >(
       `${this._socialPricesApiV1}${CustomersServiceEnum.Methods.FIND_BY_OWNER_USER_TABLE_STATE}`,
       tableState,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: this.formatAuthorizationWithToken(),
+        },
+      },
+    );
+
+    return response.data;
+  }
+
+  public async updateCustomersStore(
+    request: IUpdateCustomersStoreRequest,
+  ): Promise<IUpdateCustomersStoreResponse> {
+    const response = await this._fetchAxios.put<IUpdateCustomersStoreResponse>(
+      `${this._socialPricesApiV1}${CustomersServiceEnum.Methods.UPDATE_CUSTOMERS_STORE}`,
+      request,
       {
         headers: {
           "Content-Type": "application/json",

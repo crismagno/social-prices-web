@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   App,
   Button,
-  Divider,
+  Dropdown,
   Empty,
   Image,
   Popover,
@@ -13,7 +13,12 @@ import { find, includes, isEqual, map } from "lodash";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
-import { PlusOutlined } from "@ant-design/icons";
+import {
+  DownOutlined,
+  EyeOutlined,
+  PlusOutlined,
+  ShopOutlined,
+} from "@ant-design/icons";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import {
@@ -37,6 +42,7 @@ import { getImageUrl } from "../../../../../shared/utils/images/images-url";
 import ImagesEnum from "../../../../../shared/utils/images/images.enum";
 import {
   formatterMoney,
+  formatToMoneyDecimal,
   parserMoney,
 } from "../../../../../shared/utils/strings/string";
 import { createTableState } from "../../../../../shared/utils/table/table-state";
@@ -45,6 +51,7 @@ import { useFindCategoriesByType } from "../../../../categories/useFindCategorie
 import { AddProductButton } from "../../../../products/components/AddProductButton/AddProductButton";
 import { useFindProductsByUserTableState } from "../../../../products/useFindProductsByUserTableState";
 import { useFindTagsByType } from "../../../../tags/useFindTagsByType";
+import { ProductQuickViewDrawer } from "../ProductQuickViewDrawer/ProductQuickViewDrawer";
 import { SelectProductItemModal } from "../SelectProductItemModal/SelectProductItemModal";
 
 const productFormSchema = z.object({
@@ -65,6 +72,8 @@ type TFormSchema = z.infer<typeof formSchema>;
 const FILTERS_DEBOUNCE_MS: number = 400;
 
 const FILTERS_PANEL_WIDTH_PX: number = 420;
+
+const captionClassName: string = "text-xs text-slate-500 dark:text-slate-400";
 
 export interface IProductToAddOnSale {
   productId: string;
@@ -135,13 +144,13 @@ export const AddProductsTable: React.FC<Props> = ({
     TagsEnum.Type.SALE,
   );
 
-  const [expandedRowKeys, setExpandedRowKeys] = useState<string[]>([]);
-
   const [isSelectProductItemModalOpen, setIsSelectProductItemModalOpen] =
     useState<boolean>(false);
   const [selectedProduct, setSelectedProduct] = useState<IProduct | null>(null);
   const [productItems, setProductItems] = useState<IProductItem[]>([]);
   const [pendingStoreId, setPendingStoreId] = useState<string | null>(null);
+
+  const [productToView, setProductToView] = useState<IProduct | null>(null);
 
   useEffect(() => {
     setFormValues({
@@ -154,7 +163,6 @@ export const AddProductsTable: React.FC<Props> = ({
         }),
       ),
     });
-    setExpandedRowKeys(map(products, "_id"));
   }, [products]);
 
   useEffect(() => {
@@ -326,6 +334,55 @@ export const AddProductsTable: React.FC<Props> = ({
     await handleAddProductToSale(product._id, storeId);
   };
 
+  // One fixed-size button whatever the store names are: it adds straight away
+  // when a single selected store sells the product, and lists the stores to
+  // pick from when there are several.
+  const renderAddButton = (product: IProduct) => {
+    const productStores: IStore[] = product.storeIds
+      .filter((storeId: string) => includes(selectedStoreIds, storeId))
+      .map(getStore)
+      .filter((store: IStore | undefined): store is IStore => !!store);
+
+    if (!productStores.length) {
+      return null;
+    }
+
+    if (productStores.length === 1) {
+      const store: IStore = productStores[0];
+
+      return (
+        <Tooltip title={`${t("sales.addProductByStore")} "${store.name}"`}>
+          <Button
+            type="primary"
+            onClick={() => handleAddProductToSale(product._id, store._id)}
+            icon={<PlusOutlined />}
+          >
+            {t("common.add")}
+          </Button>
+        </Tooltip>
+      );
+    }
+
+    return (
+      <Dropdown
+        trigger={["click"]}
+        placement="bottomRight"
+        menu={{
+          items: productStores.map((store: IStore) => ({
+            key: store._id,
+            label: store.name,
+            icon: <ShopOutlined />,
+          })),
+          onClick: ({ key }) => handleAddProductToSale(product._id, key),
+        }}
+      >
+        <Button type="primary" icon={<PlusOutlined />}>
+          {t("common.add")} <DownOutlined />
+        </Button>
+      </Dropdown>
+    );
+  };
+
   return (
     <div>
       <TableCustomAntd2<IProduct>
@@ -333,138 +390,114 @@ export const AddProductsTable: React.FC<Props> = ({
         tableStateRequest={tableStateRequest}
         setTableStateRequest={setTableStateRequest}
         dataSource={products}
+        showHeader={false}
         columns={[
           {
-            title: t("navigation.products"),
+            title: t("sales.product"),
             dataIndex: "filesUrl",
             key: "filesUrl",
-            align: "center",
-            render: (filesUrl: string[], product: IProduct) => {
+            // One cell per product: the controls drop below the name when the
+            // card is narrow, so the table never needs a horizontal scroll.
+            render: (filesUrl: string[], product: IProduct, index: number) => {
               const fileUrl: string = filesUrl?.length
                 ? getImageUrl(filesUrl[0])
                 : ImagesEnum.FilesNames.DefaultProductImage;
 
               return (
-                <div className="flex items-center">
-                  <div className="mr-2">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <div className="flex items-center gap-3 flex-1 min-w-48">
                     <Image
                       key={`${fileUrl}-${Date.now()}`}
-                      width={50}
-                      height={50}
+                      width={44}
+                      height={44}
                       src={fileUrl}
-                      alt="mainUrl"
-                      className="rounded-full"
+                      alt={product.name}
+                      className="rounded-md object-cover"
+                      rootClassName="shrink-0"
                       fallback={ImagesEnum.FilesNames.DefaultProductImage}
                     />
+
+                    <div className="flex flex-col text-start min-w-0">
+                      <div className="flex items-center gap-1">
+                        <span className="font-medium break-words min-w-0">
+                          {product.name}
+                        </span>
+
+                        <Tooltip title={t("products.productDetails")}>
+                          <Button
+                            type="text"
+                            size="small"
+                            className="shrink-0"
+                            onClick={() => setProductToView(product)}
+                            aria-label={t("products.productDetails")}
+                            icon={<EyeOutlined className="text-blue-500" />}
+                          />
+                        </Tooltip>
+                      </div>
+
+                      {product.barcode && (
+                        <span className={captionClassName}>
+                          {t("products.barcode")}: {product.barcode}
+                        </span>
+                      )}
+
+                      {product.sku && (
+                        <span className={captionClassName}>
+                          {t("products.sku")}: {product.sku}
+                        </span>
+                      )}
+
+                      <span
+                        className={
+                          product.quantity <= 0
+                            ? "text-xs text-red-600 dark:text-red-400"
+                            : captionClassName
+                        }
+                      >
+                        {t("sales.stock")}: {product.quantity} ·{" "}
+                        {formatToMoneyDecimal(product.price ?? 0)}
+                      </span>
+                    </div>
                   </div>
 
-                  <div className="flex flex-col text-start">
-                    <span className="text-lg">{product.name}</span>
-                    <span className="text-xs">
-                      {t("products.barcode")}: {product.barcode}
-                    </span>
-                    <span className="text-xs">
-                      {t("products.sku")}: {product.sku}
-                    </span>
+                  <div className="flex flex-wrap items-end justify-end gap-2 ml-auto">
+                    <label className="flex flex-col">
+                      <span className={captionClassName}>
+                        {t("common.quantity")}
+                      </span>
+                      <InputNumberCustomAntd
+                        divClassName="w-20 mt-0"
+                        min={1}
+                        controller={{
+                          control,
+                          name: `products.${index}.quantity`,
+                        }}
+                      />
+                    </label>
+
+                    <label className="flex flex-col">
+                      <span className={captionClassName}>
+                        {t("common.price")}
+                      </span>
+                      <InputNumberCustomAntd
+                        divClassName="w-28 mt-0"
+                        formatter={formatterMoney}
+                        parser={parserMoney}
+                        min={0}
+                        controller={{
+                          control,
+                          name: `products.${index}.price`,
+                        }}
+                      />
+                    </label>
+
+                    {renderAddButton(product)}
                   </div>
-                </div>
-              );
-            },
-          },
-          {
-            title: t("common.quantity"),
-            dataIndex: "quantity",
-            key: "quantity",
-            align: "center",
-            render: (quantity: number, _, index: number) => {
-              return (
-                <div className="flex flex-col items-center">
-                  <span className={quantity <= 0 ? "text-red-600" : ""}>
-                    {t("common.quantity")}: {quantity}
-                  </span>
-
-                  <Divider style={{ margin: "7px 0px" }} />
-
-                  <InputNumberCustomAntd
-                    divClassName="w-28"
-                    min={1}
-                    controller={{
-                      control,
-                      name: `products.${index}.quantity`,
-                    }}
-                  />
-                </div>
-              );
-            },
-          },
-          {
-            title: t("common.price"),
-            dataIndex: "price",
-            key: "price",
-            align: "center",
-            render: (price: number, _, index: number) => {
-              return (
-                <div className="flex flex-col justify-center items-center">
-                  <span>
-                    {t("common.price")}: R${price}
-                  </span>
-
-                  <Divider style={{ margin: "7px 0px" }} />
-
-                  <InputNumberCustomAntd
-                    divClassName="w-28"
-                    formatter={formatterMoney}
-                    parser={parserMoney}
-                    min={0}
-                    controller={{
-                      control,
-                      name: `products.${index}.price`,
-                    }}
-                  />
                 </div>
               );
             },
           },
         ]}
-        expandable={{
-          showExpandColumn: false,
-          expandedRowKeys,
-          expandedRowRender: (product: IProduct) => (
-            <div className="flex justify-end flex-wrap gap-2 py-0 px-2">
-              {product.storeIds.map((storeId: string) => {
-                const store: IStore | undefined = getStore(storeId);
-
-                const isSelectedStore: boolean = includes(
-                  selectedStoreIds,
-                  store?._id,
-                );
-
-                if (!store || !isSelectedStore) {
-                  return null;
-                }
-
-                return (
-                  <Tooltip
-                    key={storeId}
-                    title={`${t("sales.addProductByStore")} "${store.name}"`}
-                  >
-                    <Button
-                      size="middle"
-                      type="primary"
-                      onClick={() =>
-                        handleAddProductToSale(product._id, storeId)
-                      }
-                      icon={<PlusOutlined />}
-                    >
-                      {store.name}
-                    </Button>
-                  </Tooltip>
-                );
-              })}
-            </div>
-          ),
-          rowExpandable: () => true,
-        }}
         search={{
           placeholder: t("products.searchProducts"),
           extra: (
@@ -507,7 +540,6 @@ export const AddProductsTable: React.FC<Props> = ({
         }}
         loading={isLoading || isLoadingCategories || isLoadingTags}
         total={total}
-        className="overflow-auto"
       />
 
       <SelectProductItemModal
@@ -521,6 +553,13 @@ export const AddProductsTable: React.FC<Props> = ({
           setPendingStoreId(null);
         }}
         onSelectProductItem={handleSelectProductItem}
+      />
+
+      <ProductQuickViewDrawer
+        product={productToView}
+        stores={stores}
+        categories={categories}
+        onClose={() => setProductToView(null)}
       />
     </div>
   );

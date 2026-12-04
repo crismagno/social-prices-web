@@ -479,6 +479,51 @@
 }
 
 /*
+ * On a phone the bar has no room for the menu: its links fold into the menu
+ * button (SiteMenu shows it at this same width), the name gives way before
+ * anything else does, and the cart keeps its icon and its count.
+ */
+@media (max-width: 767px) {
+  .inner,
+  .inner[data-middle="wide"] {
+    display: flex;
+    gap: 8px;
+    padding-inline: 12px;
+  }
+
+  .slot {
+    flex: 0 0 auto;
+  }
+
+  /* Wherever the owner put it, the name takes the room that is left. */
+  .slot:has(> .brand) {
+    flex: 1 1 0;
+  }
+
+  .brand {
+    gap: 8px;
+    font-size: var(--sz-brand, 15px);
+  }
+
+  .links > a[data-navlink] {
+    display: none;
+  }
+
+  .end {
+    gap: 6px;
+  }
+
+  .cart {
+    gap: 6px;
+    padding: 7px;
+  }
+
+  .cart [data-cart-label] {
+    display: none;
+  }
+}
+
+/*
  * The owner's own buttons: the site's buttons, at the very size of the
  * sign-in beside them (the same padding, letters and border).
  */

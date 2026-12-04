@@ -81,7 +81,8 @@ const SiteCartButton = ({
       {button.icon !== StoreSitesEnum.CartButtonIcon.NONE &&
         button.isLabelVisible &&
         " "}
-      {button.isLabelVisible ? label : null}
+      {/* Its own element, so a narrow header can drop the words and keep the icon. */}
+      {button.isLabelVisible ? <span data-cart-label="">{label}</span> : null}
       {count}
     </button>
   );
