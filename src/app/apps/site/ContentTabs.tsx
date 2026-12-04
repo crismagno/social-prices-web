@@ -2,6 +2,13 @@
 
 import { Form, Input, Segmented } from "antd";
 
+import {
+  ControlOutlined,
+  FontSizeOutlined,
+  PictureOutlined,
+  StarOutlined,
+} from "@ant-design/icons";
+
 import useLanguageData from "../../../data/context/language/useLanguageData";
 import {
   IStoreSiteBackdrop,
@@ -10,6 +17,7 @@ import {
 import { IStoreSiteHero } from "../../../shared/business/store-sites/store-site.interface";
 import StoreSitesEnum from "../../../shared/business/store-sites/store-sites.enum";
 import BackdropFields from "./BackdropFields";
+import EditorSection from "./EditorSection";
 import ExtraImagesField from "./ExtraImagesField";
 import HeroOptionsFields from "./HeroOptionsFields";
 import ImageField from "./ImageField";
@@ -22,6 +30,7 @@ interface Props {
 }
 
 const MODE = "storeSite.editor.hero.backgroundMode";
+const GROUPS = "storeSite.editor.groups";
 
 // Behind the whole site there is something to see: images or a video.
 const SITE_WIDE_TYPES: StoreSitesEnum.BackdropType[] = [
@@ -110,122 +119,152 @@ export const HeroTab = ({ editor, storeId }: Props) => {
 
   return (
     <Form layout="vertical">
-      <HeroOptionsFields editor={editor} />
-
-      <Form.Item label={t("storeSite.editor.hero.tagline")}>
-        <Input
-          maxLength={80}
-          value={hero.tagline ?? ""}
-          onChange={(event) => set({ tagline: event.target.value || null })}
-        />
-      </Form.Item>
-      <Form.Item label={t("storeSite.editor.hero.title")}>
-        <Input
-          maxLength={120}
-          value={hero.title}
-          onChange={(event) => set({ title: event.target.value })}
-        />
-      </Form.Item>
-      <SizeFields editor={editor} sizes={["heroTitleWidth", "heroTitleSize"]} />
-      <Form.Item label={t("storeSite.editor.hero.subtitle")}>
-        <Input.TextArea
-          maxLength={400}
-          rows={3}
-          value={hero.subtitle ?? ""}
-          onChange={(event) => set({ subtitle: event.target.value || null })}
-        />
-      </Form.Item>
-      <SizeFields
-        editor={editor}
-        sizes={["heroSubtitleWidth", "heroSubtitleSize"]}
-      />
-      <Form.Item label={t("storeSite.editor.hero.ctaLabel")}>
-        <Input
-          maxLength={40}
-          value={hero.ctaLabel ?? ""}
-          onChange={(event) => set({ ctaLabel: event.target.value || null })}
-        />
-      </Form.Item>
-      {/* Behind the entrance alone, or behind the whole site. */}
-      <Form.Item
-        label={t(`${MODE}.label`)}
-        extra={t(`${MODE}.hints.${isSiteWide ? "SITE" : "ENTRANCE"}`)}
+      <EditorSection
+        id="options"
+        icon={<ControlOutlined />}
+        title={t(`${GROUPS}.heroOptions`)}
       >
-        <Segmented<boolean>
-          block
-          value={isSiteWide}
-          onChange={setSiteWide}
-          options={[
-            { value: false, label: t(`${MODE}.modes.ENTRANCE`) },
-            { value: true, label: t(`${MODE}.modes.SITE`) },
-          ]}
-        />
-      </Form.Item>
-      {isSiteWide ? (
-        <BackdropFields
-          storeId={storeId}
-          backdrop={backdrop}
-          types={SITE_WIDE_TYPES}
-          onChange={(change) =>
-            editor.update((draft) => {
-              const current = siteBackdropOf(draft.backdrop);
+        <HeroOptionsFields editor={editor} />
+      </EditorSection>
 
-              return { backdrop: { ...current, ...change(current) } };
-            })
+      <EditorSection
+        id="texts"
+        icon={<FontSizeOutlined />}
+        title={t(`${GROUPS}.heroTexts`)}
+      >
+        <Form.Item label={t("storeSite.editor.hero.tagline")}>
+          <Input
+            maxLength={80}
+            value={hero.tagline ?? ""}
+            onChange={(event) => set({ tagline: event.target.value || null })}
+          />
+        </Form.Item>
+        <Form.Item label={t("storeSite.editor.hero.title")}>
+          <Input
+            maxLength={120}
+            value={hero.title}
+            onChange={(event) => set({ title: event.target.value })}
+          />
+        </Form.Item>
+        <SizeFields
+          editor={editor}
+          sizes={["heroTitleWidth", "heroTitleSize"]}
+        />
+        <Form.Item label={t("storeSite.editor.hero.subtitle")}>
+          <Input.TextArea
+            maxLength={400}
+            rows={3}
+            value={hero.subtitle ?? ""}
+            onChange={(event) => set({ subtitle: event.target.value || null })}
+          />
+        </Form.Item>
+        <SizeFields
+          editor={editor}
+          sizes={["heroSubtitleWidth", "heroSubtitleSize"]}
+        />
+        <Form.Item label={t("storeSite.editor.hero.ctaLabel")}>
+          <Input
+            maxLength={40}
+            value={hero.ctaLabel ?? ""}
+            onChange={(event) => set({ ctaLabel: event.target.value || null })}
+          />
+        </Form.Item>
+      </EditorSection>
+
+      <EditorSection
+        id="background"
+        icon={<PictureOutlined />}
+        title={t(`${GROUPS}.heroBackground`)}
+      >
+        {/* Behind the entrance alone, or behind the whole site. */}
+        <Form.Item
+          label={t(`${MODE}.label`)}
+          extra={t(`${MODE}.hints.${isSiteWide ? "SITE" : "ENTRANCE"}`)}
+        >
+          <Segmented<boolean>
+            block
+            value={isSiteWide}
+            onChange={setSiteWide}
+            options={[
+              { value: false, label: t(`${MODE}.modes.ENTRANCE`) },
+              { value: true, label: t(`${MODE}.modes.SITE`) },
+            ]}
+          />
+        </Form.Item>
+        {isSiteWide ? (
+          <BackdropFields
+            storeId={storeId}
+            backdrop={backdrop}
+            types={SITE_WIDE_TYPES}
+            onChange={(change) =>
+              editor.update((draft) => {
+                const current = siteBackdropOf(draft.backdrop);
+
+                return { backdrop: { ...current, ...change(current) } };
+              })
+            }
+          />
+        ) : (
+          <>
+            <Form.Item
+              label={t("storeSite.editor.hero.backgroundImage")}
+              extra={t("storeSite.editor.hero.backgroundImageHint")}
+            >
+              <ImageField
+                storeId={storeId}
+                value={hero.backgroundImageUrl}
+                onChange={(backgroundImageUrl) => set({ backgroundImageUrl })}
+              />
+            </Form.Item>
+            <ExtraImagesField
+              storeId={storeId}
+              images={hero.backgroundImageUrls ?? []}
+              hasFirst={!!hero.backgroundImageUrl}
+              seconds={hero.slideSeconds}
+              label={t("storeSite.editor.hero.slides.label")}
+              hint={t("storeSite.editor.hero.slides.hint")}
+              onImageChange={(index, imageKey) =>
+                setExtraImage("backgroundImageUrls", index, imageKey)
+              }
+              onSecondsChange={(slideSeconds) => set({ slideSeconds })}
+            />
+          </>
+        )}
+        <SizeFields editor={editor} sizes={["heroHeight"]} />
+      </EditorSection>
+
+      <EditorSection
+        id="featured"
+        icon={<StarOutlined />}
+        title={t(`${GROUPS}.heroFeatured`)}
+        defaultOpen={false}
+      >
+        <Form.Item label={t("storeSite.editor.hero.featuredImage")}>
+          <ImageField
+            storeId={storeId}
+            value={hero.featuredImageUrl}
+            onChange={(featuredImageUrl) => set({ featuredImageUrl })}
+          />
+        </Form.Item>
+        <ExtraImagesField
+          storeId={storeId}
+          images={hero.featuredImageUrls ?? []}
+          hasFirst={!!hero.featuredImageUrl}
+          seconds={hero.featuredSlideSeconds}
+          label={t("storeSite.editor.hero.featuredSlides.label")}
+          hint={t("storeSite.editor.hero.featuredSlides.hint")}
+          onImageChange={(index, imageKey) =>
+            setExtraImage("featuredImageUrls", index, imageKey)
+          }
+          onSecondsChange={(featuredSlideSeconds) =>
+            set({ featuredSlideSeconds })
           }
         />
-      ) : (
-        <>
-          <Form.Item
-            label={t("storeSite.editor.hero.backgroundImage")}
-            extra={t("storeSite.editor.hero.backgroundImageHint")}
-          >
-            <ImageField
-              storeId={storeId}
-              value={hero.backgroundImageUrl}
-              onChange={(backgroundImageUrl) => set({ backgroundImageUrl })}
-            />
-          </Form.Item>
-          <ExtraImagesField
-            storeId={storeId}
-            images={hero.backgroundImageUrls ?? []}
-            hasFirst={!!hero.backgroundImageUrl}
-            seconds={hero.slideSeconds}
-            label={t("storeSite.editor.hero.slides.label")}
-            hint={t("storeSite.editor.hero.slides.hint")}
-            onImageChange={(index, imageKey) =>
-              setExtraImage("backgroundImageUrls", index, imageKey)
-            }
-            onSecondsChange={(slideSeconds) => set({ slideSeconds })}
-          />
-        </>
-      )}
-      <SizeFields editor={editor} sizes={["heroHeight"]} />
-      <Form.Item label={t("storeSite.editor.hero.featuredImage")}>
-        <ImageField
-          storeId={storeId}
-          value={hero.featuredImageUrl}
-          onChange={(featuredImageUrl) => set({ featuredImageUrl })}
+        <SizeFields
+          editor={editor}
+          sizes={["featuredImageWidth", "featuredImageHeight"]}
         />
-      </Form.Item>
-      <ExtraImagesField
-        storeId={storeId}
-        images={hero.featuredImageUrls ?? []}
-        hasFirst={!!hero.featuredImageUrl}
-        seconds={hero.featuredSlideSeconds}
-        label={t("storeSite.editor.hero.featuredSlides.label")}
-        hint={t("storeSite.editor.hero.featuredSlides.hint")}
-        onImageChange={(index, imageKey) =>
-          setExtraImage("featuredImageUrls", index, imageKey)
-        }
-        onSecondsChange={(featuredSlideSeconds) =>
-          set({ featuredSlideSeconds })
-        }
-      />
-      <SizeFields
-        editor={editor}
-        sizes={["featuredImageWidth", "featuredImageHeight"]}
-      />
+      </EditorSection>
     </Form>
   );
 };

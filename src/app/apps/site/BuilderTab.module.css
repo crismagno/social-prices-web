@@ -232,3 +232,18 @@
 :global(html.dark) .rowIndex {
   color: #64718b;
 }
+
+/* The sections of the builder are spaced by the builder itself. */
+.builder > .section {
+  margin-bottom: 0;
+}
+
+.editing {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  opacity: 0.55;
+}

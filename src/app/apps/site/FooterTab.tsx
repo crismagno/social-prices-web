@@ -16,11 +16,13 @@ import {
 } from "antd";
 
 import {
+  AppstoreOutlined,
   ArrowDownOutlined,
   ArrowUpOutlined,
   DeleteOutlined,
   DownOutlined,
   HolderOutlined,
+  LinkOutlined,
   PlusOutlined,
   UpOutlined,
 } from "@ant-design/icons";
@@ -38,6 +40,7 @@ import {
 import StoreSitesEnum from "../../../shared/business/store-sites/store-sites.enum";
 import ImageField from "./ImageField";
 import useDragReorder from "./useDragReorder";
+import EditorSection from "./EditorSection";
 import { IStoreSiteEditor } from "./useStoreSiteEditor";
 
 interface Props {
@@ -234,479 +237,489 @@ const FooterTab = ({ editor, storeId }: Props) => {
 
   return (
     <Form layout="vertical">
-      <Form.Item label={t("storeSite.editor.footer.show")}>
-        <Switch
-          checked={footer.isActive}
-          onChange={(isActive: boolean) => set({ isActive })}
-        />
-      </Form.Item>
+      <EditorSection
+        id="show"
+        isCollapsible={false}
+        title={t("storeSite.editor.footer.show")}
+        extra={
+          <Switch
+            checked={footer.isActive}
+            aria-label={t("storeSite.editor.footer.show")}
+            onChange={(isActive: boolean) => set({ isActive })}
+          />
+        }
+      />
 
       {footer.isActive && (
         <>
-          <div className="font-medium mb-1">
-            {t("storeSite.editor.footer.sections.heading")}
-          </div>
-          <p className="text-xs opacity-70 mb-2">
-            {t("storeSite.editor.footer.sections.hint")}
-          </p>
-          <Space direction="vertical" className="w-full mb-5">
-            {footer.sections.map(
-              (section: IStoreSiteFooterSection, index: number) => (
-                <div
-                  key={section.key}
-                  className="w-full rounded transition-opacity"
-                  style={{
-                    opacity: dragFrom === index ? 0.4 : 1,
-                    // A line where the dragged section would land.
-                    boxShadow:
-                      dragFrom === null || dropAt === null
-                        ? undefined
-                        : dropAt === index
-                          ? "0 -3px 0 0 #4f6bff"
-                          : dropAt === index + 1 &&
-                              index === footer.sections.length - 1
-                            ? "0 3px 0 0 #4f6bff"
-                            : undefined,
-                  }}
-                  onDragOver={(event) => {
-                    if (dragFrom === null) {
-                      return;
-                    }
-
-                    event.preventDefault();
-
-                    const box: DOMRect =
-                      event.currentTarget.getBoundingClientRect();
-
-                    setDropAt(
-                      event.clientY < box.top + box.height / 2
-                        ? index
-                        : index + 1,
-                    );
-                  }}
-                  onDrop={(event) => {
-                    event.preventDefault();
-                    dropSection();
-                  }}
-                >
-                  <Space.Compact className="w-full">
-                    <Button
-                      icon={<HolderOutlined />}
-                      className="cursor-grab"
-                      draggable
-                      title={t("storeSite.editor.footer.sections.drag")}
-                      aria-label={t("storeSite.editor.footer.sections.drag")}
-                      onDragStart={(event) => {
-                        event.dataTransfer.effectAllowed = "move";
-                        event.dataTransfer.setData("text/plain", section.key);
-
-                        // The whole row follows the pointer, not just the handle.
-                        const row = event.currentTarget.closest("div");
-
-                        if (row) {
-                          event.dataTransfer.setDragImage(row, 16, 16);
-                        }
-
-                        setDragFrom(index);
-                      }}
-                      onDragEnd={endDrag}
-                    />
-                    <Input
-                      maxLength={40}
-                      addonBefore={index + 1}
-                      placeholder={t(
-                        "storeSite.editor.footer.sections.titlePlaceholder",
-                      )}
-                      value={section.title ?? ""}
-                      onChange={(event) =>
-                        setSection(section.key, {
-                          title: event.target.value || null,
-                        })
+          <EditorSection
+            id="sections"
+            icon={<AppstoreOutlined />}
+            title={t("storeSite.editor.footer.sections.heading")}
+            hint={t("storeSite.editor.footer.sections.hint")}
+          >
+            <Space direction="vertical" className="w-full">
+              {footer.sections.map(
+                (section: IStoreSiteFooterSection, index: number) => (
+                  <div
+                    key={section.key}
+                    className="w-full rounded transition-opacity"
+                    style={{
+                      opacity: dragFrom === index ? 0.4 : 1,
+                      // A line where the dragged section would land.
+                      boxShadow:
+                        dragFrom === null || dropAt === null
+                          ? undefined
+                          : dropAt === index
+                            ? "0 -3px 0 0 #4f6bff"
+                            : dropAt === index + 1 &&
+                                index === footer.sections.length - 1
+                              ? "0 3px 0 0 #4f6bff"
+                              : undefined,
+                    }}
+                    onDragOver={(event) => {
+                      if (dragFrom === null) {
+                        return;
                       }
-                    />
-                    <Button
-                      icon={<ArrowUpOutlined />}
-                      disabled={index === 0}
-                      aria-label={t("storeSite.editor.moveUp")}
-                      onClick={() => moveSection(index, index - 1)}
-                    />
-                    <Button
-                      icon={<ArrowDownOutlined />}
-                      disabled={index === footer.sections.length - 1}
-                      aria-label={t("storeSite.editor.moveDown")}
-                      onClick={() => moveSection(index, index + 1)}
-                    />
-                    <Button
-                      danger
-                      type="primary"
-                      icon={<DeleteOutlined />}
-                      disabled={footer.sections.length <= 1}
-                      aria-label={t("storeSite.editor.remove")}
-                      onClick={() => removeSection(section.key)}
-                    />
-                  </Space.Compact>
-                </div>
-              ),
-            )}
-            <Button
-              icon={<PlusOutlined />}
-              disabled={!canAddSection}
-              onClick={addSection}
-            >
-              {t("storeSite.editor.footer.sections.add")} (
-              {footer.sections.length}/{StoreSitesEnum.MAX_FOOTER_SECTIONS})
-            </Button>
-          </Space>
 
-          <div className="flex items-center justify-between gap-2 mb-1">
-            <span className="font-medium">
-              {t("storeSite.editor.footer.linksHeading")}
-            </span>
-            {footer.links.length > 1 && (
+                      event.preventDefault();
+
+                      const box: DOMRect =
+                        event.currentTarget.getBoundingClientRect();
+
+                      setDropAt(
+                        event.clientY < box.top + box.height / 2
+                          ? index
+                          : index + 1,
+                      );
+                    }}
+                    onDrop={(event) => {
+                      event.preventDefault();
+                      dropSection();
+                    }}
+                  >
+                    <Space.Compact className="w-full">
+                      <Button
+                        icon={<HolderOutlined />}
+                        className="cursor-grab"
+                        draggable
+                        title={t("storeSite.editor.footer.sections.drag")}
+                        aria-label={t("storeSite.editor.footer.sections.drag")}
+                        onDragStart={(event) => {
+                          event.dataTransfer.effectAllowed = "move";
+                          event.dataTransfer.setData("text/plain", section.key);
+
+                          // The whole row follows the pointer, not just the handle.
+                          const row = event.currentTarget.closest("div");
+
+                          if (row) {
+                            event.dataTransfer.setDragImage(row, 16, 16);
+                          }
+
+                          setDragFrom(index);
+                        }}
+                        onDragEnd={endDrag}
+                      />
+                      <Input
+                        maxLength={40}
+                        addonBefore={index + 1}
+                        placeholder={t(
+                          "storeSite.editor.footer.sections.titlePlaceholder",
+                        )}
+                        value={section.title ?? ""}
+                        onChange={(event) =>
+                          setSection(section.key, {
+                            title: event.target.value || null,
+                          })
+                        }
+                      />
+                      <Button
+                        icon={<ArrowUpOutlined />}
+                        disabled={index === 0}
+                        aria-label={t("storeSite.editor.moveUp")}
+                        onClick={() => moveSection(index, index - 1)}
+                      />
+                      <Button
+                        icon={<ArrowDownOutlined />}
+                        disabled={index === footer.sections.length - 1}
+                        aria-label={t("storeSite.editor.moveDown")}
+                        onClick={() => moveSection(index, index + 1)}
+                      />
+                      <Button
+                        danger
+                        type="primary"
+                        icon={<DeleteOutlined />}
+                        disabled={footer.sections.length <= 1}
+                        aria-label={t("storeSite.editor.remove")}
+                        onClick={() => removeSection(section.key)}
+                      />
+                    </Space.Compact>
+                  </div>
+                ),
+              )}
               <Button
-                type="link"
-                size="small"
-                className="px-0"
-                onClick={() =>
-                  setOpenKeys(
-                    openKeys.size > 0
-                      ? new Set()
-                      : new Set(
-                          footer.links.map(
-                            (link: IStoreSiteFooterLink) => link.key,
-                          ),
-                        ),
-                  )
-                }
+                icon={<PlusOutlined />}
+                disabled={!canAddSection}
+                onClick={addSection}
               >
-                {t(
-                  openKeys.size > 0
-                    ? "storeSite.editor.footer.collapseAll"
-                    : "storeSite.editor.footer.expandAll",
-                )}
+                {t("storeSite.editor.footer.sections.add")} (
+                {footer.sections.length}/{StoreSitesEnum.MAX_FOOTER_SECTIONS})
               </Button>
-            )}
-          </div>
-          <p className="text-xs opacity-70 mb-2">
-            {t("storeSite.editor.footer.itemsHint")}
-          </p>
+            </Space>
+          </EditorSection>
 
-          <Space direction="vertical" className="w-full">
-            {footer.links.length === 0 && (
-              <Empty
-                image={Empty.PRESENTED_IMAGE_SIMPLE}
-                description={t("storeSite.editor.footer.empty")}
-              />
-            )}
+          <EditorSection
+            id="links"
+            icon={<LinkOutlined />}
+            title={t("storeSite.editor.footer.linksHeading")}
+            hint={t("storeSite.editor.footer.itemsHint")}
+            extra={
+              footer.links.length > 1 && (
+                <Button
+                  type="link"
+                  size="small"
+                  className="px-0"
+                  onClick={() =>
+                    setOpenKeys(
+                      openKeys.size > 0
+                        ? new Set()
+                        : new Set(
+                            footer.links.map(
+                              (link: IStoreSiteFooterLink) => link.key,
+                            ),
+                          ),
+                    )
+                  }
+                >
+                  {t(
+                    openKeys.size > 0
+                      ? "storeSite.editor.footer.collapseAll"
+                      : "storeSite.editor.footer.expandAll",
+                  )}
+                </Button>
+              )
+            }
+          >
+            <Space direction="vertical" className="w-full">
+              {footer.links.length === 0 && (
+                <Empty
+                  image={Empty.PRESENTED_IMAGE_SIMPLE}
+                  description={t("storeSite.editor.footer.empty")}
+                />
+              )}
 
-            {footer.links.map((link: IStoreSiteFooterLink, index: number) => {
-              const isContent: boolean = isFooterContent(link.type);
-              const isOpen: boolean = openKeys.has(link.key);
+              {footer.links.map((link: IStoreSiteFooterLink, index: number) => {
+                const isContent: boolean = isFooterContent(link.type);
+                const isOpen: boolean = openKeys.has(link.key);
 
-              // Typed but not an address the site can link to.
-              const isInvalid: boolean =
-                !!link.url.trim() &&
-                !completeFooterUrl(
-                  isContent ? StoreSitesEnum.FooterLinkType.WEBSITE : link.type,
-                  link.url,
+                // Typed but not an address the site can link to.
+                const isInvalid: boolean =
+                  !!link.url.trim() &&
+                  !completeFooterUrl(
+                    isContent
+                      ? StoreSitesEnum.FooterLinkType.WEBSITE
+                      : link.type,
+                    link.url,
+                  );
+
+                // What the closed row says of it: its words, or where it leads.
+                const summary: string =
+                  link.label?.trim() ||
+                  link.url.replace(/^(https?:\/\/|mailto:|tel:)/i, "");
+
+                const sectionIndex: number = footer.sections.findIndex(
+                  (section: IStoreSiteFooterSection) =>
+                    section.key === link.section,
                 );
 
-              // What the closed row says of it: its words, or where it leads.
-              const summary: string =
-                link.label?.trim() ||
-                link.url.replace(/^(https?:\/\/|mailto:|tel:)/i, "");
-
-              const sectionIndex: number = footer.sections.findIndex(
-                (section: IStoreSiteFooterSection) =>
-                  section.key === link.section,
-              );
-
-              return (
-                <div
-                  key={link.key}
-                  className={`rounded-lg border ${
-                    isInvalid
-                      ? "border-red-400"
-                      : "border-gray-200 dark:border-ink-800"
-                  }`}
-                >
-                  {/* The closed row: drag it to another place, click to open. */}
+                return (
                   <div
-                    className="flex items-center gap-2 px-2 py-1.5"
-                    {...drag.itemProps(index)}
+                    key={link.key}
+                    className={`rounded-lg border ${
+                      isInvalid
+                        ? "border-red-400"
+                        : "border-gray-200 dark:border-ink-800"
+                    }`}
                   >
-                    <HolderOutlined className="opacity-50 shrink-0" />
-                    <button
-                      type="button"
-                      className="flex flex-1 min-w-0 items-center gap-2 text-left"
-                      aria-expanded={isOpen}
-                      onClick={() => toggle(link.key)}
+                    {/* The closed row: drag it to another place, click to open. */}
+                    <div
+                      className="flex items-center gap-2 px-2 py-1.5"
+                      {...drag.itemProps(index)}
                     >
-                      {isOpen ? (
-                        <UpOutlined className="text-xs opacity-60" />
-                      ) : (
-                        <DownOutlined className="text-xs opacity-60" />
-                      )}
-                      <span className="font-medium shrink-0">
-                        {t(`storeSite.footer.types.${link.type}`)}
-                      </span>
-                      {summary && (
-                        <span className="truncate text-xs opacity-60">
-                          {summary}
-                        </span>
-                      )}
-                    </button>
-                    {footer.sections.length > 1 && sectionIndex >= 0 && (
-                      <Tag className="m-0 shrink-0">
-                        {sectionName(
-                          footer.sections[sectionIndex],
-                          sectionIndex,
-                        )}
-                      </Tag>
-                    )}
-                    <Button
-                      type="text"
-                      size="small"
-                      icon={<ArrowUpOutlined />}
-                      disabled={index === 0}
-                      aria-label={t("storeSite.editor.moveUp")}
-                      onClick={() => move(index, index - 1)}
-                    />
-                    <Button
-                      type="text"
-                      size="small"
-                      icon={<ArrowDownOutlined />}
-                      disabled={index === footer.links.length - 1}
-                      aria-label={t("storeSite.editor.moveDown")}
-                      onClick={() => move(index, index + 1)}
-                    />
-                    <Button
-                      type="text"
-                      size="small"
-                      danger
-                      icon={<DeleteOutlined />}
-                      aria-label={t("storeSite.editor.remove")}
-                      onClick={() =>
-                        set({
-                          links: footer.links.filter(
-                            (other: IStoreSiteFooterLink) =>
-                              other.key !== link.key,
-                          ),
-                        })
-                      }
-                    />
-                  </div>
-
-                  {isOpen && (
-                    <div className="px-3 pb-1 pt-2 border-t border-gray-200 dark:border-ink-800">
-                      <Form.Item
-                        label={t("storeSite.editor.footer.sections.linkIn")}
+                      <HolderOutlined className="opacity-50 shrink-0" />
+                      <button
+                        type="button"
+                        className="flex flex-1 min-w-0 items-center gap-2 text-left"
+                        aria-expanded={isOpen}
+                        onClick={() => toggle(link.key)}
                       >
-                        <Select
-                          value={link.section}
-                          options={sectionOptions}
-                          onChange={(section: string) =>
-                            setLink(link.key, { section })
-                          }
-                        />
-                      </Form.Item>
-                      <Form.Item label={t("storeSite.editor.footer.type")}>
-                        <Select
-                          value={link.type}
-                          onChange={(type: StoreSitesEnum.FooterLinkType) =>
-                            // Another kind: what the old one asked may not apply.
-                            setLink(link.key, {
-                              ...newFooterItem(type, link.section),
-                              key: link.key,
-                              label: link.label,
-                              url: isFooterContent(type) ? "" : link.url,
-                              imageUrl: link.imageUrl ?? null,
-                            })
-                          }
-                          options={KIND_GROUPS.map((group) => ({
-                            label: t(
-                              `storeSite.editor.footer.kinds.${group.name}`,
+                        {isOpen ? (
+                          <UpOutlined className="text-xs opacity-60" />
+                        ) : (
+                          <DownOutlined className="text-xs opacity-60" />
+                        )}
+                        <span className="font-medium shrink-0">
+                          {t(`storeSite.footer.types.${link.type}`)}
+                        </span>
+                        {summary && (
+                          <span className="truncate text-xs opacity-60">
+                            {summary}
+                          </span>
+                        )}
+                      </button>
+                      {footer.sections.length > 1 && sectionIndex >= 0 && (
+                        <Tag className="m-0 shrink-0">
+                          {sectionName(
+                            footer.sections[sectionIndex],
+                            sectionIndex,
+                          )}
+                        </Tag>
+                      )}
+                      <Button
+                        type="text"
+                        size="small"
+                        icon={<ArrowUpOutlined />}
+                        disabled={index === 0}
+                        aria-label={t("storeSite.editor.moveUp")}
+                        onClick={() => move(index, index - 1)}
+                      />
+                      <Button
+                        type="text"
+                        size="small"
+                        icon={<ArrowDownOutlined />}
+                        disabled={index === footer.links.length - 1}
+                        aria-label={t("storeSite.editor.moveDown")}
+                        onClick={() => move(index, index + 1)}
+                      />
+                      <Button
+                        type="text"
+                        size="small"
+                        danger
+                        icon={<DeleteOutlined />}
+                        aria-label={t("storeSite.editor.remove")}
+                        onClick={() =>
+                          set({
+                            links: footer.links.filter(
+                              (other: IStoreSiteFooterLink) =>
+                                other.key !== link.key,
                             ),
-                            options: group.types.map(
-                              (type: StoreSitesEnum.FooterLinkType) => ({
-                                value: type,
-                                label: t(`storeSite.footer.types.${type}`),
-                              }),
-                            ),
-                          }))}
-                        />
-                      </Form.Item>
+                          })
+                        }
+                      />
+                    </div>
 
-                      {(link.type === F.LOGO || link.type === F.IMAGE) && (
-                        <>
+                    {isOpen && (
+                      <div className="px-3 pb-1 pt-2 border-t border-gray-200 dark:border-ink-800">
+                        <Form.Item
+                          label={t("storeSite.editor.footer.sections.linkIn")}
+                        >
+                          <Select
+                            value={link.section}
+                            options={sectionOptions}
+                            onChange={(section: string) =>
+                              setLink(link.key, { section })
+                            }
+                          />
+                        </Form.Item>
+                        <Form.Item label={t("storeSite.editor.footer.type")}>
+                          <Select
+                            value={link.type}
+                            onChange={(type: StoreSitesEnum.FooterLinkType) =>
+                              // Another kind: what the old one asked may not apply.
+                              setLink(link.key, {
+                                ...newFooterItem(type, link.section),
+                                key: link.key,
+                                label: link.label,
+                                url: isFooterContent(type) ? "" : link.url,
+                                imageUrl: link.imageUrl ?? null,
+                              })
+                            }
+                            options={KIND_GROUPS.map((group) => ({
+                              label: t(
+                                `storeSite.editor.footer.kinds.${group.name}`,
+                              ),
+                              options: group.types.map(
+                                (type: StoreSitesEnum.FooterLinkType) => ({
+                                  value: type,
+                                  label: t(`storeSite.footer.types.${type}`),
+                                }),
+                              ),
+                            }))}
+                          />
+                        </Form.Item>
+
+                        {(link.type === F.LOGO || link.type === F.IMAGE) && (
+                          <>
+                            <Form.Item
+                              label={t("storeSite.editor.footer.image")}
+                              extra={
+                                link.type === F.LOGO
+                                  ? t("storeSite.editor.footer.logoImageHint")
+                                  : undefined
+                              }
+                            >
+                              <ImageField
+                                storeId={storeId}
+                                value={link.imageUrl ?? null}
+                                onChange={(imageUrl: string | null) =>
+                                  setLink(link.key, { imageUrl })
+                                }
+                              />
+                            </Form.Item>
+                            <Form.Item
+                              label={t("storeSite.editor.footer.imageHeight")}
+                            >
+                              <Slider
+                                min={FOOTER_IMAGE_HEIGHT_RANGE[0]}
+                                max={FOOTER_IMAGE_HEIGHT_RANGE[1]}
+                                value={link.height ?? 48}
+                                tooltip={{
+                                  formatter: (value?: number) => `${value} px`,
+                                }}
+                                onChange={(height: number) =>
+                                  setLink(link.key, { height })
+                                }
+                              />
+                            </Form.Item>
+                          </>
+                        )}
+
+                        {link.type === F.NOTE && (
+                          <Form.Item label={t("storeSite.editor.footer.text")}>
+                            <Input.TextArea
+                              rows={3}
+                              maxLength={300}
+                              value={link.label}
+                              onChange={(event) =>
+                                setLink(link.key, { label: event.target.value })
+                              }
+                            />
+                          </Form.Item>
+                        )}
+
+                        {link.type === F.NAME && (
                           <Form.Item
-                            label={t("storeSite.editor.footer.image")}
-                            extra={
-                              link.type === F.LOGO
-                                ? t("storeSite.editor.footer.logoImageHint")
+                            label={t("storeSite.editor.footer.name")}
+                            extra={t("storeSite.editor.footer.nameHint")}
+                          >
+                            <Input
+                              maxLength={40}
+                              allowClear
+                              value={link.label}
+                              onChange={(event) =>
+                                setLink(link.key, { label: event.target.value })
+                              }
+                            />
+                          </Form.Item>
+                        )}
+
+                        {link.type === F.SIGN_IN && (
+                          <p className="text-xs opacity-70 mb-3">
+                            {t("storeSite.editor.footer.loginHint")}
+                          </p>
+                        )}
+
+                        {(!isContent || link.type === F.IMAGE) && (
+                          <Form.Item
+                            label={t(
+                              link.type === F.IMAGE
+                                ? "storeSite.editor.footer.imageUrl"
+                                : "storeSite.editor.footer.url",
+                            )}
+                            validateStatus={isInvalid ? "error" : undefined}
+                            help={
+                              isInvalid
+                                ? t("storeSite.editor.footer.invalidUrl")
                                 : undefined
                             }
                           >
-                            <ImageField
-                              storeId={storeId}
-                              value={link.imageUrl ?? null}
-                              onChange={(imageUrl: string | null) =>
-                                setLink(link.key, { imageUrl })
+                            <Input
+                              maxLength={300}
+                              allowClear={link.type === F.IMAGE}
+                              placeholder={
+                                isContent
+                                  ? "https://"
+                                  : t(
+                                      `storeSite.editor.footer.placeholders.${link.type}`,
+                                    )
                               }
-                            />
-                          </Form.Item>
-                          <Form.Item
-                            label={t("storeSite.editor.footer.imageHeight")}
-                          >
-                            <Slider
-                              min={FOOTER_IMAGE_HEIGHT_RANGE[0]}
-                              max={FOOTER_IMAGE_HEIGHT_RANGE[1]}
-                              value={link.height ?? 48}
-                              tooltip={{
-                                formatter: (value?: number) => `${value} px`,
+                              value={link.url}
+                              onChange={(event) =>
+                                setLink(link.key, { url: event.target.value })
+                              }
+                              // Leaving the field completes it ("https://", a call, a chat),
+                              // so the preview already shows the link as it will be.
+                              onBlur={() => {
+                                const completed: string | null =
+                                  completeFooterUrl(
+                                    isContent
+                                      ? StoreSitesEnum.FooterLinkType.WEBSITE
+                                      : link.type,
+                                    link.url,
+                                  );
+
+                                if (completed && completed !== link.url) {
+                                  setLink(link.key, { url: completed });
+                                }
                               }}
-                              onChange={(height: number) =>
-                                setLink(link.key, { height })
+                            />
+                          </Form.Item>
+                        )}
+
+                        {(!isContent || link.type === F.IMAGE) && (
+                          <Form.Item
+                            label={t(
+                              link.type === F.IMAGE
+                                ? "storeSite.editor.footer.imageAlt"
+                                : "storeSite.editor.footer.label",
+                            )}
+                            extra={
+                              link.type === F.IMAGE
+                                ? undefined
+                                : t("storeSite.editor.footer.labelHint")
+                            }
+                          >
+                            <Input
+                              maxLength={40}
+                              value={link.label}
+                              onChange={(event) =>
+                                setLink(link.key, { label: event.target.value })
                               }
                             />
                           </Form.Item>
-                        </>
-                      )}
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
 
-                      {link.type === F.NOTE && (
-                        <Form.Item label={t("storeSite.editor.footer.text")}>
-                          <Input.TextArea
-                            rows={3}
-                            maxLength={300}
-                            value={link.label}
-                            onChange={(event) =>
-                              setLink(link.key, { label: event.target.value })
-                            }
-                          />
-                        </Form.Item>
-                      )}
-
-                      {link.type === F.NAME && (
-                        <Form.Item
-                          label={t("storeSite.editor.footer.name")}
-                          extra={t("storeSite.editor.footer.nameHint")}
-                        >
-                          <Input
-                            maxLength={40}
-                            allowClear
-                            value={link.label}
-                            onChange={(event) =>
-                              setLink(link.key, { label: event.target.value })
-                            }
-                          />
-                        </Form.Item>
-                      )}
-
-                      {link.type === F.SIGN_IN && (
-                        <p className="text-xs opacity-70 mb-3">
-                          {t("storeSite.editor.footer.loginHint")}
-                        </p>
-                      )}
-
-                      {(!isContent || link.type === F.IMAGE) && (
-                        <Form.Item
-                          label={t(
-                            link.type === F.IMAGE
-                              ? "storeSite.editor.footer.imageUrl"
-                              : "storeSite.editor.footer.url",
-                          )}
-                          validateStatus={isInvalid ? "error" : undefined}
-                          help={
-                            isInvalid
-                              ? t("storeSite.editor.footer.invalidUrl")
-                              : undefined
-                          }
-                        >
-                          <Input
-                            maxLength={300}
-                            allowClear={link.type === F.IMAGE}
-                            placeholder={
-                              isContent
-                                ? "https://"
-                                : t(
-                                    `storeSite.editor.footer.placeholders.${link.type}`,
-                                  )
-                            }
-                            value={link.url}
-                            onChange={(event) =>
-                              setLink(link.key, { url: event.target.value })
-                            }
-                            // Leaving the field completes it ("https://", a call, a chat),
-                            // so the preview already shows the link as it will be.
-                            onBlur={() => {
-                              const completed: string | null =
-                                completeFooterUrl(
-                                  isContent
-                                    ? StoreSitesEnum.FooterLinkType.WEBSITE
-                                    : link.type,
-                                  link.url,
-                                );
-
-                              if (completed && completed !== link.url) {
-                                setLink(link.key, { url: completed });
-                              }
-                            }}
-                          />
-                        </Form.Item>
-                      )}
-
-                      {(!isContent || link.type === F.IMAGE) && (
-                        <Form.Item
-                          label={t(
-                            link.type === F.IMAGE
-                              ? "storeSite.editor.footer.imageAlt"
-                              : "storeSite.editor.footer.label",
-                          )}
-                          extra={
-                            link.type === F.IMAGE
-                              ? undefined
-                              : t("storeSite.editor.footer.labelHint")
-                          }
-                        >
-                          <Input
-                            maxLength={40}
-                            value={link.label}
-                            onChange={(event) =>
-                              setLink(link.key, { label: event.target.value })
-                            }
-                          />
-                        </Form.Item>
-                      )}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-
-            <Dropdown
-              disabled={isFull}
-              trigger={["click"]}
-              menu={{
-                items: KIND_GROUPS.map((group) => ({
-                  type: "group" as const,
-                  key: group.name,
-                  label: t(`storeSite.editor.footer.kinds.${group.name}`),
-                  children: group.types.map(
-                    (type: StoreSitesEnum.FooterLinkType) => ({
-                      key: type,
-                      label: t(`storeSite.footer.types.${type}`),
-                    }),
-                  ),
-                })),
-                onClick: ({ key }) => add(key as StoreSitesEnum.FooterLinkType),
-              }}
-            >
-              <Button icon={<PlusOutlined />} disabled={isFull}>
-                {t("storeSite.editor.footer.add")} ({footer.links.length}/
-                {StoreSitesEnum.MAX_FOOTER_LINKS}) <DownOutlined />
-              </Button>
-            </Dropdown>
-          </Space>
+              <Dropdown
+                disabled={isFull}
+                trigger={["click"]}
+                menu={{
+                  items: KIND_GROUPS.map((group) => ({
+                    type: "group" as const,
+                    key: group.name,
+                    label: t(`storeSite.editor.footer.kinds.${group.name}`),
+                    children: group.types.map(
+                      (type: StoreSitesEnum.FooterLinkType) => ({
+                        key: type,
+                        label: t(`storeSite.footer.types.${type}`),
+                      }),
+                    ),
+                  })),
+                  onClick: ({ key }) =>
+                    add(key as StoreSitesEnum.FooterLinkType),
+                }}
+              >
+                <Button icon={<PlusOutlined />} disabled={isFull}>
+                  {t("storeSite.editor.footer.add")} ({footer.links.length}/
+                  {StoreSitesEnum.MAX_FOOTER_LINKS}) <DownOutlined />
+                </Button>
+              </Dropdown>
+            </Space>
+          </EditorSection>
         </>
       )}
     </Form>

@@ -12,6 +12,8 @@ import {
   EyeInvisibleOutlined,
   EyeOutlined,
   HolderOutlined,
+  PlusOutlined,
+  UnorderedListOutlined,
 } from "@ant-design/icons";
 import {
   Button,
@@ -48,6 +50,7 @@ import AboutFields from "./AboutFields";
 import BlockFields from "./BlockFields";
 import CanvasFields from "./CanvasFields";
 import CardsLayoutFields from "./CardsLayoutFields";
+import EditorSection from "./EditorSection";
 import { HeroTab } from "./ContentTabs";
 import MapFields from "./MapFields";
 import ContactFormFields from "./ContactFormFields";
@@ -303,27 +306,42 @@ const BuilderTab = ({
         />
       </div>
 
-      <Typography.Paragraph type="secondary" className={styles.hint}>
-        {t("storeSite.editor.builder.hint")} ({total}/{MAX_BLOCKS})
-      </Typography.Paragraph>
+      <EditorSection
+        id="add"
+        className={styles.section}
+        icon={<PlusOutlined />}
+        title={t("storeSite.editor.groups.builderAdd")}
+        hint={t("storeSite.editor.builder.hint")}
+        extra={
+          <Tag className="m-0">
+            {total}/{MAX_BLOCKS}
+          </Tag>
+        }
+      >
+        <div className={styles.builder}>
+          {group(
+            t("storeSite.editor.builder.groups.pieces"),
+            StoreSitesEnum.PIECE_TYPES,
+          )}
+          {group(
+            t("storeSite.editor.builder.groups.blocks"),
+            StoreSitesEnum.CONTENT_BLOCK_TYPES,
+          )}
+          {group(
+            t("storeSite.editor.builder.groups.parts"),
+            StoreSitesEnum.PART_TYPES,
+          )}
+        </div>
+      </EditorSection>
 
-      {group(
-        t("storeSite.editor.builder.groups.pieces"),
-        StoreSitesEnum.PIECE_TYPES,
-      )}
-      {group(
-        t("storeSite.editor.builder.groups.blocks"),
-        StoreSitesEnum.CONTENT_BLOCK_TYPES,
-      )}
-      {group(
-        t("storeSite.editor.builder.groups.parts"),
-        StoreSitesEnum.PART_TYPES,
-      )}
-
-      <div className={styles.group}>
-        <Typography.Text type="secondary" className={styles.groupTitle}>
-          {t("storeSite.editor.builder.onThisPage")}
-        </Typography.Text>
+      <EditorSection
+        id="outline"
+        className={styles.section}
+        icon={<UnorderedListOutlined />}
+        title={t("storeSite.editor.builder.onThisPage")}
+        hint={t("storeSite.editor.builder.pickHint")}
+        extra={<Tag className="m-0">{builder.sections.length}</Tag>}
+      >
         {builder.sections.length === 0 ? (
           <Empty
             image={Empty.PRESENTED_IMAGE_SIMPLE}
@@ -415,7 +433,7 @@ const BuilderTab = ({
             ))}
           </ol>
         )}
-      </div>
+      </EditorSection>
 
       <div ref={fieldsRef}>
         {selected ? (
@@ -425,7 +443,12 @@ const BuilderTab = ({
             title={
               <Space size={8}>
                 {SECTION_ICONS[selected.type]}
-                {name(selected.type)}
+                <span>
+                  <span className={styles.editing}>
+                    {t("storeSite.editor.groups.builderEditing")}
+                  </span>
+                  {name(selected.type)}
+                </span>
               </Space>
             }
             extra={
@@ -755,11 +778,7 @@ const BuilderTab = ({
               />
             )}
           </Card>
-        ) : (
-          <Typography.Paragraph type="secondary" className={styles.hint}>
-            {t("storeSite.editor.builder.pickHint")}
-          </Typography.Paragraph>
-        )}
+        ) : null}
       </div>
     </div>
   );

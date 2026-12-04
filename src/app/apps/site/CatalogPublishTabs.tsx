@@ -20,10 +20,15 @@ import {
   AppstoreAddOutlined,
   ArrowDownOutlined,
   ArrowUpOutlined,
+  ColumnWidthOutlined,
+  ControlOutlined,
   CopyOutlined,
   DeleteOutlined,
   ExportOutlined,
+  GlobalOutlined,
   HolderOutlined,
+  LinkOutlined,
+  ShoppingOutlined,
 } from "@ant-design/icons";
 
 import useLanguageData from "../../../data/context/language/useLanguageData";
@@ -40,6 +45,7 @@ import Urls from "../../../shared/common/routes-app/routes-app";
 import { getImageUrl } from "../../../shared/utils/images/images-url";
 import ImageLookCard from "./ImageLookCard";
 import CatalogFilterFields from "./CatalogFilterFields";
+import EditorSection from "./EditorSection";
 import ProductPickerModal from "./ProductPickerModal";
 import SizeFields from "./SizeFields";
 import useDragReorder from "./useDragReorder";
@@ -106,8 +112,131 @@ export const ProductsTab = ({ editor }: Omit<Props, "storeId">) => {
   };
 
   return (
-    <Space direction="vertical" className="w-full">
-      <Card size="small" title={t("storeSite.editor.catalog.heading")}>
+    <>
+      <EditorSection
+        id="list"
+        icon={<ShoppingOutlined />}
+        title={t("storeSite.editor.groups.productsList")}
+        extra={
+          <Tag className="m-0">
+            {productIds.length}/{StoreSitesEnum.MAX_PRODUCTS}
+          </Tag>
+        }
+      >
+        <Space direction="vertical" className="w-full">
+          {editor.storeProducts.length === 0 && (
+            <Alert
+              type="info"
+              showIcon
+              message={t("storeSite.editor.products.none")}
+            />
+          )}
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-sm opacity-70">
+              {t("storeSite.editor.products.count")
+                .replace("{count}", String(productIds.length))
+                .replace("{max}", String(StoreSitesEnum.MAX_PRODUCTS))}
+            </span>
+            <Button
+              type="primary"
+              icon={<AppstoreAddOutlined />}
+              disabled={!editor.storeProducts.length}
+              onClick={() => setIsPicking(true)}
+            >
+              {t("storeSite.editor.products.pick")}
+            </Button>
+          </div>
+          <ProductPickerModal
+            open={isPicking}
+            products={editor.storeProducts}
+            chosenIds={productIds}
+            onClose={() => setIsPicking(false)}
+            onApply={(next: string[]) => editor.update({ productIds: next })}
+          />
+          <List
+            size="small"
+            bordered
+            locale={{ emptyText: t("storeSite.editor.products.empty") }}
+            dataSource={productIds}
+            renderItem={(productId: string, index: number) => {
+              const product: IProduct | undefined = productById.get(productId);
+
+              return (
+                <List.Item
+                  {...drag.itemProps(index)}
+                  actions={[
+                    <Button
+                      key="up"
+                      type="text"
+                      size="small"
+                      icon={<ArrowUpOutlined />}
+                      disabled={index === 0}
+                      aria-label={t("storeSite.editor.moveUp")}
+                      onClick={() => swap(index, index - 1)}
+                    />,
+                    <Button
+                      key="down"
+                      type="text"
+                      size="small"
+                      icon={<ArrowDownOutlined />}
+                      disabled={index === productIds.length - 1}
+                      aria-label={t("storeSite.editor.moveDown")}
+                      onClick={() => swap(index, index + 1)}
+                    />,
+                    <Button
+                      key="remove"
+                      type="text"
+                      size="small"
+                      danger
+                      icon={<DeleteOutlined />}
+                      aria-label={t("storeSite.editor.remove")}
+                      onClick={() =>
+                        editor.update({
+                          productIds: productIds.filter(
+                            (id: string) => id !== productId,
+                          ),
+                        })
+                      }
+                    />,
+                  ]}
+                >
+                  <span className="flex min-w-0 items-center gap-2">
+                    <HolderOutlined
+                      className="opacity-50"
+                      title={t("storeSite.editor.dragToReorder")}
+                    />
+                    {product ? (
+                      <>
+                        <span
+                          className="w-8 h-8 shrink-0 rounded-md bg-gray-100 dark:bg-ink-800 bg-center bg-cover"
+                          style={
+                            product.mainUrl
+                              ? {
+                                  backgroundImage: `url("${getImageUrl(product.mainUrl)}")`,
+                                }
+                              : undefined
+                          }
+                        />
+                        <span className="truncate">{product.name}</span>
+                      </>
+                    ) : (
+                      // Switched off or moved to another store since it was chosen.
+                      <Tag color="warning">
+                        {t("storeSite.editor.products.unavailable")}
+                      </Tag>
+                    )}
+                  </span>
+                </List.Item>
+              );
+            }}
+          />
+        </Space>
+      </EditorSection>
+      <EditorSection
+        id="catalog"
+        icon={<ControlOutlined />}
+        title={t("storeSite.editor.catalog.heading")}
+      >
         <Space direction="vertical" className="w-full">
           {CATALOG_CHOICES.map((choice: TCatalogSwitch) => (
             <label
@@ -189,123 +318,22 @@ export const ProductsTab = ({ editor }: Omit<Props, "storeId">) => {
             {t("storeSite.editor.catalog.hint")}
           </span>
         </Space>
-      </Card>
+      </EditorSection>
       <CatalogFilterFields editor={editor} />
-      <Card size="small" title={t("storeSite.editor.sizes.productsHeading")}>
+      <EditorSection
+        id="sizes"
+        icon={<ColumnWidthOutlined />}
+        title={t("storeSite.editor.groups.productsSizes")}
+        defaultOpen={false}
+      >
         <SizeFields
           editor={editor}
-          className=""
+          className="mb-4"
           sizes={["productWidth", "productImageHeight", "productNameSize"]}
         />
-      </Card>
-      <ImageLookCard editor={editor} place="product" />
-      {editor.storeProducts.length === 0 && (
-        <Alert
-          type="info"
-          showIcon
-          message={t("storeSite.editor.products.none")}
-        />
-      )}
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-sm opacity-70">
-          {t("storeSite.editor.products.count")
-            .replace("{count}", String(productIds.length))
-            .replace("{max}", String(StoreSitesEnum.MAX_PRODUCTS))}
-        </span>
-        <Button
-          type="primary"
-          icon={<AppstoreAddOutlined />}
-          disabled={!editor.storeProducts.length}
-          onClick={() => setIsPicking(true)}
-        >
-          {t("storeSite.editor.products.pick")}
-        </Button>
-      </div>
-      <ProductPickerModal
-        open={isPicking}
-        products={editor.storeProducts}
-        chosenIds={productIds}
-        onClose={() => setIsPicking(false)}
-        onApply={(next: string[]) => editor.update({ productIds: next })}
-      />
-      <List
-        size="small"
-        bordered
-        locale={{ emptyText: t("storeSite.editor.products.empty") }}
-        dataSource={productIds}
-        renderItem={(productId: string, index: number) => {
-          const product: IProduct | undefined = productById.get(productId);
-
-          return (
-            <List.Item
-              {...drag.itemProps(index)}
-              actions={[
-                <Button
-                  key="up"
-                  type="text"
-                  size="small"
-                  icon={<ArrowUpOutlined />}
-                  disabled={index === 0}
-                  aria-label={t("storeSite.editor.moveUp")}
-                  onClick={() => swap(index, index - 1)}
-                />,
-                <Button
-                  key="down"
-                  type="text"
-                  size="small"
-                  icon={<ArrowDownOutlined />}
-                  disabled={index === productIds.length - 1}
-                  aria-label={t("storeSite.editor.moveDown")}
-                  onClick={() => swap(index, index + 1)}
-                />,
-                <Button
-                  key="remove"
-                  type="text"
-                  size="small"
-                  danger
-                  icon={<DeleteOutlined />}
-                  aria-label={t("storeSite.editor.remove")}
-                  onClick={() =>
-                    editor.update({
-                      productIds: productIds.filter(
-                        (id: string) => id !== productId,
-                      ),
-                    })
-                  }
-                />,
-              ]}
-            >
-              <span className="flex min-w-0 items-center gap-2">
-                <HolderOutlined
-                  className="opacity-50"
-                  title={t("storeSite.editor.dragToReorder")}
-                />
-                {product ? (
-                  <>
-                    <span
-                      className="w-8 h-8 shrink-0 rounded-md bg-gray-100 dark:bg-ink-800 bg-center bg-cover"
-                      style={
-                        product.mainUrl
-                          ? {
-                              backgroundImage: `url("${getImageUrl(product.mainUrl)}")`,
-                            }
-                          : undefined
-                      }
-                    />
-                    <span className="truncate">{product.name}</span>
-                  </>
-                ) : (
-                  // Switched off or moved to another store since it was chosen.
-                  <Tag color="warning">
-                    {t("storeSite.editor.products.unavailable")}
-                  </Tag>
-                )}
-              </span>
-            </List.Item>
-          );
-        }}
-      />
-    </Space>
+        <ImageLookCard editor={editor} place="product" />
+      </EditorSection>
+    </>
   );
 };
 
@@ -373,92 +401,109 @@ export const PublishTab = ({ editor, storeId }: Props) => {
 
   return (
     <Form layout="vertical">
-      <Form.Item
-        label={t("storeSite.editor.publish.slug")}
-        validateStatus={
-          !isValid || isTaken ? "error" : isAvailable ? "success" : undefined
-        }
-        help={help}
+      <EditorSection
+        id="address"
+        icon={<LinkOutlined />}
+        title={t("storeSite.editor.groups.publishAddress")}
       >
-        <Input
-          addonBefore="/site/"
-          maxLength={40}
-          value={slug}
-          onChange={(event) =>
-            editor.update({
-              slug: event.target.value
-                .toLowerCase()
-                .replace(/[^a-z0-9-]/g, "-"),
-            })
+        <Form.Item
+          label={t("storeSite.editor.publish.slug")}
+          validateStatus={
+            !isValid || isTaken ? "error" : isAvailable ? "success" : undefined
           }
-          onBlur={() => editor.update({ slug: slugify(slug) })}
-        />
-      </Form.Item>
-
-      {siteUrl ? (
-        <Form.Item label={t("storeSite.editor.publish.address")}>
-          <Space.Compact className="w-full">
-            <Input readOnly value={siteUrl} />
-            <Button
-              icon={<CopyOutlined />}
-              aria-label={t("storeSite.editor.publish.copy")}
-              onClick={async () => {
-                await navigator.clipboard.writeText(siteUrl);
-                message.success(t("storeSite.editor.publish.copied"));
-              }}
-            />
-            {editor.saved?.isPublished && (
-              <Button
-                icon={<ExportOutlined />}
-                aria-label={t("storeSite.editor.publish.open")}
-                onClick={() => window.open(siteUrl, "_blank", "noopener")}
-              />
-            )}
-          </Space.Compact>
+          help={help}
+        >
+          <Input
+            addonBefore="/site/"
+            maxLength={40}
+            value={slug}
+            onChange={(event) =>
+              editor.update({
+                slug: event.target.value
+                  .toLowerCase()
+                  .replace(/[^a-z0-9-]/g, "-"),
+              })
+            }
+            onBlur={() => editor.update({ slug: slugify(slug) })}
+          />
         </Form.Item>
-      ) : (
-        <Alert
-          className="mb-4"
-          type="info"
-          showIcon
-          message={t("storeSite.editor.publish.saveFirst")}
-        />
-      )}
+
+        {siteUrl ? (
+          <Form.Item label={t("storeSite.editor.publish.address")}>
+            <Space.Compact className="w-full">
+              <Input readOnly value={siteUrl} />
+              <Button
+                icon={<CopyOutlined />}
+                aria-label={t("storeSite.editor.publish.copy")}
+                onClick={async () => {
+                  await navigator.clipboard.writeText(siteUrl);
+                  message.success(t("storeSite.editor.publish.copied"));
+                }}
+              />
+              {editor.saved?.isPublished && (
+                <Button
+                  icon={<ExportOutlined />}
+                  aria-label={t("storeSite.editor.publish.open")}
+                  onClick={() => window.open(siteUrl, "_blank", "noopener")}
+                />
+              )}
+            </Space.Compact>
+          </Form.Item>
+        ) : (
+          <Alert
+            className="mb-4"
+            type="info"
+            showIcon
+            message={t("storeSite.editor.publish.saveFirst")}
+          />
+        )}
+      </EditorSection>
 
       {editor.saved && (
-        <Space direction="vertical">
-          <Tag color={editor.saved.isPublished ? "green" : "default"}>
-            {editor.saved.isPublished
-              ? t("storeSite.editor.publish.online")
-              : t("storeSite.editor.publish.offline")}
-          </Tag>
-          {editor.isDirty && (
-            <Alert
-              type="warning"
-              showIcon
-              message={t("storeSite.editor.publish.unsavedHint")}
-            />
-          )}
-          {editor.saved.isPublished ? (
-            <Button
-              type="primary"
-              danger
-              loading={editor.isSaving}
-              onClick={editor.unpublish}
+        <EditorSection
+          id="status"
+          icon={<GlobalOutlined />}
+          title={t("storeSite.editor.groups.publishStatus")}
+          extra={
+            <Tag
+              className="m-0"
+              color={editor.saved.isPublished ? "green" : "default"}
             >
-              {t("storeSite.editor.publish.unpublish")}
-            </Button>
-          ) : (
-            <Button
-              type="primary"
-              loading={editor.isSaving}
-              disabled={editor.isDirty}
-              onClick={editor.publish}
-            >
-              {t("storeSite.editor.publish.publish")}
-            </Button>
-          )}
-        </Space>
+              {editor.saved.isPublished
+                ? t("storeSite.editor.publish.online")
+                : t("storeSite.editor.publish.offline")}
+            </Tag>
+          }
+        >
+          <Space direction="vertical" className="w-full">
+            {editor.isDirty && (
+              <Alert
+                type="warning"
+                showIcon
+                message={t("storeSite.editor.publish.unsavedHint")}
+              />
+            )}
+            {editor.saved.isPublished ? (
+              <Button
+                type="primary"
+                danger
+                loading={editor.isSaving}
+                onClick={editor.unpublish}
+              >
+                {t("storeSite.editor.publish.unpublish")}
+              </Button>
+            ) : (
+              <Button
+                type="primary"
+                loading={editor.isSaving}
+                disabled={editor.isDirty}
+                onClick={editor.publish}
+              >
+                {t("storeSite.editor.publish.publish")}
+              </Button>
+            )}
+          </Space>
+        </EditorSection>
       )}
     </Form>
   );

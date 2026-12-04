@@ -21,6 +21,8 @@ import {
   DeleteOutlined,
   FolderOpenOutlined,
   PlusOutlined,
+  SaveOutlined,
+  SnippetsOutlined,
 } from "@ant-design/icons";
 
 import handleClientError from "../../../components/common/HandleClientError/HandleClientError";
@@ -32,6 +34,7 @@ import {
   IStoreSiteMocksList,
   MOCK_NAME_MAX,
 } from "../../../shared/business/store-sites/store-site-mock";
+import EditorSection from "./EditorSection";
 import { IStoreSiteEditor } from "./useStoreSiteEditor";
 
 interface Props {
@@ -155,150 +158,165 @@ const MocksTab = ({ editor, storeId }: Props) => {
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <>
       {/* How many are kept, against how many the account may keep. */}
-      <div className="rounded-lg border border-gray-200 dark:border-ink-800 p-3">
-        <div className="flex items-center justify-between text-sm">
-          <span className="font-semibold">
-            {t("storeSite.editor.mocks.usage")}
-          </span>
-          <span>
-            {list.limit === null ? list.used : `${list.used} / ${list.limit}`}
-          </span>
-        </div>
-        {list.limit !== null && (
-          <Progress
-            percent={Math.min(
-              100,
-              list.limit ? (list.used / list.limit) * 100 : 100,
-            )}
-            showInfo={false}
-            size="small"
-            status={isFull ? "exception" : "normal"}
-          />
-        )}
-      </div>
-
-      {isFull ? (
-        <Alert
-          type="info"
-          showIcon
-          message={t("storeSite.editor.mocks.full").replace(
-            "{limit}",
-            String(list.limit),
+      <EditorSection
+        id="keep"
+        icon={<SaveOutlined />}
+        title={t("storeSite.editor.groups.mocksKeep")}
+      >
+        <div className="mb-3">
+          <div className="flex items-center justify-between text-sm">
+            <span className="opacity-70">
+              {t("storeSite.editor.mocks.usage")}
+            </span>
+            <span className="font-semibold">
+              {list.limit === null ? list.used : `${list.used} / ${list.limit}`}
+            </span>
+          </div>
+          {list.limit !== null && (
+            <Progress
+              percent={Math.min(
+                100,
+                list.limit ? (list.used / list.limit) * 100 : 100,
+              )}
+              showInfo={false}
+              size="small"
+              status={isFull ? "exception" : "normal"}
+            />
           )}
-        />
-      ) : (
-        <div className="flex gap-2">
-          <Input
-            maxLength={MOCK_NAME_MAX}
-            placeholder={suggestedName}
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            onPressEnter={create}
-            aria-label={t("storeSite.editor.mocks.name")}
+        </div>
+
+        {isFull ? (
+          <Alert
+            type="info"
+            showIcon
+            message={t("storeSite.editor.mocks.full").replace(
+              "{limit}",
+              String(list.limit),
+            )}
           />
-          <Button
-            type="primary"
-            icon={<PlusOutlined />}
-            loading={busyId === "new"}
-            disabled={!!busyId}
-            onClick={create}
-          >
-            {t("storeSite.editor.mocks.save")}
-          </Button>
-        </div>
-      )}
+        ) : (
+          <div className="flex gap-2">
+            <Input
+              maxLength={MOCK_NAME_MAX}
+              placeholder={suggestedName}
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              onPressEnter={create}
+              aria-label={t("storeSite.editor.mocks.name")}
+            />
+            <Button
+              type="primary"
+              icon={<PlusOutlined />}
+              loading={busyId === "new"}
+              disabled={!!busyId}
+              onClick={create}
+            >
+              {t("storeSite.editor.mocks.save")}
+            </Button>
+          </div>
+        )}
+      </EditorSection>
 
-      {list.mocks.length === 0 ? (
-        <Empty
-          image={Empty.PRESENTED_IMAGE_SIMPLE}
-          description={t("storeSite.editor.mocks.empty")}
-        />
-      ) : (
-        <div className="flex flex-col gap-2">
-          {list.mocks.map((mock: IStoreSiteMock) => {
-            const isBusy: boolean = busyId === mock._id;
+      <EditorSection
+        id="list"
+        icon={<SnippetsOutlined />}
+        title={t("storeSite.editor.groups.mocksList")}
+        extra={<Tag className="m-0">{list.mocks.length}</Tag>}
+      >
+        {list.mocks.length === 0 ? (
+          <Empty
+            image={Empty.PRESENTED_IMAGE_SIMPLE}
+            description={t("storeSite.editor.mocks.empty")}
+          />
+        ) : (
+          <div className="flex flex-col gap-2">
+            {list.mocks.map((mock: IStoreSiteMock) => {
+              const isBusy: boolean = busyId === mock._id;
 
-            return (
-              <div
-                key={mock._id}
-                className="rounded-lg border border-gray-200 dark:border-ink-800 p-3"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <Typography.Text
-                      strong
-                      editable={{
-                        maxLength: MOCK_NAME_MAX,
-                        tooltip: t("storeSite.editor.mocks.rename"),
-                        onChange: (next: string) => rename(mock, next),
-                      }}
-                    >
-                      {mock.name}
-                    </Typography.Text>
-                    <div className="text-xs opacity-70 mt-1 flex flex-wrap items-center gap-1">
-                      <Tag className="m-0">
-                        {t(getTemplateEntry(mock.templateId).labelKey)}
-                      </Tag>
-                      <span>
-                        {t("storeSite.editor.mocks.updatedAt").replace(
-                          "{date}",
-                          DATE.format(new Date(mock.updatedAt)),
-                        )}
-                      </span>
-                    </div>
-                  </div>
-                  <Popconfirm
-                    title={t("storeSite.editor.mocks.removeConfirm")}
-                    okText={t("storeSite.editor.mocks.remove")}
-                    cancelText={t("storeSite.editor.mocks.cancel")}
-                    okButtonProps={{ danger: true }}
-                    onConfirm={() => remove(mock)}
-                  >
-                    <Button
-                      type="text"
-                      danger
-                      size="small"
-                      icon={<DeleteOutlined />}
-                      aria-label={t("storeSite.editor.mocks.remove")}
-                      disabled={!!busyId}
-                    />
-                  </Popconfirm>
-                </div>
-                <div className="flex flex-wrap gap-2 mt-3">
-                  <Button
-                    size="small"
-                    icon={<FolderOpenOutlined />}
-                    loading={isBusy}
-                    disabled={!!busyId && !isBusy}
-                    onClick={() => open(mock)}
-                  >
-                    {t("storeSite.editor.mocks.open")}
-                  </Button>
-                  <Popconfirm
-                    title={t("storeSite.editor.mocks.overwriteConfirm")}
-                    okText={t("storeSite.editor.mocks.overwrite")}
-                    cancelText={t("storeSite.editor.mocks.cancel")}
-                    onConfirm={() => overwrite(mock)}
-                  >
-                    <Tooltip title={t("storeSite.editor.mocks.overwriteHint")}>
-                      <Button
-                        size="small"
-                        icon={<CloudUploadOutlined />}
-                        disabled={!!busyId}
+              return (
+                <div
+                  key={mock._id}
+                  className="rounded-lg border border-gray-200 dark:border-ink-800 p-3"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <Typography.Text
+                        strong
+                        editable={{
+                          maxLength: MOCK_NAME_MAX,
+                          tooltip: t("storeSite.editor.mocks.rename"),
+                          onChange: (next: string) => rename(mock, next),
+                        }}
                       >
-                        {t("storeSite.editor.mocks.overwrite")}
-                      </Button>
-                    </Tooltip>
-                  </Popconfirm>
+                        {mock.name}
+                      </Typography.Text>
+                      <div className="text-xs opacity-70 mt-1 flex flex-wrap items-center gap-1">
+                        <Tag className="m-0">
+                          {t(getTemplateEntry(mock.templateId).labelKey)}
+                        </Tag>
+                        <span>
+                          {t("storeSite.editor.mocks.updatedAt").replace(
+                            "{date}",
+                            DATE.format(new Date(mock.updatedAt)),
+                          )}
+                        </span>
+                      </div>
+                    </div>
+                    <Popconfirm
+                      title={t("storeSite.editor.mocks.removeConfirm")}
+                      okText={t("storeSite.editor.mocks.remove")}
+                      cancelText={t("storeSite.editor.mocks.cancel")}
+                      okButtonProps={{ danger: true }}
+                      onConfirm={() => remove(mock)}
+                    >
+                      <Button
+                        type="text"
+                        danger
+                        size="small"
+                        icon={<DeleteOutlined />}
+                        aria-label={t("storeSite.editor.mocks.remove")}
+                        disabled={!!busyId}
+                      />
+                    </Popconfirm>
+                  </div>
+                  <div className="flex flex-wrap gap-2 mt-3">
+                    <Button
+                      size="small"
+                      icon={<FolderOpenOutlined />}
+                      loading={isBusy}
+                      disabled={!!busyId && !isBusy}
+                      onClick={() => open(mock)}
+                    >
+                      {t("storeSite.editor.mocks.open")}
+                    </Button>
+                    <Popconfirm
+                      title={t("storeSite.editor.mocks.overwriteConfirm")}
+                      okText={t("storeSite.editor.mocks.overwrite")}
+                      cancelText={t("storeSite.editor.mocks.cancel")}
+                      onConfirm={() => overwrite(mock)}
+                    >
+                      <Tooltip
+                        title={t("storeSite.editor.mocks.overwriteHint")}
+                      >
+                        <Button
+                          size="small"
+                          icon={<CloudUploadOutlined />}
+                          disabled={!!busyId}
+                        >
+                          {t("storeSite.editor.mocks.overwrite")}
+                        </Button>
+                      </Tooltip>
+                    </Popconfirm>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
-    </div>
+              );
+            })}
+          </div>
+        )}
+      </EditorSection>
+    </>
   );
 };
 

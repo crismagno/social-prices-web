@@ -1,6 +1,6 @@
 "use client";
 
-import { Divider, Form, Switch } from "antd";
+import { Form, Switch } from "antd";
 
 import useLanguageData from "../../../data/context/language/useLanguageData";
 import { IStoreSiteBlock } from "../../../shared/business/store-sites/store-site-blocks";
@@ -92,7 +92,6 @@ const HeroOptionsFields = ({ editor }: Props) => {
         pages={pages}
         pieces={PIECES}
       />
-      <Divider />
     </>
   );
 };

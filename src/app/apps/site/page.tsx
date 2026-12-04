@@ -169,7 +169,7 @@ export default function AppSitePage() {
           {editor.isLoading || !editor.draft ? (
             <Spin />
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-[minmax(300px,380px)_minmax(0,1fr)] gap-4">
+            <div className="grid grid-cols-1 lg:grid-cols-[auto_minmax(0,1fr)] gap-4">
               <EditorPanel
                 editor={editor}
                 stores={stores}

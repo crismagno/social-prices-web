@@ -2,7 +2,18 @@
 
 import { useState } from "react";
 
-import { Button, Card, ColorPicker, Form, Modal, Select, Tag } from "antd";
+import {
+  Button,
+  Card,
+  ColorPicker,
+  Form,
+  Modal,
+  Select,
+  Tag,
+  Tooltip,
+} from "antd";
+
+import { UndoOutlined } from "@ant-design/icons";
 
 import { SITE_FONT_FAMILY } from "../../../components/store-site/shared/site-fonts";
 import { TEMPLATE_REGISTRY } from "../../../components/store-site/template-registry";
@@ -16,6 +27,7 @@ import {
 } from "../../../shared/business/store-sites/store-site-fonts";
 import { IStoreSiteTheme } from "../../../shared/business/store-sites/store-site.interface";
 import StoreSitesEnum from "../../../shared/business/store-sites/store-sites.enum";
+import EditorSection from "./EditorSection";
 import { IStoreSiteEditor } from "./useStoreSiteEditor";
 
 interface Props {
@@ -130,29 +142,44 @@ export const ColorsTab = ({ editor }: Props) => {
   );
 
   return (
-    <Form layout="vertical">
-      {COLOR_KEYS.map((key: keyof IStoreSiteTheme) => (
-        <Form.Item key={key} label={t(`storeSite.editor.colors.${key}`)}>
-          <ColorPicker
-            value={theme[key]}
-            showText
-            disabledAlpha
-            onChangeComplete={(color) =>
-              editor.update({
-                theme: { ...theme, [key]: color.toHexString().slice(0, 7) },
-              })
-            }
+    <EditorSection
+      id="colors"
+      isCollapsible={false}
+      title={t("storeSite.editor.groups.colors")}
+      extra={
+        // Only the colors: the template and the content stay as they are.
+        <Tooltip title={t("storeSite.editor.colors.reset")}>
+          <Button
+            size="small"
+            icon={<UndoOutlined />}
+            aria-label={t("storeSite.editor.colors.reset")}
+            disabled={isDefault}
+            onClick={() => editor.update({ theme: { ...defaultTheme } })}
           />
-        </Form.Item>
-      ))}
-      {/* Only the colors: the template and the content stay as they are. */}
-      <Button
-        disabled={isDefault}
-        onClick={() => editor.update({ theme: { ...defaultTheme } })}
-      >
-        {t("storeSite.editor.colors.reset")}
-      </Button>
-    </Form>
+        </Tooltip>
+      }
+    >
+      <div className="flex flex-col divide-y divide-gray-100 dark:divide-ink-800">
+        {COLOR_KEYS.map((key: keyof IStoreSiteTheme) => (
+          <label
+            key={key}
+            className="flex items-center justify-between gap-3 py-2 first:pt-0 last:pb-0"
+          >
+            <span>{t(`storeSite.editor.colors.${key}`)}</span>
+            <ColorPicker
+              value={theme[key]}
+              showText
+              disabledAlpha
+              onChangeComplete={(color) =>
+                editor.update({
+                  theme: { ...theme, [key]: color.toHexString().slice(0, 7) },
+                })
+              }
+            />
+          </label>
+        ))}
+      </div>
+    </EditorSection>
   );
 };
 
@@ -174,53 +201,62 @@ export const FontsTab = ({ editor }: Props) => {
   );
 
   return (
-    <Form layout="vertical">
-      <p className="mb-3 text-xs opacity-60">
-        {t("storeSite.editor.fonts.hint")}
-      </p>
-      {SITE_FONT_PLACES.map((place: TSiteFontPlace) => (
-        <Form.Item key={place} label={t(`storeSite.editor.fonts.${place}`)}>
-          <Select<string>
-            showSearch
-            optionFilterProp="title"
-            value={fonts[place] ?? TEMPLATE_FONT}
-            onChange={(font: string) =>
-              editor.update({
-                fonts: {
-                  ...fonts,
-                  [place]: (font as StoreSitesEnum.Font) || null,
-                },
-              })
-            }
-            options={[
-              {
-                value: TEMPLATE_FONT,
-                title: t("storeSite.editor.fonts.template"),
-                label: t("storeSite.editor.fonts.template"),
-              },
-              ...Object.values(StoreSitesEnum.Font).map(
-                (font: StoreSitesEnum.Font) => ({
-                  value: font as string,
-                  title: SITE_FONT_NAMES[font],
-                  // Each one written in itself, to be chosen by eye.
-                  label: (
-                    <span style={{ fontFamily: SITE_FONT_FAMILY[font] }}>
-                      {SITE_FONT_NAMES[font]}
-                    </span>
-                  ),
-                }),
-              ),
-            ]}
+    <EditorSection
+      id="fonts"
+      isCollapsible={false}
+      title={t("storeSite.editor.groups.fonts")}
+      hint={t("storeSite.editor.fonts.hint")}
+      extra={
+        // Only the typefaces: the colors and the content stay as they are.
+        <Tooltip title={t("storeSite.editor.fonts.reset")}>
+          <Button
+            size="small"
+            icon={<UndoOutlined />}
+            aria-label={t("storeSite.editor.fonts.reset")}
+            disabled={isDefault}
+            onClick={() => editor.update({ fonts: siteFontsOf(null) })}
           />
-        </Form.Item>
-      ))}
-      {/* Only the typefaces: the colors and the content stay as they are. */}
-      <Button
-        disabled={isDefault}
-        onClick={() => editor.update({ fonts: siteFontsOf(null) })}
-      >
-        {t("storeSite.editor.fonts.reset")}
-      </Button>
-    </Form>
+        </Tooltip>
+      }
+    >
+      <Form layout="vertical">
+        {SITE_FONT_PLACES.map((place: TSiteFontPlace) => (
+          <Form.Item key={place} label={t(`storeSite.editor.fonts.${place}`)}>
+            <Select<string>
+              showSearch
+              optionFilterProp="title"
+              value={fonts[place] ?? TEMPLATE_FONT}
+              onChange={(font: string) =>
+                editor.update({
+                  fonts: {
+                    ...fonts,
+                    [place]: (font as StoreSitesEnum.Font) || null,
+                  },
+                })
+              }
+              options={[
+                {
+                  value: TEMPLATE_FONT,
+                  title: t("storeSite.editor.fonts.template"),
+                  label: t("storeSite.editor.fonts.template"),
+                },
+                ...Object.values(StoreSitesEnum.Font).map(
+                  (font: StoreSitesEnum.Font) => ({
+                    value: font as string,
+                    title: SITE_FONT_NAMES[font],
+                    // Each one written in itself, to be chosen by eye.
+                    label: (
+                      <span style={{ fontFamily: SITE_FONT_FAMILY[font] }}>
+                        {SITE_FONT_NAMES[font]}
+                      </span>
+                    ),
+                  }),
+                ),
+              ]}
+            />
+          </Form.Item>
+        ))}
+      </Form>
+    </EditorSection>
   );
 };

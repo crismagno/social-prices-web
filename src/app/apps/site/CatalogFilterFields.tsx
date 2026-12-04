@@ -1,6 +1,8 @@
 "use client";
 
-import { Card, ColorPicker, Input, Segmented, Space, Switch } from "antd";
+import { ColorPicker, Input, Segmented, Space, Switch } from "antd";
+
+import { FilterOutlined } from "@ant-design/icons";
 
 import useLanguageData from "../../../data/context/language/useLanguageData";
 import {
@@ -10,6 +12,7 @@ import {
 } from "../../../shared/business/store-sites/store-site-catalog-filter";
 import { siteCatalogOf } from "../../../shared/business/store-sites/store-site-catalog";
 import StoreSitesEnum from "../../../shared/business/store-sites/store-sites.enum";
+import EditorSection from "./EditorSection";
 import { IStoreSiteEditor } from "./useStoreSiteEditor";
 
 interface Props {
@@ -55,9 +58,11 @@ const CatalogFilterFields = ({ editor }: Props) => {
     });
 
   return (
-    <Card
-      size="small"
+    <EditorSection
+      id="filter"
+      icon={<FilterOutlined />}
       title={t(`${KEY}.title`)}
+      hint={t(`${KEY}.hint`)}
       extra={
         <Switch
           checked={filter.isShown}
@@ -66,8 +71,6 @@ const CatalogFilterFields = ({ editor }: Props) => {
         />
       }
     >
-      <p className="mt-0 mb-3 text-xs opacity-70">{t(`${KEY}.hint`)}</p>
-
       {filter.isShown && (
         <Space direction="vertical" className="w-full" size="middle">
           <div className="flex flex-col gap-1.5">
@@ -156,7 +159,7 @@ const CatalogFilterFields = ({ editor }: Props) => {
           </div>
         </Space>
       )}
-    </Card>
+    </EditorSection>
   );
 };
 
