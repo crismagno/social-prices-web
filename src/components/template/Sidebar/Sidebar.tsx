@@ -78,9 +78,37 @@ const MENU_CLASS_NAME: string = `border-e-0 bg-transparent py-2
 
 // As a bar the items sit side by side and the ones that do not fit fold into
 // antd's "..." entry.
+// As a bar each entry stacks its icon above its text, like a tab bar. A small
+// caret after the text marks the entries that open a list, which antd does
+// not show on a horizontal menu.
 const HORIZONTAL_MENU_CLASS_NAME: string = `border-b-0 bg-transparent
+  [&>li]:mx-0.5 [&>li]:!px-2.5
+  [&>.ant-menu-item]:!flex
+  [&>.ant-menu-item]:flex-col
+  [&>.ant-menu-item]:items-center
+  [&>.ant-menu-item]:justify-center
+  [&>.ant-menu-item]:gap-0.5
+  [&>.ant-menu-item]:!h-[52px]
+  [&>.ant-menu-submenu>.ant-menu-submenu-title]:!flex
+  [&>.ant-menu-submenu>.ant-menu-submenu-title]:flex-col
+  [&>.ant-menu-submenu>.ant-menu-submenu-title]:items-center
+  [&>.ant-menu-submenu>.ant-menu-submenu-title]:justify-center
+  [&>.ant-menu-submenu>.ant-menu-submenu-title]:gap-0.5
+  [&>.ant-menu-submenu>.ant-menu-submenu-title]:!h-[52px]
+  [&>li_.ant-menu-item-icon]:!text-[20px]
+  [&>li_.ant-menu-item-icon]:!leading-none
+  [&>li_.ant-menu-title-content]:!ms-0
+  [&>li_.ant-menu-title-content]:text-xs
+  [&>li_.ant-menu-title-content]:leading-4
   [&_.ant-menu-item-selected]:font-semibold
-  [&_.ant-menu-submenu-selected>.ant-menu-submenu-title]:font-semibold`;
+  [&_.ant-menu-submenu-selected>.ant-menu-submenu-title]:font-semibold
+  [&>.ant-menu-submenu>.ant-menu-submenu-title>.ant-menu-title-content]:after:content-['▾']
+  [&>.ant-menu-submenu>.ant-menu-submenu-title>.ant-menu-title-content]:after:ml-1
+  [&>.ant-menu-submenu>.ant-menu-submenu-title>.ant-menu-title-content]:after:opacity-70`;
+
+// Separates the groups of the bar.
+const BAR_DIVIDER_CLASS_NAME: string = `shrink-0 w-px h-7 mx-1 bg-gray-200
+  dark:bg-ink-700`;
 
 // Where a tooltip opens so it never covers the menu itself.
 const TOOLTIP_PLACEMENT: Record<
@@ -181,11 +209,11 @@ const Sidebar: React.FC<Props> = ({}) => {
         className={`shrink-0 sticky z-40 flex
           ${
             isHorizontal
-              ? `w-full h-14 flex-row items-center gap-1 px-2
+              ? `w-full h-16 flex-row items-center gap-2 px-4
                 ${
                   menuPosition === MenuPositionEnum.Position.TOP
-                    ? "top-0 border-b"
-                    : "bottom-0 border-t"
+                    ? "top-0 border-b shadow-sm"
+                    : "bottom-0 border-t shadow-[0_-1px_3px_rgba(0,0,0,0.06)]"
                 }`
               : `${isCollapsed ? "w-20" : "w-64"} top-0 h-screen
                 overflow-hidden flex-col
@@ -205,11 +233,13 @@ const Sidebar: React.FC<Props> = ({}) => {
             className="flex items-center justify-center shrink-0"
           >
             <Logo1
-              size={isHorizontal ? 40 : isCollapsed ? 52 : 64}
+              size={isHorizontal ? 46 : isCollapsed ? 52 : 64}
               className="m-0"
             />
           </Link>
         </div>
+
+        {isHorizontal && <span className={BAR_DIVIDER_CLASS_NAME} />}
 
         <div
           className={
@@ -228,10 +258,14 @@ const Sidebar: React.FC<Props> = ({}) => {
               inlineCollapsed={isHorizontal ? undefined : isCollapsed}
               items={items}
               selectedKeys={selectedKeys}
-              openKeys={openKeys}
-              onOpenChange={(nextOpenKeys) =>
-                setOpenKeys(nextOpenKeys as string[])
-              }
+              // A bar opens and closes its lists on hover by itself.
+              {...(isHorizontal
+                ? {}
+                : {
+                    openKeys,
+                    onOpenChange: (nextOpenKeys: string[]) =>
+                      setOpenKeys(nextOpenKeys),
+                  })}
               onClick={(event) => router.push(event.key)}
               className={
                 isHorizontal ? HORIZONTAL_MENU_CLASS_NAME : MENU_CLASS_NAME
@@ -243,7 +277,7 @@ const Sidebar: React.FC<Props> = ({}) => {
         <div
           className={`shrink-0 flex items-center gap-2 ${
             isHorizontal
-              ? "flex-row px-1"
+              ? "flex-row"
               : "flex-col px-3 py-2 border-t border-gray-100 dark:border-ink-800"
           }`}
         >
@@ -266,15 +300,21 @@ const Sidebar: React.FC<Props> = ({}) => {
                     bg-gradient-to-br from-amber-400 via-amber-500 to-orange-500
                     shadow-amber-500/40
                     ${
-                      isCollapsed
-                        ? "w-9 h-9 rounded-full"
-                        : "h-9 rounded-lg px-2"
+                      isHorizontal
+                        ? "h-9 min-w-9 rounded-full xl:rounded-lg xl:px-3"
+                        : isCollapsed
+                          ? "w-9 h-9 rounded-full"
+                          : "h-9 rounded-lg px-2"
                     }`}
                 >
                   <ThunderboltOutlined className="text-base" />
 
-                  {!isCollapsed && (
-                    <span className="text-xs truncate">
+                  {(isHorizontal || !isCollapsed) && (
+                    <span
+                      className={`text-xs truncate ${
+                        isHorizontal ? "hidden xl:inline" : ""
+                      }`}
+                    >
                       {t("sales.fastSale")}
                     </span>
                   )}
@@ -290,15 +330,21 @@ const Sidebar: React.FC<Props> = ({}) => {
                     hover:from-blue-300 hover:via-blue-400 hover:to-blue-500
                     hover:text-white shadow-blue-500/40
                     ${
-                      isCollapsed
-                        ? "w-9 h-9 rounded-full"
-                        : "h-9 rounded-lg px-2"
+                      isHorizontal
+                        ? "h-9 min-w-9 rounded-full xl:rounded-lg xl:px-3"
+                        : isCollapsed
+                          ? "w-9 h-9 rounded-full"
+                          : "h-9 rounded-lg px-2"
                     }`}
                 >
                   <ShoppingCartOutlined className="text-base" />
 
-                  {!isCollapsed && (
-                    <span className="text-xs truncate">
+                  {(isHorizontal || !isCollapsed) && (
+                    <span
+                      className={`text-xs truncate ${
+                        isHorizontal ? "hidden xl:inline" : ""
+                      }`}
+                    >
                       {t("sales.createSaleBtnCamelCase")}
                     </span>
                   )}
@@ -310,10 +356,12 @@ const Sidebar: React.FC<Props> = ({}) => {
           <AccountModeSwitch isCollapsed={isCollapsed} />
         </div>
 
+        {isHorizontal && <span className={BAR_DIVIDER_CLASS_NAME} />}
+
         <div
           className={`shrink-0 flex items-center gap-1 ${
             isHorizontal
-              ? "flex-row px-1"
+              ? "flex-row"
               : `border-t border-gray-100 dark:border-ink-800 ${
                   isCollapsed ? "flex-col py-2" : "justify-between px-3 py-2"
                 }`
@@ -398,7 +446,12 @@ const Sidebar: React.FC<Props> = ({}) => {
                 dark:text-ink-300 dark:hover:bg-ink-700
                 dark:hover:text-white`}
               >
-                {isCollapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+                {/* On the right the arrows point the other way. */}
+                {isCollapsed !== isOnRight ? (
+                  <MenuUnfoldOutlined />
+                ) : (
+                  <MenuFoldOutlined />
+                )}
               </button>
             </Tooltip>
           )}
