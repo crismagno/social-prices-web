@@ -309,7 +309,14 @@ export const SelectedProductsList: React.FC<Props> = ({
       }
       className="flex-1 border-l-4 border-l-amber-500"
     >
-      <div style={{ maxHeight: 878 }}>{renderStoresProducts()}</div>
+      {/* A long cart scrolls inside the card instead of running over the
+          totals and the cards below. */}
+      <div
+        className="overflow-y-auto overflow-x-hidden pr-1 [scrollbar-width:thin]"
+        style={{ maxHeight: 878 }}
+      >
+        {renderStoresProducts()}
+      </div>
 
       {/* Summary totals */}
       <div className="mt-5">
