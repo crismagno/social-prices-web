@@ -198,7 +198,27 @@
     "language": "Language",
     "selectLanguage": "Select Language",
     "setThemeLight": "Set theme to light",
-    "setThemeDark": "Set theme to dark"
+    "setThemeDark": "Set theme to dark",
+    "menuPosition": "Menu position",
+    "menuLeft": "Left",
+    "menuRight": "Right",
+    "menuTop": "Top",
+    "menuBottom": "Bottom",
+    "sales": "Sales",
+    "salesChartDateRange": "Sales chart period",
+    "salesChartDateRangeHint": "The period the sales chart opens with. You can still change the dates on the chart.",
+    "defaultSaleCustomer": "Default customer for new sales",
+    "defaultSaleCustomerHint": "A fast sale or a complete sale starts with this customer already selected.",
+    "noDefaultCustomer": "No default customer",
+    "removeDefaultCustomer": "Remove",
+    "saved": "Settings saved",
+    "last7Days": "Last 7 days",
+    "last30Days": "Last 30 days",
+    "last3Months": "Last 3 months",
+    "last6Months": "Last 6 months",
+    "last12Months": "Last 12 months",
+    "thisMonth": "This month",
+    "thisYear": "This year"
   },
   "auth": {
     "login": "Login",
@@ -3148,7 +3168,17 @@
         "notCreated": "Not created yet",
         "allSaved": "All saved",
         "goThere": "Go there",
-        "saveBeforeSwitching": "Save your changes before switching stores."
+        "saveBeforeSwitching": "Save your changes before switching stores.",
+        "groups": {
+          "design": "Design",
+          "page": "Site parts",
+          "sell": "Selling",
+          "site": "Publishing"
+        },
+        "minimize": "Minimize the panel",
+        "expand": "Open the panel",
+        "collapseAll": "Collapse all sections",
+        "expandAll": "Expand all sections"
       },
       "hints": {
         "template": "Pick how the site looks. Your texts, images and products stay the same.",
@@ -3162,7 +3192,8 @@
         "builder": "Build each page: drag pieces onto the preview, move the sections around and click one to edit it.",
         "cart": "The bag button at the top of the site and what is asked before an order is sent.",
         "mocks": "Keep the site as it is in the editor to have a ready example. Open the mock later to keep changing it: the live site only changes when you save.",
-        "header": "The header is the site's own, the same on every page: the name, the logo, the menu, the sign-in and the cart. Choose the side of the screen it stays at. The cart button is set in the Bag tab."
+        "header": "The header is the site's own, the same on every page: the name, the logo, the menu, the sign-in and the cart. Choose the side of the screen it stays at. The cart button is set in the Bag tab.",
+        "fonts": "The typefaces of the site: one for the titles, one for everything else."
       },
       "problems": {
         "hero": "The entrance needs a title.",
@@ -4352,6 +4383,29 @@
           "STRONG": "Strong"
         },
         "hint": "Looks through the whole site: products, pages and texts. In the editor results do not open."
+      },
+      "groups": {
+        "headerLayout": "Position and order",
+        "headerMenu": "Menu",
+        "headerLook": "Look",
+        "headerBrand": "Name and logo",
+        "heroOptions": "Entrance options",
+        "heroTexts": "Texts",
+        "heroBackground": "Background",
+        "heroFeatured": "Featured image",
+        "chatButton": "Chat button",
+        "chatWindow": "Chat window",
+        "chatSession": "Session",
+        "productsSizes": "Sizes and images",
+        "productsList": "Products on the site",
+        "publishAddress": "Site address",
+        "publishStatus": "Publishing",
+        "builderAdd": "Add to the page",
+        "builderEditing": "Editing",
+        "colors": "Site colors",
+        "fonts": "Site fonts",
+        "mocksKeep": "Keep a mock",
+        "mocksList": "Your mocks"
       }
     },
     "footer": {

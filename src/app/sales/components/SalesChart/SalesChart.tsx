@@ -37,6 +37,7 @@ import {
 import {
   TagTagCustomAntd,
 } from '../../../../components/common/TagTagCustomAntd/TagTagCustomAntd';
+import useAuthData from '../../../../data/context/auth/useAuthData';
 import useLanguageData from '../../../../data/context/language/useLanguageData';
 import {
   IProductItem,
@@ -56,6 +57,7 @@ import CategoriesEnum from '../../../../shared/business/categories/categories.en
 import { ICategory } from '../../../../shared/business/categories/categories.interface';
 import TagsEnum from '../../../../shared/business/tags/tags.enum';
 import { ITag } from '../../../../shared/business/tags/tags.interface';
+import { getSalesChartDateRange } from '../../../../shared/business/users/sales-chart-date-range';
 import ChartsEnum from '../../../../shared/utils/charts/charts-enum';
 import DatesEnum from '../../../../shared/utils/dates/dates.enum';
 import { useFindStoresByUser } from '../../../stores/useFindStoresByUser';
@@ -78,14 +80,6 @@ interface Props {
   employeeId?: string;
 }
 
-const defaultGetSalesAnalyticsParams = createGetSalesAnalyticsParams({
-  periodType: ChartsEnum.PeriodType.MONTH,
-  rangeDate: {
-    startDate: moment().subtract(6, "month").toDate(),
-    endDate: moment().toDate(),
-  },
-});
-
 export const SalesChart: React.FC<Props> = ({
   title,
   isShowHeader = true,
@@ -98,15 +92,30 @@ export const SalesChart: React.FC<Props> = ({
   employeeId,
 }) => {
   const { t } = useLanguageData();
-  const [getSalesAnalyticsParams, setGetSalesAnalyticsParams] =
-    useState<IGetSalesAnalyticsParams>({
-      ...defaultGetSalesAnalyticsParams,
+  const { user } = useAuthData();
+  // The range chosen in the settings plus the filters of the page the chart
+  // is on: what the chart opens with and what "reload filters" goes back to.
+  const createInitialParams = (): IGetSalesAnalyticsParams => {
+    const { startDate, endDate, periodType } = getSalesChartDateRange(
+      user?.settings?.salesChartDateRange,
+    );
+
+    return {
+      ...createGetSalesAnalyticsParams({
+        periodType,
+        rangeDate: { startDate, endDate },
+      }),
       customerIds: customerId ? [customerId] : undefined,
       storesIds: storeId ? [storeId] : undefined,
       productIds: productId ? [productId] : undefined,
       productItemIds: productItemId ? [productItemId] : undefined,
       employeeIds: employeeId ? [employeeId] : undefined,
-    });
+    };
+  };
+
+  // Read once, so the dates the user picks afterwards are not overwritten.
+  const [getSalesAnalyticsParams, setGetSalesAnalyticsParams] =
+    useState<IGetSalesAnalyticsParams>(createInitialParams);
 
   const { isLoading, salesAnalytics } = useGetSalesAnalytics(
     getSalesAnalyticsParams
@@ -356,14 +365,7 @@ export const SalesChart: React.FC<Props> = ({
               className="mt-5"
               icon={<ReloadOutlined />}
               onClick={() => {
-                setGetSalesAnalyticsParams({
-                  ...defaultGetSalesAnalyticsParams,
-                  customerIds: customerId ? [customerId] : undefined,
-                  storesIds: storeId ? [storeId] : undefined,
-                  productIds: productId ? [productId] : undefined,
-                  productItemIds: productItemId ? [productItemId] : undefined,
-                  employeeIds: employeeId ? [employeeId] : undefined,
-                });
+                setGetSalesAnalyticsParams(createInitialParams());
               }}
             />
           </Tooltip>

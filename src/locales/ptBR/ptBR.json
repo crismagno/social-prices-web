@@ -198,7 +198,27 @@
     "language": "Idioma",
     "selectLanguage": "Selecionar Idioma",
     "setThemeLight": "Definir tema para claro",
-    "setThemeDark": "Definir tema para escuro"
+    "setThemeDark": "Definir tema para escuro",
+    "menuPosition": "Posição do menu",
+    "menuLeft": "Esquerda",
+    "menuRight": "Direita",
+    "menuTop": "Topo",
+    "menuBottom": "Embaixo",
+    "sales": "Vendas",
+    "salesChartDateRange": "Período do gráfico de vendas",
+    "salesChartDateRangeHint": "O período com que o gráfico de vendas abre. As datas ainda podem ser alteradas no próprio gráfico.",
+    "defaultSaleCustomer": "Cliente padrão para novas vendas",
+    "defaultSaleCustomerHint": "A venda rápida e a venda completa já abrem com este cliente selecionado.",
+    "noDefaultCustomer": "Sem cliente padrão",
+    "removeDefaultCustomer": "Remover",
+    "saved": "Configurações salvas",
+    "last7Days": "Últimos 7 dias",
+    "last30Days": "Últimos 30 dias",
+    "last3Months": "Últimos 3 meses",
+    "last6Months": "Últimos 6 meses",
+    "last12Months": "Últimos 12 meses",
+    "thisMonth": "Este mês",
+    "thisYear": "Este ano"
   },
   "auth": {
     "login": "Entrar",
@@ -3151,7 +3171,17 @@
         "notCreated": "Ainda não criado",
         "allSaved": "Tudo salvo",
         "goThere": "Ir até lá",
-        "saveBeforeSwitching": "Salve as alterações antes de trocar de loja."
+        "saveBeforeSwitching": "Salve as alterações antes de trocar de loja.",
+        "groups": {
+          "design": "Design",
+          "page": "Partes do site",
+          "sell": "Vendas",
+          "site": "Publicação"
+        },
+        "minimize": "Minimizar o painel",
+        "expand": "Abrir o painel",
+        "collapseAll": "Recolher todas as seções",
+        "expandAll": "Expandir todas as seções"
       },
       "hints": {
         "template": "Escolha a aparência do site. Seus textos, imagens e produtos continuam os mesmos.",
@@ -3165,7 +3195,8 @@
         "builder": "Monte cada página: arraste peças para a pré-visualização, mude as faixas de lugar e clique numa delas para editar.",
         "cart": "O botão da sacola no topo do site e o que é pedido antes de enviar um pedido.",
         "mocks": "Guarde o site como está no editor para ter um exemplo pronto. Depois abra o modelo para continuar mudando: o site no ar só muda quando você salvar.",
-        "header": "O header é do site inteiro, igual em todas as páginas: nome, logo, menu, entrar e carrinho. Escolha em que lado da tela ele fica. O botão do carrinho é configurado na aba Sacola."
+        "header": "O header é do site inteiro, igual em todas as páginas: nome, logo, menu, entrar e carrinho. Escolha em que lado da tela ele fica. O botão do carrinho é configurado na aba Sacola.",
+        "fonts": "As fontes do site: uma para os títulos, outra para todo o resto."
       },
       "problems": {
         "hero": "A entrada precisa de um título.",
@@ -4355,6 +4386,29 @@
           "STRONG": "Forte"
         },
         "hint": "Procura em todo o site: produtos, páginas e textos. No editor os resultados não abrem."
+      },
+      "groups": {
+        "headerLayout": "Posição e ordem",
+        "headerMenu": "Menu",
+        "headerLook": "Aparência",
+        "headerBrand": "Nome e logo",
+        "heroOptions": "Opções da entrada",
+        "heroTexts": "Textos",
+        "heroBackground": "Fundo",
+        "heroFeatured": "Imagem em destaque",
+        "chatButton": "Botão do chat",
+        "chatWindow": "Janela do chat",
+        "chatSession": "Sessão",
+        "productsSizes": "Tamanhos e imagens",
+        "productsList": "Produtos do site",
+        "publishAddress": "Endereço do site",
+        "publishStatus": "Publicação",
+        "builderAdd": "Adicionar à página",
+        "builderEditing": "Editando",
+        "colors": "Cores do site",
+        "fonts": "Fontes do site",
+        "mocksKeep": "Guardar modelo",
+        "mocksList": "Seus modelos"
       }
     },
     "footer": {

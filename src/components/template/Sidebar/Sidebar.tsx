@@ -2,14 +2,7 @@
 
 import { useState } from "react";
 
-import {
-  Badge,
-  ConfigProvider,
-  Menu,
-  Modal,
-  ThemeConfig,
-  Tooltip,
-} from "antd";
+import { Badge, ConfigProvider, Menu, Modal, ThemeConfig, Tooltip } from "antd";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
@@ -26,6 +19,7 @@ import useAuthData from "../../../data/context/auth/useAuthData";
 import useLanguageData from "../../../data/context/language/useLanguageData";
 import EmployeesEnum from "../../../shared/business/employees/employees.enum";
 import UsersEnum from "../../../shared/business/users/users.enum";
+import MenuPositionEnum from "../../../shared/common/enums/menu-position.enum";
 import ThemeEnum from "../../../shared/common/enums/theme.enum";
 import Urls from "../../../shared/common/routes-app/routes-app";
 import { getUserName } from "../../../shared/utils/strings/string";
@@ -34,6 +28,7 @@ import { FastSaleDrawer } from "../../common/FastSaleDrawer/FastSaleDrawer";
 import { IconLogout } from "../../common/icons/icons";
 import { Logo1 } from "../../common/Logo/Logo1";
 import { AccountModeSwitch } from "../AccountModeSwitch/AccountModeSwitch";
+import { useMenuPosition } from "./useMenuPosition";
 import { useSidebarCollapsed } from "./useSidebarCollapsed";
 import { useSidebarMenuItems } from "./useSidebarMenuItems";
 
@@ -66,6 +61,13 @@ const MENU_THEME: ThemeConfig = {
       darkItemHoverBg: "rgba(255, 255, 255, 0.07)",
       darkItemSelectedBg: "rgba(59, 130, 246, 0.24)",
       darkItemSelectedColor: "#ffffff",
+      // The menu as a bar (top or bottom): pills instead of an underline.
+      activeBarHeight: 0,
+      horizontalLineHeight: "36px",
+      horizontalItemBorderRadius: 10,
+      horizontalItemHoverBg: "#f1f5f9",
+      horizontalItemSelectedBg: "#eff6ff",
+      horizontalItemSelectedColor: "#2563eb",
     },
   },
 };
@@ -73,6 +75,23 @@ const MENU_THEME: ThemeConfig = {
 const MENU_CLASS_NAME: string = `border-e-0 bg-transparent py-2
   [&_.ant-menu-item-selected]:font-semibold
   [&_.ant-menu-submenu-selected>.ant-menu-submenu-title]:font-semibold`;
+
+// As a bar the items sit side by side and the ones that do not fit fold into
+// antd's "..." entry.
+const HORIZONTAL_MENU_CLASS_NAME: string = `border-b-0 bg-transparent
+  [&_.ant-menu-item-selected]:font-semibold
+  [&_.ant-menu-submenu-selected>.ant-menu-submenu-title]:font-semibold`;
+
+// Where a tooltip opens so it never covers the menu itself.
+const TOOLTIP_PLACEMENT: Record<
+  MenuPositionEnum.Position,
+  "right" | "left" | "bottom" | "top"
+> = {
+  [MenuPositionEnum.Position.LEFT]: "right",
+  [MenuPositionEnum.Position.RIGHT]: "left",
+  [MenuPositionEnum.Position.TOP]: "bottom",
+  [MenuPositionEnum.Position.BOTTOM]: "top",
+};
 
 const ACTION_BUTTON_CLASS_NAME: string = `flex items-center justify-center
   gap-1.5 min-w-0 cursor-pointer text-white shadow-md
@@ -102,8 +121,23 @@ const Sidebar: React.FC<Props> = ({}) => {
 
   const pathname: string = usePathname() ?? "";
 
-  const { isCollapsed, isTransitionEnabled, toggleIsCollapsed } =
-    useSidebarCollapsed();
+  const {
+    isCollapsed: isSidebarCollapsed,
+    isTransitionEnabled,
+    toggleIsCollapsed,
+  } = useSidebarCollapsed();
+
+  const { menuPosition } = useMenuPosition();
+
+  const isHorizontal: boolean = MenuPositionEnum.isHorizontal(menuPosition);
+
+  // As a bar (top or bottom) everything but the menu itself is compact, the
+  // same way the collapsed sidebar shows it.
+  const isCollapsed: boolean = isHorizontal || isSidebarCollapsed;
+
+  const isOnRight: boolean = menuPosition === MenuPositionEnum.Position.RIGHT;
+
+  const compactTooltipPlacement = TOOLTIP_PLACEMENT[menuPosition];
 
   const { items, selectedKeys, openKeys, setOpenKeys } =
     useSidebarMenuItems(isCollapsed);
@@ -121,8 +155,8 @@ const Sidebar: React.FC<Props> = ({}) => {
   const employeeTagLabel: string = !employee
     ? ""
     : isCustomer
-    ? t(UsersEnum.TypeLabels[UsersEnum.Type.CUSTOMER])
-    : t(EmployeesEnum.LevelLabels[employee.level]);
+      ? t(UsersEnum.TypeLabels[UsersEnum.Type.CUSTOMER])
+      : t(EmployeesEnum.LevelLabels[employee.level]);
 
   const avatarTitle: string = employee
     ? `${userName} · ${employeeTagLabel}`
@@ -144,33 +178,54 @@ const Sidebar: React.FC<Props> = ({}) => {
   return (
     <>
       <aside
-        className={`${isCollapsed ? "w-20" : "w-64"} shrink-0 sticky top-0
-          h-screen overflow-hidden z-40
-          flex flex-col
-          ${isTransitionEnabled ? "transition-all duration-200" : ""}
-          border-r border-gray-200 dark:border-ink-800
+        className={`shrink-0 sticky z-40 flex
+          ${
+            isHorizontal
+              ? `w-full h-14 flex-row items-center gap-1 px-2
+                ${
+                  menuPosition === MenuPositionEnum.Position.TOP
+                    ? "top-0 border-b"
+                    : "bottom-0 border-t"
+                }`
+              : `${isCollapsed ? "w-20" : "w-64"} top-0 h-screen
+                overflow-hidden flex-col
+                ${isOnRight ? "border-l" : "border-r"}
+                ${isTransitionEnabled ? "transition-all duration-200" : ""}`
+          }
+          border-gray-200 dark:border-ink-800
           bg-white dark:bg-ink-850 dark:text-white`}
       >
-        <div className="shrink-0 flex items-center justify-center px-2 pt-3 pb-1">
+        <div
+          className={`shrink-0 flex items-center justify-center ${
+            isHorizontal ? "px-1" : "px-2 pt-3 pb-1"
+          }`}
+        >
           <Link
             href={Urls.DASHBOARD}
             className="flex items-center justify-center shrink-0"
           >
-            <Logo1 size={isCollapsed ? 52 : 64} className="m-0" />
+            <Logo1
+              size={isHorizontal ? 40 : isCollapsed ? 52 : 64}
+              className="m-0"
+            />
           </Link>
         </div>
 
         <div
-          className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden
-            [scrollbar-width:thin]"
+          className={
+            isHorizontal
+              ? "flex-1 min-w-0"
+              : `flex-1 min-h-0 overflow-y-auto overflow-x-hidden
+                [scrollbar-width:thin]`
+          }
         >
           {/* Shorter rows, so the closed menu fits the screen without a
               scrollbar. */}
           <ConfigProvider theme={MENU_THEME}>
             <Menu
-              mode="inline"
+              mode={isHorizontal ? "horizontal" : "inline"}
               theme={isDark ? "dark" : "light"}
-              inlineCollapsed={isCollapsed}
+              inlineCollapsed={isHorizontal ? undefined : isCollapsed}
               items={items}
               selectedKeys={selectedKeys}
               openKeys={openKeys}
@@ -178,21 +233,28 @@ const Sidebar: React.FC<Props> = ({}) => {
                 setOpenKeys(nextOpenKeys as string[])
               }
               onClick={(event) => router.push(event.key)}
-              className={MENU_CLASS_NAME}
+              className={
+                isHorizontal ? HORIZONTAL_MENU_CLASS_NAME : MENU_CLASS_NAME
+              }
             />
           </ConfigProvider>
         </div>
 
         <div
-          className="shrink-0 flex flex-col items-center gap-2 px-3 py-2
-            border-t border-gray-100 dark:border-ink-800"
+          className={`shrink-0 flex items-center gap-2 ${
+            isHorizontal
+              ? "flex-row px-1"
+              : "flex-col px-3 py-2 border-t border-gray-100 dark:border-ink-800"
+          }`}
         >
           {!isCustomer && (
             <div
               className={
-                isCollapsed
-                  ? "flex flex-col items-center gap-2"
-                  : "grid grid-cols-2 gap-2 w-full"
+                isHorizontal
+                  ? "flex flex-row items-center gap-2"
+                  : isCollapsed
+                    ? "flex flex-col items-center gap-2"
+                    : "grid grid-cols-2 gap-2 w-full"
               }
             >
               <Tooltip title={t("sales.fastSale")}>
@@ -249,12 +311,16 @@ const Sidebar: React.FC<Props> = ({}) => {
         </div>
 
         <div
-          className={`shrink-0 flex items-center gap-1
-            border-t border-gray-100 dark:border-ink-800
-            ${isCollapsed ? "flex-col py-2" : "justify-between px-3 py-2"}`}
+          className={`shrink-0 flex items-center gap-1 ${
+            isHorizontal
+              ? "flex-row px-1"
+              : `border-t border-gray-100 dark:border-ink-800 ${
+                  isCollapsed ? "flex-col py-2" : "justify-between px-3 py-2"
+                }`
+          }`}
         >
           <Tooltip
-            placement={isCollapsed ? "right" : "top"}
+            placement={isCollapsed ? compactTooltipPlacement : "top"}
             title={avatarTitle}
           >
             <Link
@@ -268,7 +334,7 @@ const Sidebar: React.FC<Props> = ({}) => {
           </Tooltip>
 
           <Tooltip
-            placement={isCollapsed ? "right" : "top"}
+            placement={isCollapsed ? compactTooltipPlacement : "top"}
             title={t("navigation.notifications")}
           >
             <Link
@@ -301,7 +367,7 @@ const Sidebar: React.FC<Props> = ({}) => {
           </Tooltip>
 
           <Tooltip
-            placement={isCollapsed ? "right" : "top"}
+            placement={isCollapsed ? compactTooltipPlacement : "top"}
             title={t("navigation.logout")}
           >
             <button
@@ -316,20 +382,26 @@ const Sidebar: React.FC<Props> = ({}) => {
             </button>
           </Tooltip>
 
-          <Tooltip placement={isCollapsed ? "right" : "top"} title={toggleLabel}>
-            <button
-              type="button"
-              onClick={toggleIsCollapsed}
-              aria-label={toggleLabel}
-              aria-expanded={!isCollapsed}
-              className={`${ICON_BUTTON_CLASS_NAME}
+          {/* A bar has nothing to collapse. */}
+          {!isHorizontal && (
+            <Tooltip
+              placement={isCollapsed ? compactTooltipPlacement : "top"}
+              title={toggleLabel}
+            >
+              <button
+                type="button"
+                onClick={toggleIsCollapsed}
+                aria-label={toggleLabel}
+                aria-expanded={!isCollapsed}
+                className={`${ICON_BUTTON_CLASS_NAME}
                 text-slate-500 hover:bg-gray-100 hover:text-blue-500
                 dark:text-ink-300 dark:hover:bg-ink-700
                 dark:hover:text-white`}
-            >
-              {isCollapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
-            </button>
-          </Tooltip>
+              >
+                {isCollapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+              </button>
+            </Tooltip>
+          )}
         </div>
       </aside>
 

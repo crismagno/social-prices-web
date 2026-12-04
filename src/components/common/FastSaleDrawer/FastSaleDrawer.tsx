@@ -90,6 +90,7 @@ import {
   IFastSaleItem,
 } from './FastSaleProductPicker';
 import InviteCustomerButton from '../../../app/customers/[customerId]/InviteCustomerButton';
+import { useDefaultSaleCustomer } from '../../../app/sales/useDefaultSaleCustomer';
 import { sidePanelDrawerProps } from '../../../shared/utils/drawer/side-panel-drawer';
 import { FastSaleSummaryModal } from './FastSaleSummaryModal';
 
@@ -171,7 +172,33 @@ const Section: React.FC<{
 
 const emptyNewCustomer: INewCustomer = { name: "", email: "", phone: "" };
 
-export const FastSaleDrawer: React.FC<Props> = ({
+/**
+ * Opened without a customer of its own (the menu, the sales table), the fast
+ * sale starts with the customer chosen in the settings. A caller that passes
+ * one, even null, keeps what it passed.
+ */
+export const FastSaleDrawer: React.FC<Props> = (props) => {
+  const isUsingDefaultCustomer: boolean = props.initialCustomer === undefined;
+
+  const { customer: defaultCustomer } = useDefaultSaleCustomer(
+    isUsingDefaultCustomer && props.open,
+  );
+
+  const initialCustomer: ICustomer | null = isUsingDefaultCustomer
+    ? defaultCustomer
+    : (props.initialCustomer ?? null);
+
+  // Keyed by the customer: the form reads it only when it mounts.
+  return (
+    <FastSaleDrawerForm
+      key={initialCustomer?._id ?? "none"}
+      {...props}
+      initialCustomer={initialCustomer}
+    />
+  );
+};
+
+const FastSaleDrawerForm: React.FC<Props> = ({
   open,
   onClose,
   initialCustomer = null,

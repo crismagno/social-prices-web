@@ -7,6 +7,7 @@ import UpdateEmailDto from "./dto/updateEmail.dto";
 import UpdateUserDto from "./dto/updateUser.dto";
 import UpdateUserAddressesDto from "./dto/updateUserAddresses.dto";
 import UpdateUserPhoneNumbersDto from "./dto/updateUserPhoneNumbers.dto";
+import UpdateUserSettingsDto from "./dto/updateUserSettings.dto";
 import UsersServiceEnum from "./users-service.enum";
 
 export default class UsersServiceMethods extends ServiceMethodsBase {
@@ -55,6 +56,23 @@ export default class UsersServiceMethods extends ServiceMethodsBase {
     const response = await this._fetchAxios.post<IUser>(
       `${this._socialPricesApiV1}${UsersServiceEnum.Methods.UPDATE_USER_PHONE_NUMBERS}`,
       updateUserPhoneNumbersDto,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: this.formatAuthorizationWithToken(),
+        },
+      },
+    );
+
+    return response.data;
+  }
+
+  public async updateUserSettings(
+    updateUserSettingsDto: UpdateUserSettingsDto,
+  ): Promise<IUser> {
+    const response = await this._fetchAxios.post<IUser>(
+      `${this._socialPricesApiV1}${UsersServiceEnum.Methods.UPDATE_USER_SETTINGS}`,
+      updateUserSettingsDto,
       {
         headers: {
           "Content-Type": "application/json",

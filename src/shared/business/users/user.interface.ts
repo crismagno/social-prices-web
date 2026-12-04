@@ -7,6 +7,13 @@ import { IPhoneNumber } from "../shared/phone/phone-number.interface";
 import { IUserLimits } from "./user-limits.interface";
 import UsersEnum from "./users.enum";
 
+// Preferences of the account; a null value keeps the system's default.
+export interface IUserSettings {
+  salesChartDateRange: UsersEnum.SalesChartDateRange | null;
+  // The customer a new sale (fast or complete) starts with.
+  defaultSaleCustomerId: string | null;
+}
+
 export default interface IUser extends ICreatedAtEntity, IUpdatedAtEntity {
   readonly _id: string;
   uid: string;
@@ -31,4 +38,5 @@ export default interface IUser extends ICreatedAtEntity, IUpdatedAtEntity {
   type: UsersEnum.Type;
   limits?: IUserLimits | null;
   enabledApps?: AppsEnum.App[];
+  settings?: IUserSettings | null;
 }

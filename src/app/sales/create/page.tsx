@@ -135,6 +135,7 @@ import {
   TSalePaymentFormSchema,
 } from "./components/SalePayments/SalePayments";
 import { SaleSummaryByCreate } from "./components/SaleSummaryByCreate/SaleSummaryByCreate";
+import { useDefaultSaleCustomer } from "../useDefaultSaleCustomer";
 import { SelectCustomer } from "./components/SelectCustomer/SelectCustomer";
 import { SelectedProductsList } from "./components/SelectedProductsList/SelectedProductsList";
 
@@ -348,6 +349,10 @@ export default function CreateSalePage() {
     useFindCategoriesByType(CategoriesEnum.Type.SALE);
 
   const isEditMode: boolean = !!saleIdByParam && !!saleById;
+
+  const { customer: defaultSaleCustomer } = useDefaultSaleCustomer(
+    !saleIdByParam && !customerIdByParam,
+  );
 
   const [formValues, setFormValues] = useState<TFormSchema>(
     generateFormSchemaDefault(),
@@ -716,6 +721,16 @@ export default function CreateSalePage() {
       componentWillMountByCustomerIdParam();
     }
   }, [saleById, customerIdByParam, stores]);
+
+  // A new sale that did not come with a customer starts with the one chosen
+  // in the settings. `formValues` is a dependency so it is applied again when
+  // the form is cleared for another sale.
+  useEffect(() => {
+    if (defaultSaleCustomer) {
+      handleSelectCustomer(defaultSaleCustomer);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [defaultSaleCustomer, formValues]);
 
   if (isLoadingStores || isLoadingSaleById || isLoadingTags) {
     return <LoadingFull />;
@@ -1447,7 +1462,13 @@ export default function CreateSalePage() {
                 )}
 
                 {!isEditMode && (
-                  <SelectCustomer onSelectCustomer={handleSelectCustomer} />
+                  <SelectCustomer
+                    // Remounted when the default customer arrives: the
+                    // select reads its initial option only once.
+                    key={defaultSaleCustomer?._id ?? "none"}
+                    initialCustomer={defaultSaleCustomer}
+                    onSelectCustomer={handleSelectCustomer}
+                  />
                 )}
               </Space>
             }

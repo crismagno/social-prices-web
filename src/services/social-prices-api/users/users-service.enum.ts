@@ -5,6 +5,7 @@ namespace UsersServiceEnum {
     UPDATE_USER = "/users/updateUser",
     UPDATE_USER_ADDRESSES = "/users/updateUserAddresses",
     UPDATE_USER_PHONE_NUMBERS = "/users/updateUserPhoneNumbers",
+    UPDATE_USER_SETTINGS = "/users/updateUserSettings",
     UPLOAD_AVATAR = "/users/uploadAvatar",
     GET_AVATAR_IMAGE = "/users/avatars",
     REMOVE_AVATAR = "/users/removeAvatar",
