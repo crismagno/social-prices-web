@@ -72,6 +72,19 @@ const MENU_THEME: ThemeConfig = {
   },
 };
 
+// antd has no dark variant of the bar's hover and selected colours, so in
+// dark mode they take the ones the side menu uses.
+const DARK_MENU_THEME: ThemeConfig = {
+  components: {
+    Menu: {
+      ...MENU_THEME.components?.Menu,
+      horizontalItemHoverBg: "rgba(255, 255, 255, 0.07)",
+      horizontalItemSelectedBg: "rgba(59, 130, 246, 0.24)",
+      horizontalItemSelectedColor: "#ffffff",
+    },
+  },
+};
+
 const MENU_CLASS_NAME: string = `border-e-0 bg-transparent py-2
   [&_.ant-menu-item-selected]:font-semibold
   [&_.ant-menu-submenu-selected>.ant-menu-submenu-title]:font-semibold`;
@@ -251,7 +264,7 @@ const Sidebar: React.FC<Props> = ({}) => {
         >
           {/* Shorter rows, so the closed menu fits the screen without a
               scrollbar. */}
-          <ConfigProvider theme={MENU_THEME}>
+          <ConfigProvider theme={isDark ? DARK_MENU_THEME : MENU_THEME}>
             <Menu
               mode={isHorizontal ? "horizontal" : "inline"}
               theme={isDark ? "dark" : "light"}
