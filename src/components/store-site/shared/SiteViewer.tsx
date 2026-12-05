@@ -84,10 +84,7 @@ const TiltCard = ({ viewer, onTaken }: IPartProps) => {
 
     card.style.transform = `rotateX(${x}deg) rotateY(${y}deg)`;
     // The light crosses the front once for each half turn.
-    card.style.setProperty(
-      "--shine",
-      String((((y % 180) + 180) % 180) / 180),
-    );
+    card.style.setProperty("--shine", String((((y % 180) + 180) % 180) / 180));
   };
 
   useEffect(() => {

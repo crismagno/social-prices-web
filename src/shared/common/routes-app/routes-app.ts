@@ -103,6 +103,12 @@ const Urls = {
   // tags
   TAGS: "/tags",
 
+  // discounts of products
+  DISCOUNTS: "/discounts",
+
+  // promo codes
+  PROMO_CODES: "/promo-codes",
+
   // employees
   EMPLOYEES: "/employees",
   NEW_EMPLOYEE: "/employees/detail",

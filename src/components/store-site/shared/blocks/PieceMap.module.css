@@ -8,7 +8,11 @@
   width: 100%;
   overflow: hidden;
   border-radius: 20px;
-  background: color-mix(in srgb, var(--site-text, #222) 8%, var(--site-bg, #fff));
+  background: color-mix(
+    in srgb,
+    var(--site-text, #222) 8%,
+    var(--site-bg, #fff)
+  );
   cursor: grab;
   touch-action: pan-y;
   user-select: none;

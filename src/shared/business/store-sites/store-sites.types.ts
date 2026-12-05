@@ -1,3 +1,4 @@
+import { IPriceRule } from "../price-rules/price-rules.interface";
 import { IProductYearRange } from "../products/products.interface";
 import { IStoreSite } from "./store-site.interface";
 
@@ -61,6 +62,12 @@ export interface IPublicStoreSite {
   site: TPublicSite;
   store: IPublicSiteStore;
   products: IPublicSiteProduct[];
+  /**
+   * The discounts of products the cart applies. A promo code is never here:
+   * it comes only when its code is typed. The order applies both again on the
+   * server, so what is shown here is only what the visitor will be charged.
+   */
+  discounts?: IPriceRule[];
 }
 
 export interface ISiteOrderAddress {
@@ -90,6 +97,8 @@ export interface ICreateSiteOrder {
   buyer: ISiteOrderBuyer;
   items: ISiteCartItem[];
   note: string | null;
+  /** The promo code applied in the cart, if any. */
+  promoCode?: string | null;
 }
 
 export interface ISiteOrderCreated {

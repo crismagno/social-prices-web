@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import {
   Alert,
@@ -49,6 +49,13 @@ import {
 import {
   ICustomer,
 } from '../../../shared/business/customers/customer.interface';
+import { useFindActiveDiscounts } from '../../../app/discounts/useFindActiveDiscounts';
+import { useFindActivePromoCodes } from '../../../app/promo-codes/useFindActivePromoCodes';
+import { normalizePromoCode } from '../../../shared/business/price-rules/price-rules-calculator';
+import {
+  calculateSaleDiscounts,
+  ISaleDiscountsResult,
+} from '../../../shared/business/price-rules/sale-discounts-calculator';
 import { ISale } from '../../../shared/business/sales/sale.interface';
 import SalesEnum from '../../../shared/business/sales/sales.enum';
 import AddressEnum from '../../../shared/business/shared/address/address.enum';
@@ -250,6 +257,32 @@ const FastSaleDrawerForm: React.FC<Props> = ({
   // Bumped on reset so the uncontrolled customer Select remounts empty.
   const [formKey, setFormKey] = useState<number>(0);
 
+  // The discounts of the products in the sale come first, then the promo
+  // code that was typed, over the price they left. Both fill the discount
+  // field; it stays open, and what is typed there is kept until the products
+  // or the code change.
+  const { rules: discountRules } = useFindActiveDiscounts(open);
+  const { rules: promoCodeRules } = useFindActivePromoCodes(open);
+
+  const [promoCode, setPromoCode] = useState<string>('');
+
+  const suggestedDiscount: ISaleDiscountsResult = useMemo(
+    () =>
+      calculateSaleDiscounts({
+        discounts: discountRules,
+        promoCodes: promoCodeRules,
+        lines: items,
+        typedCode: promoCode,
+      }),
+    [discountRules, promoCodeRules, items, promoCode],
+  );
+
+  const hasPromoCode: boolean = !!normalizePromoCode(promoCode);
+
+  useEffect(() => {
+    setDiscount(suggestedDiscount.totalAmount);
+  }, [suggestedDiscount.totalAmount]);
+
   const isDelivery: boolean = deliveryType === SalesEnum.DeliveryType.DELIVERY;
 
   const customerAddresses: IAddress[] =
@@ -299,6 +332,12 @@ const FastSaleDrawerForm: React.FC<Props> = ({
   const subtotal: number = sumBy(items, (i) => i.price * i.quantity);
   const discountApplied: number = Math.min(discount, subtotal);
   const total: number = subtotal - discountApplied;
+
+  // The rules are named on the sale only while their discount is the one used.
+  const discountNote: string | null =
+    discountApplied > 0 && discountApplied === suggestedDiscount.totalAmount
+      ? suggestedDiscount.names.join(', ') || null
+      : null;
   const paidAmount: number = isPaid ? total : Math.min(pendingAmount, total);
 
   const resetForm = () => {
@@ -316,6 +355,7 @@ const FastSaleDrawerForm: React.FC<Props> = ({
     setStatus(SalesEnum.Status.STARTED);
     setIsSummaryOpen(false);
     setDiscount(0);
+    setPromoCode('');
     setPaymentType(SalesEnum.PaymentType.CASH);
     setIsPaid(true);
     setPendingAmount(0);
@@ -461,7 +501,7 @@ const FastSaleDrawerForm: React.FC<Props> = ({
       totals: {
         subtotalAmount: subtotal,
         discount: discountApplied
-          ? { distributed: { amount: discountApplied, note: null } }
+          ? { distributed: { amount: discountApplied, note: discountNote } }
           : null,
         shipping: { amount: 0, note: null },
         tax: { amount: 0, note: null },
@@ -912,6 +952,48 @@ const FastSaleDrawerForm: React.FC<Props> = ({
       </Section>
 
       <Section title={t("sales.payment")}>
+        <div className="flex items-center gap-2">
+          <span className="w-24">{t("promoCodes.enterPromoCode")}</span>
+          <Input
+            className="flex-1"
+            style={{ textTransform: "uppercase" }}
+            allowClear
+            maxLength={30}
+            status={
+              hasPromoCode && !suggestedDiscount.isCodeKnown
+                ? "error"
+                : undefined
+            }
+            aria-label={t("promoCodes.enterPromoCode")}
+            value={promoCode}
+            onChange={(event) => setPromoCode(event.target.value)}
+          />
+        </div>
+
+        {hasPromoCode && (
+          <div
+            role="status"
+            className={`text-end text-xs ${
+              suggestedDiscount.isCodeKnown ? "text-green-600" : "text-red-500"
+            }`}
+          >
+            {suggestedDiscount.isCodeKnown
+              ? t("promoCodes.codeApplied")
+              : t("promoCodes.codeNotFound")}
+          </div>
+        )}
+
+        {suggestedDiscount.totalAmount > 0 && (
+          <div className="text-end text-xs text-slate-500">
+            {t("discounts.ofProducts")}:{" "}
+            {formatToMoneyDecimal(suggestedDiscount.discountAmount)}
+            {suggestedDiscount.promoCodeAmount > 0 &&
+              ` · ${t("promoCodes.enterPromoCode")}: ${formatToMoneyDecimal(
+                suggestedDiscount.promoCodeAmount,
+              )}`}
+          </div>
+        )}
+
         <div className="flex items-center gap-2">
           <span className="w-24">{t("common.discount")}</span>
           <InputNumber

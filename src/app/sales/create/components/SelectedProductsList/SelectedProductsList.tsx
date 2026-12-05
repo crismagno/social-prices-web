@@ -30,6 +30,8 @@ import {
 } from "../../page";
 import { EditSelectedProductNoteButton } from "./EditSelectedProductNoteButton";
 import { SaleAmountNoteRow } from "./SaleAmountNoteRow";
+import { ISuggestedSaleDiscount } from "../../useSuggestedSaleDiscount";
+import { SalePromoCodeRow } from "./SalePromoCodeRow";
 
 interface Props {
   stores: IStore[];
@@ -43,6 +45,7 @@ interface Props {
   quantity: number;
   totalFinal: number;
   totalAfterDiscount: number;
+  suggestedDiscount: ISuggestedSaleDiscount;
 }
 
 export const SelectedProductsList: React.FC<Props> = ({
@@ -57,6 +60,7 @@ export const SelectedProductsList: React.FC<Props> = ({
   quantity,
   totalFinal,
   totalAfterDiscount,
+  suggestedDiscount,
 }) => {
   const { t } = useLanguageData();
 
@@ -330,6 +334,11 @@ export const SelectedProductsList: React.FC<Props> = ({
             </Tooltip>
           </Col>
         </Row>
+
+        <SalePromoCodeRow
+          control={control}
+          suggestedDiscount={suggestedDiscount}
+        />
 
         <SaleAmountNoteRow
           control={control}

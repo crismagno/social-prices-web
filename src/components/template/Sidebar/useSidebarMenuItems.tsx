@@ -10,9 +10,11 @@ import {
   CalendarOutlined,
   CustomerServiceOutlined,
   DollarOutlined,
+  GiftOutlined,
   HomeOutlined,
   InboxOutlined,
   MessageOutlined,
+  PercentageOutlined,
   SettingOutlined,
   ShopOutlined,
   ShoppingCartOutlined,
@@ -71,7 +73,14 @@ const submenuKeyByUrl = (url: string): string | null => {
       Urls.PRODUCTS,
       Urls.PRODUCT_ITEMS,
     ],
-    [SidebarMenuKeys.GENERAL]: [Urls.TAGS, Urls.CATEGORIES, Urls.EMPLOYEES],
+    [SidebarMenuKeys.GENERAL]: [
+      Urls.TAGS,
+      Urls.CATEGORIES,
+      Urls.DISCOUNTS,
+      Urls.DISCOUNTS,
+      Urls.PROMO_CODES,
+      Urls.EMPLOYEES,
+    ],
     [SidebarMenuKeys.CHATS]: [Urls.CHATS, Urls.QUICK_MESSAGES],
     [SidebarMenuKeys.APPS]: APPS_ROUTE_URLS,
   };
@@ -102,6 +111,8 @@ export const useSidebarMenuItems = (
   const generalChildren: MenuItem[] = [
     getItem(t("navigation.tags"), Urls.TAGS, <TagOutlined />),
     getItem(t("navigation.categories"), Urls.CATEGORIES, <BlockOutlined />),
+    getItem(t("navigation.discounts"), Urls.DISCOUNTS, <PercentageOutlined />),
+    getItem(t("navigation.promoCodes"), Urls.PROMO_CODES, <GiftOutlined />),
   ];
 
   if (employee?.level !== EmployeesEnum.Level.EMPLOYEE) {
@@ -367,6 +378,7 @@ export const useSidebarMenuItems = (
     Urls.SALES,
     Urls.TAGS,
     Urls.CATEGORIES,
+    Urls.PROMO_CODES,
     Urls.EMPLOYEES,
   ];
 

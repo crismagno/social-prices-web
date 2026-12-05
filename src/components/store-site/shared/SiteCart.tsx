@@ -192,6 +192,93 @@ const SiteCart = ({
     (line: ISiteCartLine) => !refusedIds.includes(line.product._id),
   );
 
+  const [typedPromoCode, setTypedPromoCode] = useState<string>("");
+  const [isCheckingPromoCode, setIsCheckingPromoCode] =
+    useState<boolean>(false);
+
+  const applyPromoCode = async (): Promise<void> => {
+    if (!typedPromoCode.trim() || isCheckingPromoCode) {
+      return;
+    }
+
+    setIsCheckingPromoCode(true);
+
+    const outcome = await cart.applyPromoCode(typedPromoCode);
+
+    setIsCheckingPromoCode(false);
+
+    if (outcome === "applied") {
+      setTypedPromoCode("");
+    } else if (outcome === "invalid") {
+      handleClientError(t("storeSite.cart.promoCodeInvalid"), 4);
+    } else if (outcome === "tooMany") {
+      handleClientError(t("storeSite.cart.promoCodeTooMany"), 4);
+    } else {
+      handleClientError(t("storeSite.checkout.networkError"), 4);
+    }
+  };
+
+  // Where the visitor types a promo code, or sees the one that is applied.
+  const renderPromoCode = () =>
+    cart.promoCode ? (
+      <div className={styles.summaryRow}>
+        <span>
+          {t("storeSite.cart.promoCode")}: <b>{cart.promoCode}</b>
+        </span>
+        <Button type="link" size="small" onClick={cart.removePromoCode}>
+          {t("storeSite.cart.promoCodeRemove")}
+        </Button>
+      </div>
+    ) : (
+      <div style={{ display: "flex", gap: 8, margin: "8px 0" }}>
+        <Input
+          style={{ textTransform: "uppercase" }}
+          maxLength={30}
+          placeholder={t("storeSite.cart.promoCode")}
+          aria-label={t("storeSite.cart.promoCode")}
+          value={typedPromoCode}
+          onChange={(event) => setTypedPromoCode(event.target.value)}
+          onPressEnter={(event) => {
+            // Inside the checkout form, Enter would send the order.
+            event.preventDefault();
+            applyPromoCode();
+          }}
+        />
+        <Button
+          onClick={applyPromoCode}
+          loading={isCheckingPromoCode}
+          disabled={!typedPromoCode.trim()}
+        >
+          {t("storeSite.cart.promoCodeApply")}
+        </Button>
+      </div>
+    );
+
+  // What the discounts of the products and the promo code take off, and what
+  // is left to pay. The
+  // order works it out again on the server: this is what the visitor is told.
+  const renderDiscount = () =>
+    cart.discount > 0 || cart.promoCodeDiscount > 0 ? (
+      <>
+        {cart.discount > 0 && (
+          <div className={styles.summaryRow}>
+            <span>{t("storeSite.cart.discount")}</span>
+            <span>- {formatSiteMoney(cart.discount)}</span>
+          </div>
+        )}
+        {cart.promoCodeDiscount > 0 && (
+          <div className={styles.summaryRow}>
+            <span>{t("storeSite.cart.promoCode")}</span>
+            <span>- {formatSiteMoney(cart.promoCodeDiscount)}</span>
+          </div>
+        )}
+        <div className={styles.summary}>
+          <span>{t("storeSite.cart.totalToPay")}</span>
+          <span>{formatSiteMoney(cart.total)}</span>
+        </div>
+      </>
+    ) : null;
+
   const itemCount: number = orderableLines.reduce(
     (total: number, line: ISiteCartLine) => total + line.quantity,
     0,
@@ -254,6 +341,7 @@ const SiteCart = ({
         quantity: line.quantity,
       })),
       note: (asked(Field.NOTE) && values.note?.trim()) || null,
+      promoCode: cart.promoCode,
     };
 
     try {
@@ -277,6 +365,12 @@ const SiteCart = ({
       if (body?.code === StoreSitesEnum.ErrorCodes.ORDER_ITEMS_UNAVAILABLE) {
         setRefusedIds(Array.isArray(body.productIds) ? body.productIds : []);
         setStep("cart");
+      } else if (body?.code === "SITE_ORDER_PROMO_CODE_INVALID") {
+        // The store turned the code off while this page was open: the cart
+        // goes back to its price without it before anything is sent.
+        cart.removePromoCode();
+        setStep("cart");
+        handleClientError(t("storeSite.cart.promoCodeInvalid"), 6);
       } else if (
         body?.code === StoreSitesEnum.ErrorCodes.ORDER_FIELDS_MISSING
       ) {
@@ -630,6 +724,8 @@ const SiteCart = ({
                     )}
                   </span>
                 </div>
+                {renderPromoCode()}
+                {renderDiscount()}
                 {shippingNote && (
                   <div className={styles.note}>{shippingNote}</div>
                 )}
@@ -839,6 +935,8 @@ const SiteCart = ({
               <span>{t("storeSite.cart.subtotal")}</span>
               <span>{formatSiteMoney(cart.subtotal)}</span>
             </div>
+            {renderPromoCode()}
+            {renderDiscount()}
             {shippingNote && <div className={styles.note}>{shippingNote}</div>}
 
             <Button

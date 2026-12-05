@@ -582,8 +582,7 @@
 .field:focus {
   outline: none;
   border-color: var(--site-primary);
-  box-shadow: 0 0 0 4px
-    color-mix(in srgb, var(--site-primary) 18%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--site-primary) 18%, transparent);
 }
 
 .error {

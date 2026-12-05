@@ -26,6 +26,8 @@ import ProductsServiceMethods from "./products/products-service.methods";
 import SalesServiceMethods from "./sales/sales-service.methods";
 import StoreChatServiceMethods from "./store-chat/store-chat-service.methods";
 import StoresServiceMethods from "./stores/stores-service.methods";
+import DiscountsServiceMethods from "./discounts/discounts-service.methods";
+import PromoCodesServiceMethods from "./promo-codes/promo-codes-service.methods";
 import TagsServiceMethods from "./tags/tags-service.methods";
 import NotesServiceMethods from "./notes/notes-service.methods";
 import TransactionsServiceMethods from "./transactions/transactions-service.methods";
@@ -55,6 +57,8 @@ export default class ServiceMethods {
   public notificationsServiceMethods: NotificationsServiceMethods;
   public salesServiceMethods: SalesServiceMethods;
   public tagsServiceMethods: TagsServiceMethods;
+  public promoCodesServiceMethods: PromoCodesServiceMethods;
+  public discountsServiceMethods: DiscountsServiceMethods;
   public employeesServiceMethods: EmployeesServiceMethods;
   public filesServiceMethods: FilesServiceMethods;
   public filesUploadsServiceMethods: FilesUploadsServiceMethods;
@@ -89,6 +93,8 @@ export default class ServiceMethods {
     this.notificationsServiceMethods = new NotificationsServiceMethods();
     this.salesServiceMethods = new SalesServiceMethods();
     this.tagsServiceMethods = new TagsServiceMethods();
+    this.promoCodesServiceMethods = new PromoCodesServiceMethods();
+    this.discountsServiceMethods = new DiscountsServiceMethods();
     this.employeesServiceMethods = new EmployeesServiceMethods();
     this.filesServiceMethods = new FilesServiceMethods();
     this.filesUploadsServiceMethods = new FilesUploadsServiceMethods();

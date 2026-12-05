@@ -46,9 +46,7 @@ const CountUp = ({ value }: { value: string }) => {
         // Fast at first, gently into place.
         const eased: number = 1 - Math.pow(1 - progress, 3);
 
-        setShown(
-          progress < 1 ? formatLike(parts, parts.value * eased) : value,
-        );
+        setShown(progress < 1 ? formatLike(parts, parts.value * eased) : value);
 
         if (progress < 1) {
           frame = requestAnimationFrame(tick);
@@ -87,9 +85,15 @@ const CountUp = ({ value }: { value: string }) => {
 const BlockStats = ({ block, step }: IBlockProps) => (
   <div className={styles.stats}>
     {block.items.map((item: IStoreSiteBlockItem, index: number) => (
-      <div key={item.key} className={`${styles.stat} ${styles.item}`} style={step(index)}>
+      <div
+        key={item.key}
+        className={`${styles.stat} ${styles.item}`}
+        style={step(index)}
+      >
         {item.title && <CountUp value={item.title} />}
-        {item.subtitle && <span className={styles.statLabel}>{item.subtitle}</span>}
+        {item.subtitle && (
+          <span className={styles.statLabel}>{item.subtitle}</span>
+        )}
       </div>
     ))}
   </div>

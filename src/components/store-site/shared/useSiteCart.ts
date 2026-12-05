@@ -2,6 +2,13 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 
+import { serviceMethodsInstance } from "../../../services/social-prices-api/service-methods";
+import { normalizePromoCode } from "../../../shared/business/price-rules/price-rules-calculator";
+import {
+  calculateSaleDiscounts,
+  ISaleDiscountsResult,
+} from "../../../shared/business/price-rules/sale-discounts-calculator";
+import { IPriceRule } from "../../../shared/business/price-rules/price-rules.interface";
 import StoreSitesEnum from "../../../shared/business/store-sites/store-sites.enum";
 import {
   IPublicSiteProduct,
@@ -22,12 +29,26 @@ export interface ISiteCart extends ISiteCartApi {
   /** Kept in the cart from before, but no longer sold or out of stock. */
   unavailableIds: string[];
   subtotal: number;
+  /** What the discounts of the products take off; 0 when none applies. */
+  discount: number;
+  /** What the promo code takes off the price the discounts left. */
+  promoCodeDiscount: number;
+  /** The code the visitor typed and the site accepted; null when none. */
+  promoCode: string | null;
+  /** Asks the site for the code; says how it went, never throws. */
+  applyPromoCode: (code: string) => Promise<TApplyPromoCode>;
+  removePromoCode: () => void;
+  /** The subtotal after the discounts and the promo code. */
+  total: number;
   isOpen: boolean;
   close: () => void;
   setQuantity: (productId: string, quantity: number) => void;
   remove: (productId: string) => void;
   clear: () => void;
 }
+
+/** How asking for a promo code went. */
+export type TApplyPromoCode = "applied" | "invalid" | "tooMany" | "failed";
 
 const storageKey = (slug: string): string => `store-site-cart:${slug}`;
 
@@ -67,10 +88,40 @@ const useSiteCart = (
   slug: string,
   products: IPublicSiteProduct[],
   isEnabled: boolean = true,
+  discountRules: IPriceRule[] = [],
 ): ISiteCart => {
   const [items, setItems] = useState<ISiteCartItem[]>([]);
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  // The rule of the code the visitor typed: kept for this visit only, and
+  // checked again by the server when the order is sent.
+  const [typedRule, setTypedRule] = useState<IPriceRule | null>(null);
+
+  const applyPromoCode = useCallback(
+    async (code: string): Promise<TApplyPromoCode> => {
+      try {
+        setTypedRule(
+          await serviceMethodsInstance.storeSitesServiceMethods.checkPromoCode(
+            slug,
+            normalizePromoCode(code),
+          ),
+        );
+
+        return "applied";
+      } catch (error: any) {
+        const status: number | undefined = error?.response?.status;
+
+        if (status === 429) {
+          return "tooMany";
+        }
+
+        return status === 404 || status === 400 ? "invalid" : "failed";
+      }
+    },
+    [slug],
+  );
+
+  const removePromoCode = useCallback(() => setTypedRule(null), []);
 
   useEffect(() => {
     if (isEnabled) {
@@ -137,47 +188,74 @@ const useSiteCart = (
     [isEnabled, quantityOf, setQuantity],
   );
 
-  const { lines, unavailableIds, subtotal } = useMemo(() => {
-    const productById: Map<string, IPublicSiteProduct> = new Map(
-      products.map((product: IPublicSiteProduct) => [product._id, product]),
-    );
+  const { lines, unavailableIds, subtotal, discount, promoCodeDiscount } =
+    useMemo(() => {
+      const productById: Map<string, IPublicSiteProduct> = new Map(
+        products.map((product: IPublicSiteProduct) => [product._id, product]),
+      );
 
-    const available: ISiteCartLine[] = [];
-    const unavailable: string[] = [];
+      const available: ISiteCartLine[] = [];
+      const unavailable: string[] = [];
 
-    items.forEach(({ productId, quantity }: ISiteCartItem) => {
-      const product: IPublicSiteProduct | undefined =
-        productById.get(productId);
+      items.forEach(({ productId, quantity }: ISiteCartItem) => {
+        const product: IPublicSiteProduct | undefined =
+          productById.get(productId);
 
-      if (product?.isAvailable) {
-        available.push({
-          product,
-          quantity,
-          lineTotal: Math.round(product.price * quantity * 100) / 100,
-        });
-      } else {
-        unavailable.push(productId);
-      }
-    });
+        if (product?.isAvailable) {
+          available.push({
+            product,
+            quantity,
+            lineTotal: Math.round(product.price * quantity * 100) / 100,
+          });
+        } else {
+          unavailable.push(productId);
+        }
+      });
 
-    return {
-      lines: available,
-      unavailableIds: unavailable,
-      subtotal:
+      const availableSubtotal: number =
         Math.round(
           available.reduce(
             (total: number, line: ISiteCartLine) => total + line.lineTotal,
             0,
           ) * 100,
-        ) / 100,
-    };
-  }, [items, products]);
+        ) / 100;
+
+      // The discounts of the products first, then the code over what is left:
+      // the same sum the server does when the order arrives.
+      const discounts: ISaleDiscountsResult = calculateSaleDiscounts({
+        discounts: discountRules,
+        promoCodes: typedRule ? [typedRule] : [],
+        lines: available.map((line: ISiteCartLine) => ({
+          productId: line.product._id,
+          price: line.product.price,
+          quantity: line.quantity,
+        })),
+        typedCode: typedRule?.code,
+      });
+
+      return {
+        lines: available,
+        unavailableIds: unavailable,
+        subtotal: availableSubtotal,
+        discount: Math.min(discounts.discountAmount, availableSubtotal),
+        promoCodeDiscount: Math.min(
+          discounts.promoCodeAmount,
+          Math.max(availableSubtotal - discounts.discountAmount, 0),
+        ),
+      };
+    }, [items, products, discountRules, typedRule]);
 
   return {
     items,
     lines,
     unavailableIds,
     subtotal,
+    discount,
+    promoCodeDiscount,
+    total: Math.round((subtotal - discount - promoCodeDiscount) * 100) / 100,
+    promoCode: typedRule?.code ?? null,
+    applyPromoCode,
+    removePromoCode,
     count: items.reduce(
       (total: number, item: ISiteCartItem) => total + item.quantity,
       0,
@@ -189,7 +267,10 @@ const useSiteCart = (
       (productId: string) => setQuantity(productId, 0),
       [setQuantity],
     ),
-    clear: useCallback(() => setItems([]), []),
+    clear: useCallback(() => {
+      setItems([]);
+      setTypedRule(null);
+    }, []),
     isOpen,
     open: useCallback(() => isEnabled && setIsOpen(true), [isEnabled]),
     close: useCallback(() => setIsOpen(false), []),

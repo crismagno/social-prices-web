@@ -716,7 +716,8 @@ button.name:hover {
   font-weight: 700;
   color: #fff;
   background: var(--empty-color, #555);
-  box-shadow: 0 10px 26px color-mix(in srgb, var(--empty-color, #555) 34%, transparent);
+  box-shadow: 0 10px 26px
+    color-mix(in srgb, var(--empty-color, #555) 34%, transparent);
   transition:
     translate 0.25s,
     box-shadow 0.25s;
@@ -724,7 +725,8 @@ button.name:hover {
 
 .emptyButton:hover {
   translate: 0 -2px;
-  box-shadow: 0 16px 34px color-mix(in srgb, var(--empty-color, #555) 44%, transparent);
+  box-shadow: 0 16px 34px
+    color-mix(in srgb, var(--empty-color, #555) 44%, transparent);
 }
 
 @keyframes emptyFloat {

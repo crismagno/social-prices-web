@@ -12,6 +12,7 @@ namespace StoreSitesServiceEnum {
     MOCK = "/store-sites/mocks/:mockId",
     PUBLIC_FIND_BY_SLUG = "/public/store-sites/:slug",
     PUBLIC_CREATE_ORDER = "/public/store-sites/:slug/orders",
+    PUBLIC_CHECK_PROMO_CODE = "/public/store-sites/:slug/promo-codes/check",
     PUBLIC_CHAT_START = "/public/store-sites/:slug/chat",
     PUBLIC_CHAT_CONTACT = "/public/store-sites/:slug/chat/contact",
     PUBLIC_CHAT_MESSAGES = "/public/store-sites/:slug/chat/messages",

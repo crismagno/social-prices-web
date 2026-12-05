@@ -74,7 +74,9 @@ const SiteCartButton = ({
       aria-label={`${label} (${cart.count})`}
       onClick={cart.open}
     >
-      {button.icon === StoreSitesEnum.CartButtonIcon.BAG && <ShoppingOutlined />}
+      {button.icon === StoreSitesEnum.CartButtonIcon.BAG && (
+        <ShoppingOutlined />
+      )}
       {button.icon === StoreSitesEnum.CartButtonIcon.CART && (
         <ShoppingCartOutlined />
       )}

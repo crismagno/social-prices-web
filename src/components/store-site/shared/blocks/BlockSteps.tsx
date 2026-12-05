@@ -6,7 +6,11 @@ import { IBlockProps } from "./blockTypes";
 const BlockSteps = ({ block, step }: IBlockProps) => (
   <ol className={styles.steps}>
     {block.items.map((item: IStoreSiteBlockItem, index: number) => (
-      <li key={item.key} className={`${styles.stepItem} ${styles.item}`} style={step(index)}>
+      <li
+        key={item.key}
+        className={`${styles.stepItem} ${styles.item}`}
+        style={step(index)}
+      >
         <span className={styles.stepNumber}>
           {String(index + 1).padStart(2, "0")}
         </span>

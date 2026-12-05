@@ -1,5 +1,6 @@
 "use client";
 
+import { IPriceRule } from "../../../shared/business/price-rules/price-rules.interface";
 import {
   ISaveStoreSite,
   IStoreSite,
@@ -221,6 +222,19 @@ export default class StoreSitesServiceMethods extends ServiceMethodsBase {
     const response = await this._fetchAxios.post<ISiteOrderCreated>(
       this._url(StoreSitesServiceEnum.Methods.PUBLIC_CREATE_ORDER, { slug }),
       order,
+      { headers: { "Content-Type": "application/json" } },
+    );
+
+    return response.data;
+  }
+
+  /** The rule of a promo code a visitor typed; refused when it is not valid. */
+  public async checkPromoCode(slug: string, code: string): Promise<IPriceRule> {
+    const response = await this._fetchAxios.post<IPriceRule>(
+      this._url(StoreSitesServiceEnum.Methods.PUBLIC_CHECK_PROMO_CODE, {
+        slug,
+      }),
+      { code },
       { headers: { "Content-Type": "application/json" } },
     );
 

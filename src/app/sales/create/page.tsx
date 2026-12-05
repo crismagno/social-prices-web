@@ -138,6 +138,10 @@ import { SaleSummaryByCreate } from "./components/SaleSummaryByCreate/SaleSummar
 import { useDefaultSaleCustomer } from "../useDefaultSaleCustomer";
 import { SelectCustomer } from "./components/SelectCustomer/SelectCustomer";
 import { SelectedProductsList } from "./components/SelectedProductsList/SelectedProductsList";
+import {
+  ISuggestedSaleDiscount,
+  useSuggestedSaleDiscount,
+} from "./useSuggestedSaleDiscount";
 
 export interface ISaleStoresProductsTotals {
   subtotal: number;
@@ -199,6 +203,7 @@ const formSchema = z.object({
   trackingNumber: z.string().max(300).nullable(),
   selectedStoreIds: z.array(z.string()),
   saleStores: z.array(saleStoreFormSchema),
+  promoCode: z.string().nullable(),
   discount: showValueNoteFormSchema,
   tax: showValueNoteFormSchema,
   shipping: showValueNoteFormSchema,
@@ -245,6 +250,7 @@ const generateFormSchemaDefault = (): TFormSchema => {
     trackingNumber: null,
     selectedStoreIds: [],
     saleStores: [],
+    promoCode: null,
     discount: showValueNote,
     shipping: showValueNote,
     tax: showValueNote,
@@ -569,6 +575,7 @@ export default function CreateSalePage() {
               ? [stores[0]._id]
               : [],
           saleStores: saleByIdSaleStores,
+          promoCode: null,
           discount: saleById?.totals.discount
             ? {
                 amount: saleById.totals.discount.distributed.amount,
@@ -731,6 +738,16 @@ export default function CreateSalePage() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [defaultSaleCustomer, formValues]);
+
+  // The discounts of the products in the sale, and the promo code typed, fill
+  // the discount field; it stays open to be changed.
+  const suggestedDiscount: ISuggestedSaleDiscount = useSuggestedSaleDiscount({
+    saleStores: watch("saleStores"),
+    saleId: saleIdByParam,
+    discountNote: watch("discount.note"),
+    typedCode: watch("promoCode"),
+    setValue,
+  });
 
   if (isLoadingStores || isLoadingSaleById || isLoadingTags) {
     return <LoadingFull />;
@@ -1849,6 +1866,7 @@ export default function CreateSalePage() {
             quantity={saleStoresProductsTotals.quantity}
             totalFinal={totalFinal}
             totalAfterDiscount={totalAfterDiscount}
+            suggestedDiscount={suggestedDiscount}
           />
         </Col>
       </Row>

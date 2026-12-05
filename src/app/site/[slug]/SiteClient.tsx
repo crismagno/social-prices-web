@@ -80,7 +80,12 @@ const SiteClient = ({
 
   const router = useRouter();
 
-  const storedCart = useSiteCart(data.site.slug, products);
+  const storedCart = useSiteCart(
+    data.site.slug,
+    products,
+    true,
+    data.discounts,
+  );
 
   const isCartAPage: boolean =
     siteCheckoutOf(data.site.checkout).look.mode ===

@@ -8,6 +8,9 @@ import {
   SalesChartsStatistics,
 } from '../sales/components/SalesChartsStatistics/SalesChartsStatistics';
 import {
+  DashboardEarnings,
+} from './components/DashboardEarnings/DashboardEarnings';
+import {
   DashboardOverview,
 } from './components/DashboardOverview/DashboardOverview';
 
@@ -16,6 +19,8 @@ export default function DashboardPage() {
   return (
     <Layout subtitle={t("dashboard.subtitle")} title={t("dashboard.title")}>
       <DashboardOverview />
+
+      <DashboardEarnings />
 
       <SalesBalance />
 
