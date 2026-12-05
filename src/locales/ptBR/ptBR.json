@@ -931,7 +931,7 @@
     "newDiscount": "Novo Desconto",
     "editDiscount": "Editar Desconto",
     "addDiscount": "Adicionar desconto",
-    "searchProducts": "Buscar produtos...",
+    "searchProducts": "Buscar produtos ou descontos...",
     "enterName": "Ex.: 10% nas camisetas",
     "enterDescription": "Uma anotação para você e sua equipe",
     "product": "Produto",
@@ -995,7 +995,8 @@
     "expiresAt": "Válido até",
     "expiresAtHint": "Vale até o fim deste dia. Deixe vazio para nunca expirar.",
     "noExpiry": "Sem validade",
-    "expired": "Expirado"
+    "expired": "Expirado",
+    "notExpired": "No prazo"
   },
   "promoCodes": {
     "title": "Códigos Promocionais",
@@ -1024,7 +1025,8 @@
     "codeApplied": "Código aplicado",
     "codeNotFound": "Este código não é válido",
     "onTopHint": "O código promocional é descontado do preço já com os descontos dos produtos.",
-    "breakdown": "Produtos"
+    "breakdown": "Produtos",
+    "someProducts": "Produtos escolhidos"
   },
   "tags": {
     "title": "Etiquetas",

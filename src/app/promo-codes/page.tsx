@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 
 import { Alert, Button, Card, Tag, Tooltip } from "antd";
+import { sortBy } from "lodash";
 import moment from "moment";
 
 import { EditOutlined, PlusOutlined } from "@ant-design/icons";
@@ -137,6 +138,10 @@ export default function PromoCodesPage() {
               title: t("priceRules.products"),
               dataIndex: "productIds",
               key: "productIds",
+              filters: [
+                { text: t("promoCodes.anyProduct"), value: "ANY_PRODUCT" },
+                { text: t("promoCodes.someProducts"), value: "SOME_PRODUCTS" },
+              ],
               align: "center",
               render: (productIds: string[]) =>
                 productIds?.length || t("promoCodes.anyProduct"),
@@ -145,6 +150,14 @@ export default function PromoCodesPage() {
               title: t("priceRules.stores"),
               dataIndex: "storeIds",
               key: "storeIds",
+              filterSearch: true,
+              filters: [
+                { text: t("priceRules.anyStore"), value: "ALL_STORES" },
+                ...sortBy(stores, "name").map((store: IStore) => ({
+                  text: store.name,
+                  value: store._id,
+                })),
+              ],
               align: "center",
               render: (storeIds: string[]) =>
                 storeIds?.length
@@ -159,6 +172,11 @@ export default function PromoCodesPage() {
               title: t("priceRules.expiresAt"),
               dataIndex: "expiresAt",
               key: "expiresAt",
+              filters: [
+                { text: t("priceRules.noExpiry"), value: "NONE" },
+                { text: t("priceRules.notExpired"), value: "VALID" },
+                { text: t("priceRules.expired"), value: "EXPIRED" },
+              ],
               align: "center",
               sorter: true,
               render: (expiresAt: Date | null) => {
@@ -177,6 +195,10 @@ export default function PromoCodesPage() {
               title: t("priceRules.onSite"),
               dataIndex: "useOnSite",
               key: "useOnSite",
+              filters: [
+                { text: t("common.yes"), value: true },
+                { text: t("common.no"), value: false },
+              ],
               align: "center",
               render: renderYesNo,
             },
@@ -184,6 +206,10 @@ export default function PromoCodesPage() {
               title: t("priceRules.isActive"),
               dataIndex: "isActive",
               key: "isActive",
+              filters: [
+                { text: t("common.yes"), value: true },
+                { text: t("common.no"), value: false },
+              ],
               align: "center",
               render: renderYesNo,
             },

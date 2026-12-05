@@ -928,7 +928,7 @@
     "newDiscount": "New Discount",
     "editDiscount": "Edit Discount",
     "addDiscount": "Add discount",
-    "searchProducts": "Search products...",
+    "searchProducts": "Search products or discounts...",
     "enterName": "E.g. 10% off on shirts",
     "enterDescription": "A note for you and your team",
     "product": "Product",
@@ -992,7 +992,8 @@
     "expiresAt": "Valid until",
     "expiresAtHint": "Valid through the end of this day. Leave it empty for it never to expire.",
     "noExpiry": "No expiry",
-    "expired": "Expired"
+    "expired": "Expired",
+    "notExpired": "Not expired"
   },
   "promoCodes": {
     "title": "Promo Codes",
@@ -1021,7 +1022,8 @@
     "codeApplied": "Code applied",
     "codeNotFound": "This code is not valid",
     "onTopHint": "A promo code comes off the price already with the discounts of the products.",
-    "breakdown": "Products"
+    "breakdown": "Products",
+    "someProducts": "Chosen products"
   },
   "tags": {
     "title": "Tags",
