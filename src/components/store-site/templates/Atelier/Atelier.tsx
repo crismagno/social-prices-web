@@ -34,6 +34,7 @@ import SiteThemeVars from "../../shared/SiteThemeVars";
 import { ISitePartView, sitePartView } from "../../shared/useSiteContent";
 import { getSiteContent } from "../../shared/useSiteContent";
 import useSiteCatalog, { ISiteCatalog } from "../../shared/useSiteCatalog";
+import { SiteProductPrice } from "../../shared/SiteDiscounts";
 import useSiteT from "../../shared/useSiteT";
 import { readyPageHref } from "../../../../shared/business/store-sites/store-site-pages";
 import {
@@ -239,7 +240,7 @@ const Atelier = ({
                             data-site-text="price"
                             data-part="2"
                           >
-                            {formatSiteMoney(product.price)}
+                            <SiteProductPrice product={product} />
                           </span>
                         )}
                         {catalog.view.isYearsShown && (

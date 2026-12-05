@@ -2555,7 +2555,9 @@
         "volume": "Volume",
         "weight": "Weight"
       },
-      "years": "Years"
+      "years": "Years",
+      "discountQuantity": "Buy {count} or more: {value} off each",
+      "discountCombo": "Bought together: {value} off"
     },
     "public": {
       "noProducts": "The products will be here soon.",
@@ -3110,6 +3112,7 @@
             "isYearsShown": "Show the years",
             "isProductOpened": "Open the details when a product is clicked",
             "isShippingNoteShown": "Show the shipping note",
+            "isPromoCodeShown": "Accept a promo code",
             "shippingNote": "Shipping note text",
             "buttonLabel": "Continue button text",
             "mode": "When the cart is clicked",

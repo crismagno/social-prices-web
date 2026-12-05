@@ -20,6 +20,8 @@ export interface ISiteCartLine {
   product: IPublicSiteProduct;
   quantity: number;
   lineTotal: number;
+  /** What the discounts and the promo code take off this line. */
+  discount: number;
 }
 
 export interface ISiteCart extends ISiteCartApi {
@@ -206,6 +208,7 @@ const useSiteCart = (
             product,
             quantity,
             lineTotal: Math.round(product.price * quantity * 100) / 100,
+            discount: 0,
           });
         } else {
           unavailable.push(productId);
@@ -234,7 +237,13 @@ const useSiteCart = (
       });
 
       return {
-        lines: available,
+        lines: available.map((line: ISiteCartLine, index: number) => ({
+          ...line,
+          discount: Math.min(
+            discounts.lines[index]?.amount ?? 0,
+            line.lineTotal,
+          ),
+        })),
         unavailableIds: unavailable,
         subtotal: availableSubtotal,
         discount: Math.min(discounts.discountAmount, availableSubtotal),

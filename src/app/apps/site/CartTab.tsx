@@ -73,6 +73,7 @@ const CartTab = ({ editor }: Props) => {
     "isYearsShown",
     "isProductOpened",
     "isShippingNoteShown",
+    "isPromoCodeShown",
   ];
 
   // From the draft as it is when applied, like every change of the editor.

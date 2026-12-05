@@ -634,7 +634,18 @@ const SiteCart = ({
                           </div>
                           <div className={styles.prices}>
                             <div className={styles.lineTotal}>
-                              {formatSiteMoney(line.lineTotal)}
+                              {line.discount > 0 && (
+                                <s
+                                  style={{
+                                    opacity: 0.55,
+                                    fontWeight: 400,
+                                    marginRight: 6,
+                                  }}
+                                >
+                                  {formatSiteMoney(line.lineTotal)}
+                                </s>
+                              )}
+                              {formatSiteMoney(line.lineTotal - line.discount)}
                             </div>
                             {line.quantity > 1 && (
                               <div className={styles.muted}>
@@ -724,7 +735,7 @@ const SiteCart = ({
                     )}
                   </span>
                 </div>
-                {renderPromoCode()}
+                {look.isPromoCodeShown && renderPromoCode()}
                 {renderDiscount()}
                 {shippingNote && (
                   <div className={styles.note}>{shippingNote}</div>

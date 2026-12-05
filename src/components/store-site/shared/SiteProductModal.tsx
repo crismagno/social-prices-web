@@ -20,6 +20,7 @@ import { cssUrl, formatSiteMoney } from "./site-format";
 import styles from "./SiteProductModal.module.css";
 import SiteThemeVars from "./SiteThemeVars";
 import { addLabel } from "./useSiteContent";
+import { SiteProductPrice } from "./SiteDiscounts";
 import useSiteT from "./useSiteT";
 import RichTextView from "../../common/RichText/RichTextView";
 
@@ -282,7 +283,7 @@ const SiteProductModal = ({
                   <div className={styles.priceRow}>
                     {isPriceShown && (
                       <span className={styles.price} data-site-text="price">
-                        {formatSiteMoney(shown.price)}
+                        <SiteProductPrice product={shown} />
                       </span>
                     )}
                     {!shown.isAvailable && (

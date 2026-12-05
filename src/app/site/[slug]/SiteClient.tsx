@@ -22,6 +22,7 @@ import { useRouter } from "next/navigation";
 
 import ScrollProgress from "../../../components/store-site/shared/ScrollProgress";
 import SiteCart from "../../../components/store-site/shared/SiteCart";
+import { SiteDiscountsContext } from "../../../components/store-site/shared/SiteDiscounts";
 import SiteProductModal from "../../../components/store-site/shared/SiteProductModal";
 import SiteChatWidget from "../../../components/store-site/shared/SiteChatWidget";
 import SitePageTop from "../../../components/store-site/shared/SitePageTop";
@@ -41,6 +42,7 @@ import {
   PRODUCT_PAGE_SLUG,
   siteCheckoutOf,
 } from "../../../shared/business/store-sites/store-site-checkout";
+import { IPriceRule } from "../../../shared/business/price-rules/price-rules.interface";
 import StoreSitesEnum from "../../../shared/business/store-sites/store-sites.enum";
 import {
   IPublicSiteProduct,
@@ -52,6 +54,9 @@ import {
   siteSearchTextsOf,
 } from "../../../components/store-site/shared/site-search";
 import { siteBlocksOf } from "../../../shared/business/store-sites/store-site-blocks";
+
+// One list for every render with no discounts: the context does not change.
+const NO_DISCOUNTS: IPriceRule[] = [];
 
 interface Props {
   data: IPublicStoreSite;
@@ -196,103 +201,105 @@ const SiteClient = ({
   };
 
   return (
-    <SiteFonts fonts={site.fonts} textStyles={site.textStyles}>
-      <div
-        className={`${base.salesWrap} ${sells ? "" : base.salesOff} ${
-          view.isTitleShown ? "" : base.productsTitleOff
-        } ${images.className} ${showsBackdrop ? base.backdropOn : ""}`}
-        style={images.style}
-      >
-        {showsBackdrop && (
-          <SiteBackdrop backdrop={backdrop} color={site.theme.background} />
-        )}
-        {!isOwnPage && <ScrollProgress color={site.theme.primary} />}
-        {pageProduct ? (
-          <SiteThemeVars theme={site.theme} className={pageStyles.page}>
-            <SitePageTop
+    <SiteDiscountsContext.Provider value={data.discounts ?? NO_DISCOUNTS}>
+      <SiteFonts fonts={site.fonts} textStyles={site.textStyles}>
+        <div
+          className={`${base.salesWrap} ${sells ? "" : base.salesOff} ${
+            view.isTitleShown ? "" : base.productsTitleOff
+          } ${images.className} ${showsBackdrop ? base.backdropOn : ""}`}
+          style={images.style}
+        >
+          {showsBackdrop && (
+            <SiteBackdrop backdrop={backdrop} color={site.theme.background} />
+          )}
+          {!isOwnPage && <ScrollProgress color={site.theme.primary} />}
+          {pageProduct ? (
+            <SiteThemeVars theme={site.theme} className={pageStyles.page}>
+              <SitePageTop
+                homeUrl={homeUrl}
+                brandName={brandName}
+                backUrl={productsUrl}
+                backLabel={t("storeSite.cart.keepShopping")}
+                cart={sells ? cart : null}
+              />
+              <SiteProductModal
+                variant="page"
+                product={pageProduct}
+                theme={site.theme}
+                catalog={site.catalog}
+                cart={cart}
+                onClose={() => router.push(productsUrl)}
+              />
+            </SiteThemeVars>
+          ) : isCartPage ? (
+            <SiteCart
+              variant="page"
+              slug={site.slug}
+              theme={site.theme}
+              products={products}
+              cart={cart}
+              checkout={site.checkout}
+              onProductOpen={openProduct}
               homeUrl={homeUrl}
               brandName={brandName}
-              backUrl={productsUrl}
-              backLabel={t("storeSite.cart.keepShopping")}
-              cart={sells ? cart : null}
             />
-            <SiteProductModal
-              variant="page"
-              product={pageProduct}
-              theme={site.theme}
-              catalog={site.catalog}
-              cart={cart}
-              onClose={() => router.push(productsUrl)}
-            />
-          </SiteThemeVars>
-        ) : isCartPage ? (
-          <SiteCart
-            variant="page"
-            slug={site.slug}
+          ) : (
+            // What a search of the site (header, section, canvas) looks through.
+            <SiteSearchContext.Provider
+              value={{
+                slug: site.slug,
+                products,
+                pages: sitePagesOf(site.pages),
+                blocks: siteBlocksOf(site.blocks),
+                texts: siteSearchTextsOf({
+                  ...site,
+                  pages: sitePagesOf(site.pages),
+                }),
+                isPreview: false,
+                onProductOpen: view.isDetailsOpened ? openProduct : undefined,
+              }}
+            >
+              <Component
+                site={showsBackdrop ? withBackdropEntrance(site, page) : site}
+                store={store}
+                products={products}
+                mode="live"
+                cart={cart}
+                page={page}
+                onProductOpen={view.isDetailsOpened ? openProduct : undefined}
+              />
+            </SiteSearchContext.Provider>
+          )}
+          <SiteProductModal
+            product={
+              products.find(
+                (product: IPublicSiteProduct) => product._id === openProductId,
+              ) ?? null
+            }
             theme={site.theme}
-            products={products}
+            catalog={site.catalog}
             cart={cart}
-            checkout={site.checkout}
-            onProductOpen={openProduct}
-            homeUrl={homeUrl}
+            onClose={() => setOpenProductId(null)}
+          />
+          <SiteChatWidget
+            slug={site.slug}
+            chat={site.chat}
+            theme={site.theme}
             brandName={brandName}
           />
-        ) : (
-          // What a search of the site (header, section, canvas) looks through.
-          <SiteSearchContext.Provider
-            value={{
-              slug: site.slug,
-              products,
-              pages: sitePagesOf(site.pages),
-              blocks: siteBlocksOf(site.blocks),
-              texts: siteSearchTextsOf({
-                ...site,
-                pages: sitePagesOf(site.pages),
-              }),
-              isPreview: false,
-              onProductOpen: view.isDetailsOpened ? openProduct : undefined,
-            }}
-          >
-            <Component
-              site={showsBackdrop ? withBackdropEntrance(site, page) : site}
-              store={store}
+          {!isCartPage && !isCartAPage && (
+            <SiteCart
+              slug={site.slug}
+              theme={site.theme}
               products={products}
-              mode="live"
               cart={cart}
-              page={page}
-              onProductOpen={view.isDetailsOpened ? openProduct : undefined}
+              checkout={site.checkout}
+              onProductOpen={openProduct}
             />
-          </SiteSearchContext.Provider>
-        )}
-        <SiteProductModal
-          product={
-            products.find(
-              (product: IPublicSiteProduct) => product._id === openProductId,
-            ) ?? null
-          }
-          theme={site.theme}
-          catalog={site.catalog}
-          cart={cart}
-          onClose={() => setOpenProductId(null)}
-        />
-        <SiteChatWidget
-          slug={site.slug}
-          chat={site.chat}
-          theme={site.theme}
-          brandName={brandName}
-        />
-        {!isCartPage && !isCartAPage && (
-          <SiteCart
-            slug={site.slug}
-            theme={site.theme}
-            products={products}
-            cart={cart}
-            checkout={site.checkout}
-            onProductOpen={openProduct}
-          />
-        )}
-      </div>
-    </SiteFonts>
+          )}
+        </div>
+      </SiteFonts>
+    </SiteDiscountsContext.Provider>
   );
 };
 

@@ -34,6 +34,7 @@ import {
   repeatForMarquee,
 } from "../../shared/useSiteContent";
 import useSiteCatalog, { ISiteCatalog } from "../../shared/useSiteCatalog";
+import { SiteProductPrice } from "../../shared/SiteDiscounts";
 import useSiteT from "../../shared/useSiteT";
 import { readyPageHref } from "../../../../shared/business/store-sites/store-site-pages";
 import {
@@ -285,8 +286,9 @@ const Mare = ({
                       )}
                       <span className={styles.price} data-site-text="price">
                         {product.isAvailable
-                          ? catalog.view.isPriceShown &&
-                            formatSiteMoney(product.price)
+                          ? catalog.view.isPriceShown && (
+                              <SiteProductPrice product={product} />
+                            )
                           : t("storeSite.public.unavailable")}
                       </span>
                       {catalog.view.isYearsShown && (

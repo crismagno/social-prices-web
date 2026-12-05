@@ -2558,7 +2558,9 @@
         "volume": "Volume",
         "weight": "Peso"
       },
-      "years": "Anos"
+      "years": "Anos",
+      "discountQuantity": "Leve {count} ou mais: {value} de desconto em cada",
+      "discountCombo": "Comprando junto: {value} de desconto"
     },
     "public": {
       "noProducts": "Os produtos aparecem aqui em breve.",
@@ -3113,6 +3115,7 @@
             "isYearsShown": "Mostrar os anos",
             "isProductOpened": "Abrir os detalhes ao clicar no produto",
             "isShippingNoteShown": "Mostrar o aviso de frete",
+            "isPromoCodeShown": "Aceitar código promocional",
             "shippingNote": "Texto do aviso de frete",
             "buttonLabel": "Texto do botão para continuar",
             "mode": "Ao clicar no carrinho",

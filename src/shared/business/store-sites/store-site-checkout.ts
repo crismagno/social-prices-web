@@ -27,6 +27,8 @@ export interface IStoreSiteCartLook {
   /** A click on a product shows it in full. */
   isProductOpened: boolean;
   isShippingNoteShown: boolean;
+  /** Whether the cart takes a promo code; off, the site accepts none. */
+  isPromoCodeShown: boolean;
   /** Its own words about shipping; null keeps the default ones. */
   shippingNote: string | null;
   /** Its own words on the button to go on; null keeps the default ones. */
@@ -86,6 +88,7 @@ export const cartLookOf = (
   isYearsShown: look?.isYearsShown !== false,
   isProductOpened: look?.isProductOpened !== false,
   isShippingNoteShown: look?.isShippingNoteShown !== false,
+  isPromoCodeShown: look?.isPromoCodeShown !== false,
   shippingNote: textOf(look?.shippingNote, CART_SHIPPING_NOTE_MAX),
   buttonLabel: textOf(look?.buttonLabel, CART_BUTTON_LABEL_MAX),
 });
