@@ -262,6 +262,8 @@ const SiteHeader = ({ site, store, cart, page }: Props) => {
       data-site-header={position}
       data-style={style}
       data-fixed={isFixed || undefined}
+      // Its own height takes the place of the bar's padding: see the styles.
+      data-height={height ? "" : undefined}
       data-clean={transparency > 0 || undefined}
       data-scrolled={isScrolled || undefined}
       data-shadow={shadow === null ? undefined : ""}

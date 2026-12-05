@@ -53,6 +53,16 @@
   transition: background-color 0.2s ease;
 }
 
+/*
+ * With a height of its own the bar is exactly that tall: the padding above and
+ * below gives way, or a height under the usual one would change nothing.
+ * Down a side the bar has a width instead, and keeps its padding.
+ */
+.header[data-height][data-site-header="TOP"] .inner,
+.header[data-height][data-site-header="BOTTOM"] .inner {
+  padding-block: 0;
+}
+
 .brand {
   display: flex;
   align-items: center;
