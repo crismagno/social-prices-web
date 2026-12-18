@@ -1,62 +1,35 @@
 "use client";
 
 import IUser from "../../../shared/business/users/user.interface";
-import ServiceMethodsBase from "../ServiceMethods.base";
+import ServiceMethodsBase from "../service-methods.base";
 import RecoverPasswordDto from "./dto/recoverPassword.dto";
 import UpdateEmailDto from "./dto/updateEmail.dto";
 import UpdateUserDto from "./dto/updateUser.dto";
 import UpdateUserAddressesDto from "./dto/updateUserAddresses.dto";
 import UpdateUserPhoneNumbersDto from "./dto/updateUserPhoneNumbers.dto";
+import UpdateUserSettingsDto from "./dto/updateUserSettings.dto";
 import UsersServiceEnum from "./users-service.enum";
 
 export default class UsersServiceMethods extends ServiceMethodsBase {
-  public async getUser(): Promise<IUser> {
-    const response = await this._fetchAxios.get<IUser>(
-      `${this._socialPricesApiV1}${UsersServiceEnum.Methods.GET_USER}`,
-      {
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: this.formatAuthorizationWithToken(),
-        },
-      }
-    );
-
-    return response.data;
-  }
-
-  public async getUserByToken(token: string): Promise<IUser> {
-    const response = await this._fetchAxios.get<IUser>(
-      `${this._socialPricesApiV1}${UsersServiceEnum.Methods.GET_USER_BY_TOKEN}`,
-      {
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: this.formatAuthorization(token),
-        },
-      }
-    );
-
-    return response.data;
-  }
-
   public async sendRecoverPasswordCode(email: string): Promise<IUser> {
     const response = await this._fetchAxios.get<IUser>(
       `${
         this._socialPricesApiV1
       }${UsersServiceEnum.Methods.SEND_RECOVER_PASSWORD_CODE.replace(
         ":email",
-        email
-      )}`
+        email,
+      )}`,
     );
 
     return response.data;
   }
 
   public async recoverPassword(
-    recoverPasswordDto: RecoverPasswordDto
+    recoverPasswordDto: RecoverPasswordDto,
   ): Promise<IUser> {
     const response = await this._fetchAxios.post<IUser>(
       `${this._socialPricesApiV1}${UsersServiceEnum.Methods.RECOVER_PASSWORD}`,
-      recoverPasswordDto
+      recoverPasswordDto,
     );
 
     return response.data;
@@ -71,14 +44,14 @@ export default class UsersServiceMethods extends ServiceMethodsBase {
           "Content-Type": "application/json",
           Authorization: this.formatAuthorizationWithToken(),
         },
-      }
+      },
     );
 
     return response.data;
   }
 
   public async updateUserPhoneNumbers(
-    updateUserPhoneNumbersDto: UpdateUserPhoneNumbersDto
+    updateUserPhoneNumbersDto: UpdateUserPhoneNumbersDto,
   ): Promise<IUser> {
     const response = await this._fetchAxios.post<IUser>(
       `${this._socialPricesApiV1}${UsersServiceEnum.Methods.UPDATE_USER_PHONE_NUMBERS}`,
@@ -88,14 +61,31 @@ export default class UsersServiceMethods extends ServiceMethodsBase {
           "Content-Type": "application/json",
           Authorization: this.formatAuthorizationWithToken(),
         },
-      }
+      },
+    );
+
+    return response.data;
+  }
+
+  public async updateUserSettings(
+    updateUserSettingsDto: UpdateUserSettingsDto,
+  ): Promise<IUser> {
+    const response = await this._fetchAxios.post<IUser>(
+      `${this._socialPricesApiV1}${UsersServiceEnum.Methods.UPDATE_USER_SETTINGS}`,
+      updateUserSettingsDto,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: this.formatAuthorizationWithToken(),
+        },
+      },
     );
 
     return response.data;
   }
 
   public async updateUserAddresses(
-    updateUserAddressesDto: UpdateUserAddressesDto
+    updateUserAddressesDto: UpdateUserAddressesDto,
   ): Promise<IUser> {
     const response = await this._fetchAxios.post<IUser>(
       `${this._socialPricesApiV1}${UsersServiceEnum.Methods.UPDATE_USER_ADDRESSES}`,
@@ -105,7 +95,7 @@ export default class UsersServiceMethods extends ServiceMethodsBase {
           "Content-Type": "application/json",
           Authorization: this.formatAuthorizationWithToken(),
         },
-      }
+      },
     );
 
     return response.data;
@@ -120,7 +110,7 @@ export default class UsersServiceMethods extends ServiceMethodsBase {
           "Content-Type": "multipart/form-data",
           Authorization: this.formatAuthorizationWithToken(),
         },
-      }
+      },
     );
 
     return response.data;
@@ -134,7 +124,7 @@ export default class UsersServiceMethods extends ServiceMethodsBase {
           "Content-Type": "application/json",
           Authorization: this.formatAuthorizationWithToken(),
         },
-      }
+      },
     );
 
     return response.data;
@@ -147,7 +137,7 @@ export default class UsersServiceMethods extends ServiceMethodsBase {
         headers: {
           Authorization: this.formatAuthorizationWithToken(),
         },
-      }
+      },
     );
 
     return response.data;
@@ -159,14 +149,14 @@ export default class UsersServiceMethods extends ServiceMethodsBase {
         this._socialPricesApiV1
       }${UsersServiceEnum.Methods.SEND_UPDATE_EMAIL_CODE.replace(
         ":email",
-        email
+        email,
       )}`,
       {
         headers: {
           "Content-Type": "application/json",
           Authorization: this.formatAuthorizationWithToken(),
         },
-      }
+      },
     );
 
     return response.data;
@@ -181,9 +171,22 @@ export default class UsersServiceMethods extends ServiceMethodsBase {
           "Content-Type": "application/json",
           Authorization: this.formatAuthorizationWithToken(),
         },
-      }
+      },
     );
 
     return response.data;
+  }
+
+  public async removeAccount(reason: string | null): Promise<void> {
+    await this._fetchAxios.delete(
+      `${this._socialPricesApiV1}${UsersServiceEnum.Methods.REMOVE_ACCOUNT}`,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: this.formatAuthorizationWithToken(),
+        },
+        data: { reason },
+      },
+    );
   }
 }

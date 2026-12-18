@@ -1,24 +1,37 @@
 "use client";
 
-import { useState } from "react";
+import { useState } from 'react';
 
-import { Button, message } from "antd";
-import { SubmitHandler, useForm } from "react-hook-form";
-import { z } from "zod";
+import {
+  App,
+  Button,
+} from 'antd';
+import {
+  SubmitHandler,
+  useForm,
+} from 'react-hook-form';
+import { z } from 'zod';
 
-import { SaveOutlined } from "@ant-design/icons";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { SaveOutlined } from '@ant-design/icons';
+import { zodResolver } from '@hookform/resolvers/zod';
 
-import handleClientError from "../../../../../components/common/handleClientError/handleClientError";
+import handleClientError
+  from '../../../../../components/common/HandleClientError/HandleClientError';
 import {
   generateNewPhoneNumber,
   phoneNumberFormSchema,
   PhoneNumbers,
-} from "../../../../../components/common/PhoneNumbers/PhoneNumbers";
-import useAuthData from "../../../../../data/context/auth/useAuthData";
-import { serviceMethodsInstance } from "../../../../../services/social-prices-api/ServiceMethods";
-import { IPhoneNumber } from "../../../../../shared/business/interfaces/phone-number";
-import IUser from "../../../../../shared/business/users/user.interface";
+} from '../../../../../components/common/PhoneNumbers/PhoneNumbers';
+import useAuthData from '../../../../../data/context/auth/useAuthData';
+import useLanguageData
+  from '../../../../../data/context/language/useLanguageData';
+import {
+  serviceMethodsInstance,
+} from '../../../../../services/social-prices-api/service-methods';
+import {
+  IPhoneNumber,
+} from '../../../../../shared/business/shared/phone/phone-number.interface';
+import IUser from '../../../../../shared/business/users/user.interface';
 
 const formSchema = z.object({
   phoneNumbers: z.array(phoneNumberFormSchema),
@@ -31,7 +44,9 @@ interface Props {
 }
 
 const ProfilePhonesEdit: React.FC<Props> = ({ className = "" }) => {
+  const { message } = App.useApp();
   const { user, updateUserSession } = useAuthData();
+  const { t } = useLanguageData()!;
 
   const defaultValues: TFormSchema = {
     phoneNumbers: user?.phoneNumbers?.length
@@ -43,7 +58,6 @@ const ProfilePhonesEdit: React.FC<Props> = ({ className = "" }) => {
   };
 
   const {
-    register,
     handleSubmit,
     watch,
     control,
@@ -53,11 +67,11 @@ const ProfilePhonesEdit: React.FC<Props> = ({ className = "" }) => {
     resolver: zodResolver(formSchema),
   });
 
-  const [isSubmitting, setIsSUbmitting] = useState<boolean>(false);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
   const onSubmit: SubmitHandler<TFormSchema> = async (data) => {
     try {
-      setIsSUbmitting(true);
+      setIsSubmitting(true);
 
       const response: IUser =
         await serviceMethodsInstance.usersServiceMethods.updateUserPhoneNumbers(
@@ -66,13 +80,13 @@ const ProfilePhonesEdit: React.FC<Props> = ({ className = "" }) => {
           }
         );
 
-      message.success("Your Phone numbers information was updated!");
+      message.success(t("profile.phoneNumbersInfoUpdated"));
 
       updateUserSession(response);
     } catch (error) {
       handleClientError(error);
     } finally {
-      setIsSUbmitting(false);
+      setIsSubmitting(false);
     }
   };
 
@@ -81,7 +95,6 @@ const ProfilePhonesEdit: React.FC<Props> = ({ className = "" }) => {
       <PhoneNumbers
         control={control}
         errors={errors}
-        register={register}
         watch={watch}
         containerExtraHeader={
           <Button
@@ -90,7 +103,7 @@ const ProfilePhonesEdit: React.FC<Props> = ({ className = "" }) => {
             onClick={handleSubmit(onSubmit)}
             icon={<SaveOutlined />}
           >
-            Save Phones
+            {t("profile.savePhones")}
           </Button>
         }
       />

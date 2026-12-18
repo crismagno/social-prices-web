@@ -1,27 +1,50 @@
 "use client";
 
-import IUser from "../../../shared/business/users/user.interface";
-import ServiceMethodsBase from "../ServiceMethods.base";
+import AuthEnum from "../../../shared/business/auth/auth.enum";
+import {
+  IAuthLogin,
+  IAuthUserEmployee,
+} from "../../../shared/business/auth/auth.types";
+import { ISearchEmployee } from "../../../shared/business/employees/employees.types";
+import ServiceMethodsBase from "../service-methods.base";
 import AuthServiceEnum from "./auth-service.enum";
 import CreateUserDto from "./dto/createUser.dto";
 
 export default class AuthServiceMethods extends ServiceMethodsBase {
-  public async signIn(email: string, password: string): Promise<IUser> {
-    const response = await this._fetchAxios.post<IUser>(
+  public async signIn(
+    emailOrUsername: string,
+    password: string,
+  ): Promise<IAuthLogin> {
+    const response = await this._fetchAxios.post<IAuthLogin>(
       `${this._socialPricesApiV1}${AuthServiceEnum.Methods.SIGN_IN}`,
       {
-        email,
+        emailOrUsername,
         password,
-      }
+      },
     );
 
     return response.data;
   }
 
-  public async signUp(createUserDto: CreateUserDto): Promise<IUser> {
-    const response = await this._fetchAxios.post<IUser>(
+  public async searchEmployees(
+    emailOrUsername: string,
+  ): Promise<ISearchEmployee[]> {
+    const response = await this._fetchAxios.get<ISearchEmployee[]>(
+      `${
+        this._socialPricesApiV1
+      }${AuthServiceEnum.Methods.SEARCH_EMPLOYEES.replace(
+        ":emailOrUsername",
+        emailOrUsername,
+      )}`,
+    );
+
+    return response.data;
+  }
+
+  public async signUp(createUserDto: CreateUserDto): Promise<IAuthLogin> {
+    const response = await this._fetchAxios.post<IAuthLogin>(
       `${this._socialPricesApiV1}${AuthServiceEnum.Methods.SIGN_UP}`,
-      createUserDto
+      createUserDto,
     );
 
     return response.data;
@@ -36,7 +59,42 @@ export default class AuthServiceMethods extends ServiceMethodsBase {
             "Content-Type": "application/json",
             Authorization: this.formatAuthorization(token),
           },
-        }
+        },
+      );
+
+      return response.data;
+    } catch (error: any) {
+      if (
+        error?.response?.data?.error?.error ===
+          AuthEnum.AuthErrors.UNAUTHORIZED ||
+        error?.response?.status === AuthEnum.Status.Unauthorized ||
+        error?.response?.statusText === AuthEnum.StatusText
+      ) {
+        return false;
+      }
+
+      throw error;
+    }
+  }
+
+  public async validateSignInCode(
+    token: string,
+    codeValue: string,
+  ): Promise<boolean> {
+    try {
+      const response = await this._fetchAxios.get<boolean>(
+        `${
+          this._socialPricesApiV1
+        }${AuthServiceEnum.Methods.VALIDATE_SIGN_IN_CODE.replace(
+          ":codeValue",
+          codeValue,
+        )}`,
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: this.formatAuthorization(token),
+          },
+        },
       );
 
       return response.data;
@@ -45,29 +103,72 @@ export default class AuthServiceMethods extends ServiceMethodsBase {
     }
   }
 
-  public async validateSignInCode(
+  public async signInEmployee(
+    username: string,
+    password: string,
+  ): Promise<IAuthLogin> {
+    const response = await this._fetchAxios.post<IAuthLogin>(
+      `${this._socialPricesApiV1}${AuthServiceEnum.Methods.SIGN_IN_EMPLOYEE}`,
+      {
+        username,
+        password,
+      },
+    );
+
+    return response.data;
+  }
+
+  public async validateSignInEmployeeCode(
     token: string,
-    codeValue: string
+    codeValue: string,
   ): Promise<boolean> {
     try {
       const response = await this._fetchAxios.get<boolean>(
         `${
           this._socialPricesApiV1
-        }${AuthServiceEnum.Methods.VALIDATE_SIGN_IN_CODE.replace(
+        }${AuthServiceEnum.Methods.VALIDATE_SIGN_IN_EMPLOYEE_CODE.replace(
           ":codeValue",
-          codeValue
+          codeValue,
         )}`,
         {
           headers: {
             "Content-Type": "application/json",
             Authorization: this.formatAuthorization(token),
           },
-        }
+        },
       );
 
       return response.data;
     } catch (error: any) {
       return false;
     }
+  }
+
+  public async getAuthUserEmployee(): Promise<IAuthUserEmployee> {
+    const response = await this._fetchAxios.get<IAuthUserEmployee>(
+      `${this._socialPricesApiV1}${AuthServiceEnum.Methods.GET_AUTH_USER_EMPLOYEE}`,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: this.formatAuthorizationWithToken(),
+        },
+      },
+    );
+
+    return response.data;
+  }
+
+  public async getAuthLoginByToken(authToken: string): Promise<IAuthLogin> {
+    const response = await this._fetchAxios.get<IAuthLogin>(
+      `${this._socialPricesApiV1}${AuthServiceEnum.Methods.GET_AUTH_LOGIN_BY_TOKEN}`,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: this.formatAuthorization(authToken),
+        },
+      },
+    );
+
+    return response.data;
   }
 }

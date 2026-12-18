@@ -3,12 +3,14 @@ import "./styles.scss";
 import React, { useEffect, useState } from "react";
 
 import { Modal, Upload } from "antd";
+import ImageEditUpload from "../ImageEditor/ImageEditUpload";
 import type { RcFile, UploadProps } from "antd/es/upload";
 import type { UploadFile } from "antd/es/upload/interface";
 
 import { PlusOutlined } from "@ant-design/icons";
 
-import { getBase64 } from "../../../shared/utils/images/helper";
+import useLanguageData from "../../../data/context/language/useLanguageData";
+import { getBase64 } from "../../../shared/utils/images/images-helper";
 
 interface Props {
   isVisible: boolean;
@@ -18,6 +20,7 @@ interface Props {
 }
 
 const ImageModal: React.FC<Props> = ({ isVisible, onCancel, onOk, url }) => {
+  const { t } = useLanguageData();
   const getDefaultFile = (): UploadFile => {
     return {
       uid: "12345",
@@ -34,7 +37,7 @@ const ImageModal: React.FC<Props> = ({ isVisible, onCancel, onOk, url }) => {
   const [previewTitle, setPreviewTitle] = useState<string>("");
 
   const [fileList, setFileList] = useState<UploadFile[]>(
-    url ? [getDefaultFile()] : []
+    url ? [getDefaultFile()] : [],
   );
 
   useEffect(() => {
@@ -49,7 +52,7 @@ const ImageModal: React.FC<Props> = ({ isVisible, onCancel, onOk, url }) => {
     setPreviewImage(file.url || (file.preview as string));
     setPreviewOpen(true);
     setPreviewTitle(
-      file.name || file.url!.substring(file.url!.lastIndexOf("/") + 1)
+      file.name || file.url!.substring(file.url!.lastIndexOf("/") + 1),
     );
   };
 
@@ -60,7 +63,7 @@ const ImageModal: React.FC<Props> = ({ isVisible, onCancel, onOk, url }) => {
   const uploadButton = (
     <div>
       <PlusOutlined />
-      <div style={{ marginTop: 8 }}>Upload</div>
+      <div style={{ marginTop: 8 }}>{t("common.upload")}</div>
     </div>
   );
 
@@ -73,20 +76,22 @@ const ImageModal: React.FC<Props> = ({ isVisible, onCancel, onOk, url }) => {
         onCancel();
       }}
       onOk={(e) => onOk(e, fileList)}
-      destroyOnClose
+      destroyOnHidden
     >
       <div className="content-edit-modal">
-        <Upload
-          action="https://run.mocky.io/v3/435e224c-44fb-4773-9faf-380c5e6a2188"
-          listType="picture-circle"
-          fileList={fileList}
-          onPreview={handlePreview}
-          onChange={handleChange}
-          className="avatar-uploader"
-          style={{ width: 100 }}
-        >
-          {fileList.length === 1 ? null : uploadButton}
-        </Upload>
+        <ImageEditUpload isRound>
+          <Upload
+            action="https://run.mocky.io/v3/435e224c-44fb-4773-9faf-380c5e6a2188"
+            listType="picture-circle"
+            fileList={fileList}
+            onPreview={handlePreview}
+            onChange={handleChange}
+            className="avatar-uploader"
+            style={{ width: 200 }}
+          >
+            {fileList.length === 1 ? null : uploadButton}
+          </Upload>
+        </ImageEditUpload>
       </div>
 
       <Modal

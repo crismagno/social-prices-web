@@ -6,9 +6,9 @@ namespace StoresEnum {
   }
 
   export const StatusLabel = {
-    [Status.ACTIVE]: "Active",
-    [Status.INACTIVE]: "Inactive",
-    [Status.STOPPED]: "Stopped",
+    [Status.ACTIVE]: "stores.statusActive",
+    [Status.INACTIVE]: "stores.statusInactive",
+    [Status.STOPPED]: "stores.statusStopped",
   };
 
   export const StatusColor = {
@@ -24,31 +24,17 @@ namespace StoresEnum {
   };
 
   export enum Type {
-    MOBILE = "MOBILE",
-    HOME = "HOME",
-    BUSINESS = "BUSINESS",
+    ONLINE = "ONLINE",
+    PHYSICAL = "PHYSICAL",
+    HYBRID = "HYBRID",
     OTHER = "OTHER",
   }
 
   export const TypeLabels = {
-    [Type.MOBILE]: "Mobile",
-    [Type.HOME]: "Home",
-    [Type.BUSINESS]: "Business",
-    [Type.OTHER]: "Other",
-  };
-
-  export enum PhoneNumberMessenger {
-    WHATSAPP = "WHATSAPP",
-    TELEGRAM = "TELEGRAM",
-    MESSENGER = "MESSENGER",
-    OTHER = "OTHER",
-  }
-
-  export const PhoneNumberMessengerLabels = {
-    [PhoneNumberMessenger.WHATSAPP]: "Whatsapp",
-    [PhoneNumberMessenger.TELEGRAM]: "Telegram",
-    [PhoneNumberMessenger.MESSENGER]: "Messenger",
-    [PhoneNumberMessenger.OTHER]: "Other",
+    [Type.ONLINE]: "stores.typeOnline",
+    [Type.PHYSICAL]: "stores.typePhysical",
+    [Type.HYBRID]: "stores.typeHybrid",
+    [Type.OTHER]: "stores.typeOther",
   };
 }
 

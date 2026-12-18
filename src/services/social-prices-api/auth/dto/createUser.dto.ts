@@ -1,7 +1,5 @@
-import {
-  IPhoneNumber,
-} from '../../../../shared/business/interfaces/phone-number';
-import UsersEnum from '../../../../shared/business/users/users.enum';
+import { IPhoneNumber } from "../../../../shared/business/shared/phone/phone-number.interface";
+import UsersEnum from "../../../../shared/business/users/users.enum";
 
 export default class CreateUserDto {
   email: string = "";

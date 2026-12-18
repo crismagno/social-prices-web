@@ -1,21 +1,35 @@
-import { Select, Tooltip } from "antd";
-import { useFieldArray } from "react-hook-form";
-import { z } from "zod";
+import {
+  Select,
+  Tooltip,
+} from 'antd';
+import { useFieldArray } from 'react-hook-form';
+import { z } from 'zod';
 
-import { IPhoneNumber } from "../../../shared/business/interfaces/phone-number";
-import StoresEnum from "../../../shared/business/stores/stores.enum";
-import { createPhoneNumberName } from "../../../shared/utils/string-extensions/string-extensions";
-import { SelectCustomAntd } from "../../custom/antd/SelectCustomAntd/SelectCustomAntd";
-import ButtonCommon from "../ButtonCommon/ButtonCommon";
-import Collapse from "../Collapse/Collapse";
-import ContainerTitle from "../ContainerTitle/ContainerTitle";
-import FormInput from "../FormInput/FormInput";
-import { IconPlus, IconTrash } from "../icons/icons";
+import useLanguageData from '../../../data/context/language/useLanguageData';
+import PhoneNumberEnum
+  from '../../../shared/business/shared/phone/phone-number.enum';
+import {
+  IPhoneNumber,
+} from '../../../shared/business/shared/phone/phone-number.interface';
+import { createPhoneNumberName } from '../../../shared/utils/strings/string';
+import {
+  InputCustomAntd,
+} from '../../custom/antd/InputCustomAntd/InputCustomAntd';
+import {
+  SelectCustomAntd,
+} from '../../custom/antd/SelectCustomAntd/SelectCustomAntd';
+import ButtonCommon from '../ButtonCommon/ButtonCommon';
+import Collapse from '../Collapse/Collapse';
+import ContainerTitle from '../ContainerTitle/ContainerTitle';
+import {
+  IconPlus,
+  IconTrash,
+} from '../icons/icons';
 
 export const phoneNumberFormSchema = z.object({
   uid: z.string(),
   type: z.string().nonempty("Phone type is required"),
-  number: z.string().nonempty("Phone number is required"),
+  number: z.string().trim().nonempty("Phone number is required"),
   isCollapsed: z.boolean().optional(),
   messengers: z.array(z.string()),
 });
@@ -25,7 +39,7 @@ export type TPhoneNumberFormSchema = z.infer<typeof phoneNumberFormSchema>;
 export const generateNewPhoneNumber = (
   isCollapsed: boolean = true
 ): TPhoneNumberFormSchema => ({
-  type: StoresEnum.Type.OTHER,
+  type: PhoneNumberEnum.Type.OTHER,
   number: "",
   isCollapsed,
   uid: Date.now().toString(),
@@ -35,7 +49,6 @@ export const generateNewPhoneNumber = (
 interface Props {
   control: any;
   watch: any;
-  register: any;
   errors: any;
   containerExtraHeader?: any;
 }
@@ -43,10 +56,11 @@ interface Props {
 export const PhoneNumbers: React.FC<Props> = ({
   control,
   errors,
-  register,
   watch,
   containerExtraHeader,
 }) => {
+  const { t } = useLanguageData()!;
+
   const {
     append: appendPhone,
     fields: fieldsPhones,
@@ -70,9 +84,9 @@ export const PhoneNumbers: React.FC<Props> = ({
     <ContainerTitle
       title={
         <div className="flex items-center">
-          <label className="mr-4">Phones</label>
+          <label className="mr-4">{t("profile.phoneNumbers")}</label>
 
-          <Tooltip title="Add a new phone number">
+          <Tooltip title={t("phoneNumber.addNewPhoneNumber")}>
             <ButtonCommon
               onClick={(e) => {
                 e.preventDefault();
@@ -96,17 +110,21 @@ export const PhoneNumbers: React.FC<Props> = ({
           );
 
           const phoneNumberName: string = createPhoneNumberName(
-            phoneNUmber as IPhoneNumber
+            phoneNUmber as IPhoneNumber,
+            t
           );
 
           return (
             <Collapse
               key={index}
               collapsed={formPhoneNumber.isCollapsed}
-              title={phoneNumberName.trim() || `Phone Number (${index + 1})`}
+              title={
+                phoneNumberName.trim() ||
+                `${t("phoneNumber.phoneNumber")} (${index + 1})`
+              }
               className="relative mt-5"
               extraHeader={
-                <Tooltip title="Remove phone number">
+                <Tooltip title={t("phoneNumber.removePhoneNumber")}>
                   <ButtonCommon
                     onClick={(e) => {
                       e.preventDefault();
@@ -124,25 +142,31 @@ export const PhoneNumbers: React.FC<Props> = ({
                 <div className="flex flex-col justify-start w-1/2">
                   <SelectCustomAntd<IPhoneNumber>
                     controller={{ control, name: `phoneNumbers.${index}.type` }}
-                    label="Type"
+                    label={t("phoneNumber.type")}
                     errorMessage={errors?.phoneNumbers?.[index]?.type?.message}
                   >
-                    {Object.keys(StoresEnum.Type).map((phoneType: string) => (
-                      <Select.Option key={phoneType} value={phoneType}>
-                        {StoresEnum.TypeLabels[phoneType as StoresEnum.Type]}
-                      </Select.Option>
-                    ))}
+                    {Object.keys(PhoneNumberEnum.Type).map(
+                      (phoneType: string) => (
+                        <Select.Option key={phoneType} value={phoneType}>
+                          {
+                            t(PhoneNumberEnum.TypeLabels[
+                              phoneType as PhoneNumberEnum.Type
+                            ])
+                          }
+                        </Select.Option>
+                      )
+                    )}
                   </SelectCustomAntd>
                 </div>
 
                 <div className="flex flex-col justify-start w-1/2">
-                  <FormInput
-                    label="Phone Number"
-                    placeholder={"Enter phone number"}
-                    defaultValue={formPhoneNumber.number}
-                    register={register}
-                    registerName={`phoneNumbers.${index}.number`}
-                    registerOptions={{ required: true }}
+                  <InputCustomAntd
+                    controller={{
+                      control,
+                      name: `phoneNumbers.${index}.number`,
+                    }}
+                    label={t("phoneNumber.phoneNumber")}
+                    placeholder={t("placeholders.enterPhone")}
                     errorMessage={
                       errors?.phoneNumbers?.[index]?.number?.message
                     }
@@ -156,23 +180,23 @@ export const PhoneNumbers: React.FC<Props> = ({
                       control,
                       name: `phoneNumbers.${index}.messengers`,
                     }}
-                    label="Messengers"
+                    label={t("phoneNumber.messengers")}
                     errorMessage={
                       errors?.phoneNumbers?.[index]?.messengers?.message
                     }
-                    placeholder={"Select messengers"}
+                    placeholder={t("phoneNumber.selectMessengers")}
                     mode="multiple"
                   >
-                    {Object.keys(StoresEnum.PhoneNumberMessenger).map(
+                    {Object.keys(PhoneNumberEnum.PhoneNumberMessenger).map(
                       (phoneMessenger: string) => (
                         <Select.Option
                           key={phoneMessenger}
                           value={phoneMessenger}
                         >
                           {
-                            StoresEnum.PhoneNumberMessengerLabels[
-                              phoneMessenger as StoresEnum.PhoneNumberMessenger
-                            ]
+                            t(PhoneNumberEnum.PhoneNumberMessengerLabels[
+                              phoneMessenger as PhoneNumberEnum.PhoneNumberMessenger
+                            ])
                           }
                         </Select.Option>
                       )

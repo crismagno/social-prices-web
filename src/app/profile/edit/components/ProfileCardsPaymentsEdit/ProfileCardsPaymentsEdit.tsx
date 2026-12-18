@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { message, Tooltip } from "antd";
+import { App, Tooltip } from "antd";
 import { SubmitHandler, useFieldArray, useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -15,17 +15,18 @@ import FormInput from "../../../../../components/common/FormInput/FormInput";
 import FormSelect, {
   FormSelectOption,
 } from "../../../../../components/common/FormSelect/FormSelect";
-import handleClientError from "../../../../../components/common/handleClientError/handleClientError";
+import handleClientError from "../../../../../components/common/HandleClientError/HandleClientError";
 import {
   IconPlus,
   IconTrash,
 } from "../../../../../components/common/icons/icons";
 import useAuthData from "../../../../../data/context/auth/useAuthData";
-import { serviceMethodsInstance } from "../../../../../services/social-prices-api/ServiceMethods";
-import { IPhoneNumber } from "../../../../../shared/business/interfaces/phone-number";
+import useLanguageData from "../../../../../data/context/language/useLanguageData";
+import { serviceMethodsInstance } from "../../../../../services/social-prices-api/service-methods";
+import PhoneNumberEnum from "../../../../../shared/business/shared/phone/phone-number.enum";
+import { IPhoneNumber } from "../../../../../shared/business/shared/phone/phone-number.interface";
 import IUser from "../../../../../shared/business/users/user.interface";
-import UsersEnum from "../../../../../shared/business/users/users.enum";
-import { createPhoneNumberName } from "../../../../../shared/utils/string-extensions/string-extensions";
+import { createPhoneNumberName } from "../../../../../shared/utils/strings/string";
 
 const phoneNumberFormSchema = z.object({
   uid: z.string(),
@@ -50,13 +51,15 @@ const generateNewPhoneNumber = (
   isCollapsed: boolean = true
 ): TPhoneNumberFormSchema => ({
   number: "",
-  type: UsersEnum.Type.OTHER,
+  type: PhoneNumberEnum.Type.OTHER,
   isCollapsed,
   uid: Date.now().toString(),
 });
 
 const ProfileCardsPaymentsEdit: React.FC<Props> = ({ className = "" }) => {
+  const { message } = App.useApp();
   const { user, updateUserSession } = useAuthData();
+  const { t } = useLanguageData()!;
 
   const defaultValues: TFormSchema = {
     phoneNumbers: user?.phoneNumbers?.length
@@ -83,11 +86,11 @@ const ProfileCardsPaymentsEdit: React.FC<Props> = ({ className = "" }) => {
     name: "phoneNumbers",
   });
 
-  const [isSubmitting, setIsSUbmitting] = useState<boolean>(false);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
   const onSubmit: SubmitHandler<TFormSchema> = async (data) => {
     try {
-      setIsSUbmitting(true);
+      setIsSubmitting(true);
 
       const response: IUser =
         await serviceMethodsInstance.usersServiceMethods.updateUserPhoneNumbers(
@@ -102,7 +105,7 @@ const ProfileCardsPaymentsEdit: React.FC<Props> = ({ className = "" }) => {
     } catch (error) {
       handleClientError(error);
     } finally {
-      setIsSUbmitting(false);
+      setIsSubmitting(false);
     }
   };
 
@@ -161,7 +164,8 @@ const ProfileCardsPaymentsEdit: React.FC<Props> = ({ className = "" }) => {
             );
 
             const phoneNumberName: string = createPhoneNumberName(
-              phoneNUmber as IPhoneNumber
+              phoneNUmber as IPhoneNumber,
+              t
             );
 
             return (
@@ -198,11 +202,17 @@ const ProfileCardsPaymentsEdit: React.FC<Props> = ({ className = "" }) => {
                         errors?.phoneNumbers?.[index]?.type?.message
                       }
                     >
-                      {Object.keys(UsersEnum.Type).map((phoneType: string) => (
-                        <FormSelectOption key={phoneType} value={phoneType}>
-                          {UsersEnum.TypeLabels[phoneType as UsersEnum.Type]}
-                        </FormSelectOption>
-                      ))}
+                      {Object.keys(PhoneNumberEnum.Type).map(
+                        (phoneType: string) => (
+                          <FormSelectOption key={phoneType} value={phoneType}>
+                            {
+                              t(PhoneNumberEnum.TypeLabels[
+                                phoneType as PhoneNumberEnum.Type
+                              ])
+                            }
+                          </FormSelectOption>
+                        )
+                      )}
                     </FormSelect>
                   </div>
 

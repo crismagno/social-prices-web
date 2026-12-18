@@ -1,30 +1,67 @@
-import { useEffect, useState } from "react";
+import {
+  useEffect,
+  useState,
+} from 'react';
 
-import { Button, Col, Drawer, message, Row, Select } from "antd";
-import { SubmitHandler, useForm } from "react-hook-form";
-import { z } from "zod";
+import {
+  App,
+  Button,
+  Col,
+  Drawer,
+  Row,
+  Select,
+} from 'antd';
+import {
+  SubmitHandler,
+  useForm,
+} from 'react-hook-form';
+import { z } from 'zod';
 
-import { zodResolver } from "@hookform/resolvers/zod";
+import { zodResolver } from '@hookform/resolvers/zod';
 
-import FormInput from "../../../../components/common/FormInput/FormInput";
-import FormTextarea from "../../../../components/common/FormTextarea/FormTextarea";
-import handleClientError from "../../../../components/common/handleClientError/handleClientError";
-import HrCustom from "../../../../components/common/HrCustom/HrCustom";
-import LoadingFull from "../../../../components/common/LoadingFull/LoadingFull";
-import { SelectCustomAntd } from "../../../../components/custom/antd/SelectCustomAntd/SelectCustomAntd";
-import useAuthData from "../../../../data/context/auth/useAuthData";
-import CreateCategoryDto from "../../../../services/social-prices-api/categories/dto/createCategory.dto";
-import UpdateCategoryDto from "../../../../services/social-prices-api/categories/dto/updateCategory.dto";
-import { serviceMethodsInstance } from "../../../../services/social-prices-api/ServiceMethods";
-import CategoriesEnum from "../../../../shared/business/categories/categories.enum";
-import { ICategory } from "../../../../shared/business/categories/categories.interface";
-import { parseToUpperAndUnderline } from "../../../../shared/utils/string-extensions/string-extensions";
-import { useFindCategoryById } from "../../useFindCategoryById";
+import handleClientError
+  from '../../../../components/common/HandleClientError/HandleClientError';
+import HrCustom from '../../../../components/common/HrCustom/HrCustom';
+import LoadingFull from '../../../../components/common/LoadingFull/LoadingFull';
+import {
+  ColorPickerCustomAntd,
+} from '../../../../components/custom/antd/ColorPickerCustomAntd/ColorPickerCustomAntd';
+import {
+  InputCustomAntd,
+} from '../../../../components/custom/antd/InputCustomAntd/InputCustomAntd';
+import {
+  SelectCustomAntd,
+} from '../../../../components/custom/antd/SelectCustomAntd/SelectCustomAntd';
+import {
+  TextareaCustomAntd,
+} from '../../../../components/custom/antd/TextareaCustomAntd/TextareaCustomAntd';
+import useAuthData from '../../../../data/context/auth/useAuthData';
+import useLanguageData from '../../../../data/context/language/useLanguageData';
+import CreateCategoryDto
+  from '../../../../services/social-prices-api/categories/dto/createCategory.dto';
+import UpdateCategoryDto
+  from '../../../../services/social-prices-api/categories/dto/updateCategory.dto';
+import {
+  serviceMethodsInstance,
+} from '../../../../services/social-prices-api/service-methods';
+import CategoriesEnum
+  from '../../../../shared/business/categories/categories.enum';
+import {
+  ICategory,
+} from '../../../../shared/business/categories/categories.interface';
+import {
+  parseColorPickerToHexString,
+} from '../../../../shared/utils/antd/color-picker/color-picker';
+import {
+  parseToUpperAndUnderline,
+} from '../../../../shared/utils/strings/string';
+import { useFindCategoryById } from '../../useFindCategoryById';
 
 const formSchema = z.object({
-  name: z.string().nonempty("Name is required"),
+  name: z.string().trim().nonempty("Name is required"),
   type: z.string().nonempty("Type is required"),
-  description: z.string().nullable(),
+  description: z.string().trim().nullable(),
+  color: z.any().nullable(),
 });
 
 type TFormSchema = z.infer<typeof formSchema>;
@@ -42,7 +79,9 @@ export const CategoryDetailDrawer: React.FC<Props> = ({
   onOk,
   categoryId,
 }) => {
+  const { message } = App.useApp();
   const { user } = useAuthData();
+  const { t } = useLanguageData()!;
 
   const { isLoading, category } = useFindCategoryById(categoryId);
 
@@ -50,10 +89,9 @@ export const CategoryDetailDrawer: React.FC<Props> = ({
 
   const [formValues, setFormValues] = useState<TFormSchema>();
 
-  const [isSubmitting, setIsSUbmitting] = useState<boolean>(false);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
   const {
-    register,
     handleSubmit,
     formState: { errors },
     control,
@@ -67,6 +105,7 @@ export const CategoryDetailDrawer: React.FC<Props> = ({
       name: category?.name ?? "",
       type: category?.type ?? CategoriesEnum.Type.PRODUCT,
       description: category?.description ?? null,
+      color: category?.color ?? null,
     };
 
     setFormValues(values);
@@ -90,7 +129,7 @@ export const CategoryDetailDrawer: React.FC<Props> = ({
 
   const handleCreate = async (data: TFormSchema) => {
     try {
-      setIsSUbmitting(true);
+      setIsSubmitting(true);
 
       const createCategoryDto: CreateCategoryDto = {
         code: parseToUpperAndUnderline(data.name),
@@ -98,6 +137,7 @@ export const CategoryDetailDrawer: React.FC<Props> = ({
         ownerUserId: user!._id,
         type: data.type as CategoriesEnum.Type,
         description: data.description,
+        color: parseColorPickerToHexString(data.color),
       };
 
       const newCategory: ICategory =
@@ -105,19 +145,19 @@ export const CategoryDetailDrawer: React.FC<Props> = ({
           createCategoryDto
         );
 
-      message.success("Your category has been created successfully!");
+      message.success(t("categories.categoryCreatedSuccessfully"));
 
       onOk(newCategory);
     } catch (error) {
       handleClientError(error);
     } finally {
-      setIsSUbmitting(false);
+      setIsSubmitting(false);
     }
   };
 
   const handleUpdate = async (data: TFormSchema) => {
     try {
-      setIsSUbmitting(true);
+      setIsSubmitting(true);
 
       const updateCategoryDto: UpdateCategoryDto = {
         code: parseToUpperAndUnderline(data.name),
@@ -126,6 +166,7 @@ export const CategoryDetailDrawer: React.FC<Props> = ({
         type: data.type as CategoriesEnum.Type,
         categoryId: categoryId!,
         description: data.description,
+        color: parseColorPickerToHexString(data.color),
       };
 
       const categoryUpdated: ICategory =
@@ -133,13 +174,13 @@ export const CategoryDetailDrawer: React.FC<Props> = ({
           updateCategoryDto
         );
 
-      message.success("Your category has been updated successfully!");
+      message.success(t("categories.categoryUpdatedSuccessfully"));
 
       onOk(categoryUpdated);
     } catch (error) {
       handleClientError(error);
     } finally {
-      setIsSUbmitting(false);
+      setIsSubmitting(false);
     }
   };
 
@@ -148,6 +189,7 @@ export const CategoryDetailDrawer: React.FC<Props> = ({
       name: "",
       type: CategoriesEnum.Type.PRODUCT,
       description: null,
+      color: null,
     });
 
     onClose();
@@ -155,20 +197,21 @@ export const CategoryDetailDrawer: React.FC<Props> = ({
 
   return (
     <Drawer
-      title={categoryId ? `Update Category: ${category?.name}` : "New Category"}
+      title={
+        categoryId
+          ? `${t("categories.editCategory")}: ${category?.name}`
+          : t("categories.newCategory")
+      }
       onClose={handleClose}
       open={isOpen}
     >
       <form onSubmit={handleSubmit(onSubmit)}>
         <Row gutter={[16, 16]} className="mt-10">
           <Col xs={24}>
-            <FormInput
-              label="Name"
-              placeholder={"Enter name"}
-              defaultValue={category?.name}
-              register={register}
-              registerName="name"
-              registerOptions={{ required: true }}
+            <InputCustomAntd
+              controller={{ control, name: "name" }}
+              label={t("common.name")}
+              placeholder={t("placeholders.enterName")}
               errorMessage={errors.name?.message}
               maxLength={200}
             />
@@ -177,25 +220,35 @@ export const CategoryDetailDrawer: React.FC<Props> = ({
           <Col xs={24}>
             <SelectCustomAntd<ICategory>
               controller={{ control, name: "type" }}
-              label="Stores"
+              label={t("categories.type")}
               errorMessage={errors.type?.message}
             >
               {Object.keys(CategoriesEnum.Type).map((type: string) => (
                 <Select.Option key={type} value={type}>
-                  {CategoriesEnum.TypeLabels[type as CategoriesEnum.Type]}
+                  {t(CategoriesEnum.TypeLabels[type as CategoriesEnum.Type])}
                 </Select.Option>
               ))}
             </SelectCustomAntd>
           </Col>
 
           <Col xs={24}>
-            <FormTextarea
-              label="Description"
-              placeholder={"Enter description"}
-              defaultValue={category?.description}
-              register={register}
-              registerName="description"
+            <TextareaCustomAntd
+              controller={{ control, name: "description" }}
+              label={t("common.description")}
+              placeholder={t("placeholders.enterDescription")}
               rows={2}
+            />
+          </Col>
+
+          <Col xs={24}>
+            <ColorPickerCustomAntd
+              controller={{ control, name: "color" }}
+              label={t("categories.color")}
+              defaultValue="#1677ff"
+              showText
+              allowClear
+              size="large"
+              style={{ width: 120 }}
             />
           </Col>
         </Row>
@@ -209,7 +262,7 @@ export const CategoryDetailDrawer: React.FC<Props> = ({
             onClick={handleClose}
             disabled={isSubmitting}
           >
-            Cancel
+            {t("common.cancel")}
           </Button>
 
           <Button
@@ -218,7 +271,7 @@ export const CategoryDetailDrawer: React.FC<Props> = ({
             loading={isSubmitting}
             disabled={isSubmitting}
           >
-            {isEditMode ? "Save" : "Create"}
+            {isEditMode ? t("common.save") : t("common.create")}
           </Button>
         </div>
       </form>

@@ -1,17 +1,17 @@
 import { useCallback, useEffect, useState } from "react";
 
-import handleClientError from "../../components/common/handleClientError/handleClientError";
-import { serviceMethodsInstance } from "../../services/social-prices-api/ServiceMethods";
+import handleClientError from "../../components/common/HandleClientError/HandleClientError";
+import { serviceMethodsInstance } from "../../services/social-prices-api/service-methods";
 import { ICategory } from "../../shared/business/categories/categories.interface";
 
 export const useFindCategoryById = (
   categoryId?: string
 ): {
   isLoading: boolean;
-  category?: ICategory;
+  category: ICategory | null;
   fetchFindCategoryById: () => Promise<void>;
 } => {
-  const [category, setCategory] = useState<ICategory | undefined>();
+  const [category, setCategory] = useState<ICategory | null>(null);
 
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
@@ -20,7 +20,7 @@ export const useFindCategoryById = (
       setIsLoading(true);
 
       if (categoryId) {
-        const response: ICategory =
+        const response: ICategory | null =
           await serviceMethodsInstance.categoriesServiceMethods.findById(
             categoryId
           );

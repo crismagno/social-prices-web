@@ -1,25 +1,55 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import {
-  Badge,
+  Alert,
+  App,
   Button,
   Card,
   Col,
-  Descriptions,
   Divider,
-  Image,
+  Drawer,
+  Modal,
   Row,
   Select,
+  Space,
   Tooltip,
+  UploadFile,
 } from "antd";
-import { filter, find, includes, map, reduce } from "lodash";
+import { RcFile } from "antd/es/upload";
+import {
+  filter,
+  find,
+  flatMap,
+  includes,
+  isArray,
+  map,
+  reduce,
+  some,
+} from "lodash";
 import moment from "moment";
+import { AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
+import {
+  ReadonlyURLSearchParams,
+  useRouter,
+  useSearchParams,
+} from "next/navigation";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { z } from "zod";
 
-import { QuestionCircleTwoTone } from "@ant-design/icons";
+import {
+  CarOutlined,
+  CheckCircleOutlined,
+  CheckSquareOutlined,
+  EnterOutlined,
+  EnvironmentOutlined,
+  EyeOutlined,
+  QuestionCircleTwoTone,
+  ShoppingCartOutlined,
+  TableOutlined,
+  UserOutlined,
+} from "@ant-design/icons";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import {
@@ -30,54 +60,88 @@ import {
   states,
   TAddressFormSchema,
 } from "../../../components/common/Addresses/Addresses";
-import handleClientError from "../../../components/common/handleClientError/handleClientError";
+import { DeliveryAddressMapButton } from "../../../components/common/DeliveryAddressMapButton/DeliveryAddressMapButton";
+import handleClientError from "../../../components/common/HandleClientError/HandleClientError";
+import { ImageOrDefault } from "../../../components/common/ImageOrDefault/ImageOrDefault";
+import { LabelBadgeCustomAntd } from "../../../components/common/LabelBadgeCustomAntd/LabelBadgeCustomAntd";
 import Loading from "../../../components/common/Loading/Loading";
 import LoadingFull from "../../../components/common/LoadingFull/LoadingFull";
+import { StoreNameStatus } from "../../../components/common/StoreNameStatus/StoreNameStatus";
+import { TagCategoryCustomAntd } from "../../../components/common/TagCategoryCustomAntd/TagCategoryCustomAntd";
+import { TagTagCustomAntd } from "../../../components/common/TagTagCustomAntd/TagTagCustomAntd";
 import { CheckboxCustomAntd } from "../../../components/custom/antd/CheckboxCustomAntd/CheckboxCustomAntd";
 import { InputCustomAntd } from "../../../components/custom/antd/InputCustomAntd/InputCustomAntd";
 import { SelectCustomAntd } from "../../../components/custom/antd/SelectCustomAntd/SelectCustomAntd";
 import { TextareaCustomAntd } from "../../../components/custom/antd/TextareaCustomAntd/TextareaCustomAntd";
 import Layout from "../../../components/template/Layout/Layout";
 import useAuthData from "../../../data/context/auth/useAuthData";
+import useLanguageData from "../../../data/context/language/useLanguageData";
 import CreateSaleDto, {
   SalePaymentDto,
   SaleStoreDto,
+  SaleStoreProductDto,
 } from "../../../services/social-prices-api/sales/dto/createSale.dto";
-import { serviceMethodsInstance } from "../../../services/social-prices-api/ServiceMethods";
+import UpdateSaleDto from "../../../services/social-prices-api/sales/dto/updateSale.dto";
+import UpdateSaleFilesDto from "../../../services/social-prices-api/sales/dto/updateSaleFiles.dto";
+import { serviceMethodsInstance } from "../../../services/social-prices-api/service-methods";
+import CategoriesEnum from "../../../shared/business/categories/categories.enum";
+import { ICategory } from "../../../shared/business/categories/categories.interface";
 import { ICustomer } from "../../../shared/business/customers/customer.interface";
-import AddressEnum from "../../../shared/business/enums/address.enum";
-import PhoneNumberEnum from "../../../shared/business/enums/phone-number.enum";
-import { IAddress } from "../../../shared/business/interfaces/address.interface";
-import { ISale } from "../../../shared/business/sales/sale.interface";
+import { IProductItem } from "../../../shared/business/product-items/product-items.interface";
+import { IProduct } from "../../../shared/business/products/products.interface";
+import {
+  ISale,
+  ISaleStore,
+  ISaleStoreProduct,
+} from "../../../shared/business/sales/sale.interface";
 import SalesEnum from "../../../shared/business/sales/sales.enum";
-import { CreateAddressDto } from "../../../shared/business/shared/dtos/CreateAddress.dto";
+import AddressEnum from "../../../shared/business/shared/address/address.enum";
+import { IAddress } from "../../../shared/business/shared/address/address.interface";
+import { CreateAddressDto } from "../../../shared/business/shared/address/CreateAddress.dto";
+import PersonEnum from "../../../shared/business/shared/person/person.enum";
+import PhoneNumberEnum from "../../../shared/business/shared/phone/phone-number.enum";
 import { IStore } from "../../../shared/business/stores/stores.interface";
-import UsersEnum from "../../../shared/business/users/users.enum";
+import TagsEnum from "../../../shared/business/tags/tags.enum";
+import { ITag } from "../../../shared/business/tags/tags.interface";
+import Urls from "../../../shared/common/routes-app/routes-app";
+import { sortArray } from "../../../shared/utils/array/array-functions";
 import DatesEnum from "../../../shared/utils/dates/dates.enum";
-import { defaultAvatarImage } from "../../../shared/utils/images/files-names";
-import { getImageUrl } from "../../../shared/utils/images/url-images";
 import {
   ICityMockData,
   ICountryMockData,
   IStateMockData,
 } from "../../../shared/utils/mock-data/interfaces";
 import {
-  createAddressName,
-  formatToMoneyDecimal,
-} from "../../../shared/utils/string-extensions/string-extensions";
+  getPercentageByValue,
+  getValueByPercentage,
+} from "../../../shared/utils/numbers/numbers";
+import { createAddressName } from "../../../shared/utils/strings/string";
+import { useFindCategoriesByType } from "../../categories/useFindCategoriesByType";
+import InviteCustomerButton from "../../customers/[customerId]/InviteCustomerButton";
 import { useFindStoresByUser } from "../../stores/useFindStoresByUser";
+import { useFindTagsByType } from "../../tags/useFindTagsByType";
+import { SaleExtraInfo } from "../components/SaleExtraInfo/SaleExtraInfo";
+import SalesTable from "../components/SalesTable/SalesTable";
+import { useFindSaleById } from "../useFindSaleById";
 import {
   AddProductsTable,
   IStoreProductToAddOnSale,
 } from "./components/AddProductsTable/AddProductsTable";
+import { AddSaleFiles } from "./components/AddSaleFiles/AddSaleFiles";
 import {
   generateNewSalePayment,
   salePaymentFormSchema,
   SalePayments,
   TSalePaymentFormSchema,
 } from "./components/SalePayments/SalePayments";
+import { SaleSummaryByCreate } from "./components/SaleSummaryByCreate/SaleSummaryByCreate";
+import { useDefaultSaleCustomer } from "../useDefaultSaleCustomer";
 import { SelectCustomer } from "./components/SelectCustomer/SelectCustomer";
 import { SelectedProductsList } from "./components/SelectedProductsList/SelectedProductsList";
+import {
+  ISuggestedSaleDiscount,
+  useSuggestedSaleDiscount,
+} from "./useSuggestedSaleDiscount";
 
 export interface ISaleStoresProductsTotals {
   subtotal: number;
@@ -86,25 +150,32 @@ export interface ISaleStoresProductsTotals {
 
 const customerFormSchema = z.object({
   customerId: z.string().nullable(),
-  name: z.string().nonempty("Customer name is required"),
-  email: z.string().nonempty("Customer email is required"),
+  name: z.string().trim().nonempty(),
+  email: z.string().trim(),
   address: addressFormSchema,
-  phoneNumber: z.string().nullable(),
-  about: z.string().nullable(),
+  phoneNumber: z.string().trim().nullable(),
+  about: z.string().trim().nullable(),
   birthDate: z.string().nullable(),
   gender: z.string().nullable(),
+  idNumber: z.string().trim(),
+  cpf: z.string().trim(),
+  cnpj: z.string().trim(),
 });
 
 export type TCustomerFormSchema = z.infer<typeof customerFormSchema>;
 
 const saleStoreProductFormSchema = z.object({
   productId: z.string(),
-  barCode: z.string(),
+  barcode: z.string(),
   name: z.string(),
   note: z.string().nullable(),
   quantity: z.number(),
   price: z.number(),
   fileUrl: z.string().nullable(),
+  isValid: z.boolean(),
+  isCompleted: z.boolean(),
+  sku: z.string().nullable(),
+  productItemId: z.string(),
 });
 
 export type TSaleStoreProductFormSchema = z.infer<
@@ -128,17 +199,26 @@ export type TShowValueNoteFormSchema = z.infer<typeof showValueNoteFormSchema>;
 
 const formSchema = z.object({
   customer: customerFormSchema,
-  deliveryType: z.string(),
+  deliveryType: z.string().nonempty(),
+  trackingNumber: z.string().max(300).nullable(),
   selectedStoreIds: z.array(z.string()),
   saleStores: z.array(saleStoreFormSchema),
+  promoCode: z.string().nullable(),
   discount: showValueNoteFormSchema,
   tax: showValueNoteFormSchema,
   shipping: showValueNoteFormSchema,
   payments: z.array(salePaymentFormSchema),
-  note: z.string().nullable(),
-  status: z.string(),
+  note: z.string().trim().nullable(),
+  status: z.string().nonempty(),
   isCreateQuote: z.boolean(),
-  paymentStatus: z.string(),
+  paymentStatus: z.string().nonempty(),
+  tagsIds: z.array(z.string()),
+  categoriesIds: z.array(z.string()),
+  deliveryAt: z.string().nullable(),
+  createdDate: z.string().nullable(),
+  numberManual: z.string().nullable(),
+  noteToCustomer: z.string().nullable(),
+  isSendCustomerNotifications: z.boolean(),
 });
 
 export type TFormSchema = z.infer<typeof formSchema>;
@@ -149,22 +229,162 @@ const generateShowAmountNote = (): TShowValueNoteFormSchema => ({
   amount: 0,
 });
 
-export default function CreateSalePage() {
-  const { user } = useAuthData();
+const generateFormSchemaDefault = (): TFormSchema => {
+  const showValueNote: TShowValueNoteFormSchema = generateShowAmountNote();
 
-  const [formValues, setFormValues] = useState<TFormSchema>();
+  return {
+    customer: {
+      about: null,
+      idNumber: "",
+      cpf: "",
+      cnpj: "",
+      address: generateNewAddress(),
+      birthDate: null,
+      customerId: null,
+      email: "",
+      gender: PersonEnum.Gender.MALE,
+      name: "",
+      phoneNumber: null,
+    },
+    deliveryType: SalesEnum.DeliveryType.DELIVERY,
+    trackingNumber: null,
+    selectedStoreIds: [],
+    saleStores: [],
+    promoCode: null,
+    discount: showValueNote,
+    shipping: showValueNote,
+    tax: showValueNote,
+    payments: [generateNewSalePayment()],
+    note: null,
+    status: SalesEnum.Status.STARTED,
+    isCreateQuote: false,
+    isSendCustomerNotifications: false,
+    paymentStatus: SalesEnum.PaymentStatus.PENDING,
+    tagsIds: [],
+    categoriesIds: [],
+    deliveryAt: null,
+    createdDate: null,
+    numberManual: null,
+    noteToCustomer: null,
+  };
+};
+
+export default function CreateSalePage() {
+  const { modal } = App.useApp();
+
+  const { user, employee } = useAuthData();
+
+  const { t } = useLanguageData();
+
+  const validatedCustomerSchema = useMemo(
+    () =>
+      z.object({
+        customerId: z.string().nullable(),
+        name: z.string().trim().nonempty(t("errors.customerNameRequired")),
+        // Optional: some customers have no email.
+        email: z.string().trim(),
+        address: addressFormSchema,
+        phoneNumber: z.string().trim().nullable(),
+        about: z.string().trim().nullable(),
+        birthDate: z.string().nullable(),
+        gender: z.string().nullable(),
+        idNumber: z.string().trim(),
+        cpf: z.string().trim(),
+        cnpj: z.string().trim(),
+      }),
+    [t],
+  );
+
+  const validatedFormSchema = useMemo(
+    () =>
+      z.object({
+        customer: validatedCustomerSchema,
+        deliveryType: z.string().nonempty(t("errors.deliveryTypeRequired")),
+        trackingNumber: z.string().max(300).nullable(),
+        selectedStoreIds: z.array(z.string()),
+        saleStores: z.array(saleStoreFormSchema),
+        discount: showValueNoteFormSchema,
+        tax: showValueNoteFormSchema,
+        shipping: showValueNoteFormSchema,
+        payments: z.array(salePaymentFormSchema),
+        note: z.string().trim().nullable(),
+        status: z.string().nonempty(t("errors.statusRequired")),
+        isCreateQuote: z.boolean(),
+        paymentStatus: z.string().nonempty(t("errors.paymentStatusRequired")),
+        tagsIds: z.array(z.string()),
+        categoriesIds: z.array(z.string()),
+        deliveryAt: z.string().nullable(),
+        createdDate: z.string().nullable(),
+        numberManual: z.string().nullable(),
+        noteToCustomer: z.string().nullable(),
+        isSendCustomerNotifications: z.boolean(),
+      }),
+    [validatedCustomerSchema, t],
+  );
+
+  const router: AppRouterInstance = useRouter();
+
+  const searchParams: ReadonlyURLSearchParams = useSearchParams();
+
+  const [saleIdByParam, setSaleIdByParam] = useState<string | null>(
+    searchParams.get("said"),
+  );
+
+  useEffect(() => {
+    setSaleIdByParam(searchParams.get("said"));
+  }, [searchParams]);
+
+  const customerIdByParam: string | null = searchParams.get("cid");
+
+  const storeIdByParam: string | null = searchParams.get("sid");
+
+  const productIdByParam: string | null = searchParams.get("pid");
+
+  const productItemIdByParam: string | null = searchParams.get("piid");
+
+  const { sale: saleById, isLoading: isLoadingSaleById } =
+    useFindSaleById(saleIdByParam);
 
   const { stores, isLoading: isLoadingStores } = useFindStoresByUser();
 
+  const { tags, isLoading: isLoadingTags } = useFindTagsByType(
+    TagsEnum.Type.SALE,
+  );
+
+  const { categories, isLoading: isLoadingCategories } =
+    useFindCategoriesByType(CategoriesEnum.Type.SALE);
+
+  const isEditMode: boolean = !!saleIdByParam && !!saleById;
+
+  const { customer: defaultSaleCustomer } = useDefaultSaleCustomer(
+    !saleIdByParam && !customerIdByParam,
+  );
+
+  const [formValues, setFormValues] = useState<TFormSchema>(
+    generateFormSchemaDefault(),
+  );
+
   const [selectedCustomer, setSelectedCustomer] = useState<ICustomer | null>(
-    null
+    null,
   );
 
   const [selectedAddressUid, setSelectedAddressUid] = useState<string | null>(
-    null
+    null,
   );
 
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+
+  const [isOpenSaleSuccessfullyModal, setIsOpenSaleSuccessfullyModal] =
+    useState<boolean>(false);
+
+  const [isOpenSaleSummaryModal, setIsOpenSaleSummaryModal] =
+    useState<boolean>(false);
+
+  const [isOpenSalesTable, setIsOpenSalesTable] = useState<boolean>(false);
+
+  const [sale, setSale] = useState<ISale | null>(null);
+
+  const [fileList, setFileList] = useState<UploadFile[]>([]);
 
   const {
     handleSubmit,
@@ -174,57 +394,14 @@ export default function CreateSalePage() {
     watch,
   } = useForm<TFormSchema>({
     values: formValues,
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(validatedFormSchema),
   });
-
-  useEffect(() => {
-    const showValueNote: TShowValueNoteFormSchema = generateShowAmountNote();
-
-    setFormValues({
-      ...formValues,
-      customer: {
-        about: null,
-        address: generateNewAddress(),
-        birthDate: null,
-        customerId: null,
-        email: "",
-        gender: UsersEnum.Gender.MALE,
-        name: "",
-        phoneNumber: null,
-      },
-      deliveryType: SalesEnum.DeliveryType.DELIVERY,
-      selectedStoreIds: [],
-      saleStores: [],
-      discount: showValueNote,
-      shipping: showValueNote,
-      tax: showValueNote,
-      payments: [generateNewSalePayment()],
-      note: null,
-      status: SalesEnum.Status.STARTED,
-      isCreateQuote: false,
-      paymentStatus: SalesEnum.PaymentStatus.PENDING,
-    });
-  }, []);
-
-  if (isLoadingStores) {
-    return <LoadingFull />;
-  }
-
-  // Variables Part
-
-  let saleStores: TSaleStoreFormSchema[] = watch("saleStores");
-
-  let deliveryType: string = watch("deliveryType");
-
-  let payments: TSalePaymentFormSchema[] = watch("payments");
-
-  // Handle Events Part
 
   const handleSelectCustomer = (customer: ICustomer | null) => {
     let firstAddress: IAddress | undefined = find(
       customer?.addresses,
       (customerAddress: IAddress) =>
-        includes(customerAddress.types, AddressEnum.Type.SHIPPING)
+        includes(customerAddress.types, AddressEnum.Type.SHIPPING),
     );
 
     firstAddress = firstAddress ?? customer?.addresses?.[0];
@@ -249,6 +426,9 @@ export default function CreateSalePage() {
     setValue("customer", {
       customerId: customer?._id ?? null,
       about: null,
+      idNumber: customer?.idNumber ?? "",
+      cpf: customer?.cpf ?? "",
+      cnpj: customer?.cnpj ?? "",
       address,
       birthDate: customer?.birthDate
         ? moment(customer?.birthDate)
@@ -256,15 +436,334 @@ export default function CreateSalePage() {
             .format(DatesEnum.Format.YYYYMMDD_DASHED)
         : null,
       email: customer?.email ?? "",
-      gender: customer?.gender ?? UsersEnum.Gender.MALE,
+      gender: customer?.gender ?? PersonEnum.Gender.MALE,
       name: customer?.name ?? "",
       phoneNumber: customer?.phoneNumbers?.[0]?.number ?? null,
     });
+
+    setValue("customer.address.types", address.types);
 
     setSelectedCustomer(customer);
 
     setSelectedAddressUid(firstAddress?.uid ?? null);
   };
+
+  useEffect(() => {
+    const showValueNote: TShowValueNoteFormSchema = generateShowAmountNote();
+
+    if (saleById) {
+      const componentWillMountBySaleId = async () => {
+        const customerId: string | null =
+          saleById.stores?.[0].customerId ?? null;
+
+        const customerBySale: ICustomer | null = customerId
+          ? await serviceMethodsInstance.customersServiceMethods.findById(
+              customerId,
+            )
+          : null;
+
+        setSelectedCustomer(customerBySale);
+
+        const saleByIdStoreIds: string[] = map(saleById?.stores, "storeId");
+
+        const saleByIdProductIds: string[] = flatMap(
+          saleById.stores,
+          (saleByIdStore: ISaleStore) =>
+            map(saleByIdStore.products, "productId"),
+        );
+
+        const saleByIdProductItemIds: string[] = flatMap(
+          saleById.stores,
+          (saleByIdStore: ISaleStore) =>
+            map(saleByIdStore.products, "productItemId"),
+        );
+
+        const products: IProduct[] =
+          await serviceMethodsInstance.productsServiceMethods.findByIds(
+            saleByIdProductIds,
+          );
+
+        const productItems: IProductItem[] =
+          await serviceMethodsInstance.productItemsServiceMethods.findByIds(
+            saleByIdProductItemIds,
+          );
+
+        const saleByIdSaleStores = map(
+          saleById?.stores,
+          (store: ISaleStore): TSaleStoreFormSchema => ({
+            storeId: store.storeId,
+            products: map(
+              store.products,
+              (
+                storeProduct: ISaleStoreProduct,
+              ): TSaleStoreProductFormSchema => {
+                const productItemId =
+                  storeProduct.productItem?._id ?? storeProduct.productItemId;
+
+                const productItem: IProductItem | undefined = find(
+                  productItems,
+                  {
+                    _id: productItemId,
+                  },
+                );
+
+                const product: IProduct | undefined = find(products, {
+                  _id: storeProduct.productId,
+                });
+
+                const name = productItem?.name ?? product?.name ?? "";
+                const fileUrl =
+                  productItem?.mainUrl ?? product?.mainUrl ?? null;
+
+                return {
+                  barcode: storeProduct.barcode,
+                  fileUrl,
+                  name,
+                  note: storeProduct.note,
+                  price: storeProduct.price,
+                  productId: storeProduct.productId,
+                  quantity: storeProduct.quantity,
+                  isCompleted: storeProduct.isCompleted,
+                  isValid: storeProduct.isValid,
+                  sku: storeProduct.sku,
+                  productItemId,
+                };
+              },
+            ),
+          }),
+        );
+
+        setFormValues({
+          customer: {
+            about: null,
+            idNumber: saleById?.buyer?.idNumber ?? "",
+            cpf: saleById?.buyer?.cpf ?? "",
+            cnpj: saleById?.buyer?.cnpj ?? "",
+            address: saleById?.buyer?.address
+              ? {
+                  address1: saleById.buyer.address.address1,
+                  address2: saleById.buyer.address.address2,
+                  city: saleById.buyer.address.city,
+                  countryCode: saleById.buyer.address.country.code,
+                  description: saleById.buyer.address.description,
+                  district: saleById.buyer.address.district,
+                  isCollapsed: false,
+                  isValid: saleById.buyer.address.isValid,
+                  stateCode: saleById.buyer.address.state!.code,
+                  types: saleById.buyer.address.types,
+                  uid: saleById.buyer.address.uid,
+                  zip: saleById.buyer.address.zip,
+                }
+              : generateNewAddress(),
+            birthDate: saleById?.buyer?.birthDate
+              ? moment(saleById.buyer.birthDate)
+                  .utc()
+                  .format(DatesEnum.Format.YYYYMMDD_DASHED)
+              : null,
+            customerId,
+            email: saleById?.buyer?.email ?? "",
+            gender: saleById?.buyer?.gender ?? PersonEnum.Gender.MALE,
+            name: saleById?.buyer?.name ?? "",
+            phoneNumber: saleById?.buyer?.phoneNumber?.number ?? null,
+          },
+          deliveryType:
+            saleById?.header?.deliveryType ?? SalesEnum.DeliveryType.DELIVERY,
+          trackingNumber: saleById?.header?.shipping?.trackingNumber ?? null,
+          selectedStoreIds: saleById
+            ? saleByIdStoreIds
+            : stores.length > 1
+              ? [stores[0]._id]
+              : [],
+          saleStores: saleByIdSaleStores,
+          promoCode: null,
+          discount: saleById?.totals.discount
+            ? {
+                amount: saleById.totals.discount.distributed.amount,
+                note: saleById.totals.discount.distributed.note,
+                show: false,
+              }
+            : showValueNote,
+          shipping: saleById?.totals.shipping
+            ? {
+                amount: saleById.totals.shipping.amount,
+                note: saleById.totals.shipping.note,
+                show: false,
+              }
+            : showValueNote,
+          tax: saleById?.totals.tax
+            ? {
+                amount: saleById.totals.tax.amount,
+                note: saleById.totals.tax.note,
+                show: false,
+              }
+            : showValueNote,
+          payments: saleById ? saleById.payments : [generateNewSalePayment()],
+          note: saleById?.note ?? null,
+          status: saleById?.status ?? SalesEnum.Status.STARTED,
+          isCreateQuote: false,
+          isSendCustomerNotifications: !!saleById?.isSendCustomerNotifications,
+          paymentStatus:
+            saleById?.paymentStatus ?? SalesEnum.PaymentStatus.PENDING,
+          tagsIds: saleById?.tagsIds ?? [],
+          categoriesIds: saleById?.categoriesIds ?? [],
+          deliveryAt: saleById?.deliveryAt
+            ? moment(saleById.deliveryAt).format(
+                DatesEnum.Format.YYYYMMDD_DASHED,
+              )
+            : null,
+          createdDate: saleById?.createdDate
+            ? moment(saleById.createdDate).format(
+                DatesEnum.Format.YYYYMMDD_DASHED,
+              )
+            : null,
+          numberManual: saleById?.numberManual ?? null,
+          noteToCustomer: saleById?.noteToCustomer ?? null,
+        });
+      };
+
+      componentWillMountBySaleId();
+      return;
+    }
+
+    const initialSelectedStoreIdFromParam: string =
+      storeIdByParam ?? stores?.[0]?._id;
+
+    if (productItemIdByParam) {
+      const componentWillMountByProductItemIdParam = async () => {
+        const productItem: IProductItem | null =
+          await serviceMethodsInstance.productItemsServiceMethods.findById(
+            productItemIdByParam,
+          );
+
+        if (productItem) {
+          const firstStoreIdByProduct: string = productItem.storeIds[0];
+
+          const selectedStoreIdFromParam: string =
+            initialSelectedStoreIdFromParam ?? firstStoreIdByProduct;
+
+          setValue("saleStores", [
+            {
+              storeId: selectedStoreIdFromParam,
+              products: [
+                {
+                  barcode: productItem.barcode!,
+                  fileUrl: productItem.mainUrl!,
+                  name: productItem.name,
+                  note: null,
+                  price: productItem.price,
+                  productId: productItem.productId,
+                  quantity: 1,
+                  isCompleted: false,
+                  isValid: true,
+                  sku: productItem.sku,
+                  productItemId: productItem._id,
+                },
+              ],
+            },
+          ]);
+          setValue("selectedStoreIds", [selectedStoreIdFromParam]);
+        } else {
+          setValue("selectedStoreIds", [initialSelectedStoreIdFromParam]);
+        }
+      };
+
+      componentWillMountByProductItemIdParam();
+    } else if (productIdByParam) {
+      const componentWillMountByProductIdParam = async () => {
+        const product: IProduct | null =
+          await serviceMethodsInstance.productsServiceMethods.findById(
+            productIdByParam,
+          );
+
+        const productItemDefault: IProductItem | undefined =
+          product?.productItemDefault;
+
+        if (product && productItemDefault) {
+          const firstStoreIdByProduct: string = product.storeIds[0];
+
+          const selectedStoreIdFromParam: string =
+            initialSelectedStoreIdFromParam ?? firstStoreIdByProduct;
+
+          setValue("saleStores", [
+            {
+              storeId: selectedStoreIdFromParam,
+              products: [
+                {
+                  barcode: productItemDefault.barcode!,
+                  fileUrl: productItemDefault.mainUrl!,
+                  name: productItemDefault.name,
+                  note: null,
+                  price: productItemDefault.price,
+                  productId: product._id,
+                  quantity: 1,
+                  isCompleted: false,
+                  isValid: true,
+                  sku: productItemDefault.sku,
+                  productItemId: productItemDefault._id,
+                },
+              ],
+            },
+          ]);
+          setValue("selectedStoreIds", [selectedStoreIdFromParam]);
+        } else {
+          setValue("selectedStoreIds", [initialSelectedStoreIdFromParam]);
+        }
+      };
+
+      componentWillMountByProductIdParam();
+    } else {
+      setValue("selectedStoreIds", [initialSelectedStoreIdFromParam]);
+    }
+
+    if (customerIdByParam) {
+      const componentWillMountByCustomerIdParam = async () => {
+        const customer: ICustomer | null =
+          await serviceMethodsInstance.customersServiceMethods.findById(
+            customerIdByParam,
+          );
+
+        handleSelectCustomer(customer);
+      };
+
+      componentWillMountByCustomerIdParam();
+    }
+  }, [saleById, customerIdByParam, stores]);
+
+  // A new sale that did not come with a customer starts with the one chosen
+  // in the settings. `formValues` is a dependency so it is applied again when
+  // the form is cleared for another sale.
+  useEffect(() => {
+    if (defaultSaleCustomer) {
+      handleSelectCustomer(defaultSaleCustomer);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [defaultSaleCustomer, formValues]);
+
+  // The discounts of the products in the sale, and the promo code typed, fill
+  // the discount field; it stays open to be changed.
+  const suggestedDiscount: ISuggestedSaleDiscount = useSuggestedSaleDiscount({
+    saleStores: watch("saleStores"),
+    saleId: saleIdByParam,
+    discountNote: watch("discount.note"),
+    typedCode: watch("promoCode"),
+    setValue,
+  });
+
+  if (isLoadingStores || isLoadingSaleById || isLoadingTags) {
+    return <LoadingFull />;
+  }
+
+  // Variables Part
+
+  let saleStores: TSaleStoreFormSchema[] = watch("saleStores");
+
+  let deliveryType: string = watch("deliveryType");
+
+  let payments: TSalePaymentFormSchema[] = watch("payments");
+
+  let customerAddress: TAddressFormSchema | null = watch("customer.address");
+
+  // Handle Events Part
 
   const handleSelectAddress = (addressUid: string | null) => {
     const findAddress: IAddress | undefined = addressUid
@@ -294,7 +793,7 @@ export default function CreateSalePage() {
   };
 
   const handleAddProductToSale = (
-    productToAddOnSale: IStoreProductToAddOnSale
+    productToAddOnSale: IStoreProductToAddOnSale,
   ) => {
     const storeProduct: TSaleStoreFormSchema | undefined = find(saleStores, {
       storeId: productToAddOnSale.storeId,
@@ -305,41 +804,34 @@ export default function CreateSalePage() {
         storeId: productToAddOnSale.storeId,
         products: [
           {
-            barCode: productToAddOnSale.product.barCode,
+            barcode: productToAddOnSale.product.barcode,
             note: null,
             price: productToAddOnSale.product.price,
             productId: productToAddOnSale.product.productId,
             quantity: productToAddOnSale.product.quantity,
             name: productToAddOnSale.product.name,
             fileUrl: productToAddOnSale.product.fileUrl,
+            isCompleted: false,
+            isValid: true,
+            sku: productToAddOnSale.product.sku,
+            productItemId: productToAddOnSale.product.productItemId,
           },
         ],
       });
     } else {
-      const storeProductProduct: TSaleStoreProductFormSchema | undefined = find(
-        storeProduct.products,
-        { productId: productToAddOnSale.product.productId }
-      );
-
-      if (storeProductProduct) {
-        storeProductProduct.barCode = productToAddOnSale.product.barCode;
-        storeProductProduct.note = null;
-        storeProductProduct.price = productToAddOnSale.product.price;
-        storeProductProduct.productId = productToAddOnSale.product.productId;
-        storeProductProduct.quantity += productToAddOnSale.product.quantity;
-        storeProductProduct.name = productToAddOnSale.product.name;
-        storeProductProduct.fileUrl = productToAddOnSale.product.fileUrl;
-      } else {
-        storeProduct.products.push({
-          barCode: productToAddOnSale.product.barCode,
-          note: null,
-          price: productToAddOnSale.product.price,
-          productId: productToAddOnSale.product.productId,
-          quantity: productToAddOnSale.product.quantity,
-          name: productToAddOnSale.product.name,
-          fileUrl: productToAddOnSale.product.fileUrl,
-        });
-      }
+      storeProduct.products.push({
+        barcode: productToAddOnSale.product.barcode,
+        note: null,
+        price: productToAddOnSale.product.price,
+        productId: productToAddOnSale.product.productId,
+        quantity: productToAddOnSale.product.quantity,
+        name: productToAddOnSale.product.name,
+        fileUrl: productToAddOnSale.product.fileUrl,
+        isCompleted: false,
+        isValid: true,
+        sku: productToAddOnSale.product.sku,
+        productItemId: productToAddOnSale.product.productItemId,
+      });
     }
 
     setValue("saleStores", saleStores);
@@ -352,13 +844,13 @@ export default function CreateSalePage() {
   const handleRemoveAllProductByStore = (storeId: string) => {
     saleStores = filter(
       saleStores,
-      (saleStore: TSaleStoreFormSchema) => saleStore.storeId !== storeId
+      (saleStore: TSaleStoreFormSchema) => saleStore.storeId !== storeId,
     );
 
     setValue("saleStores", saleStores);
   };
 
-  const handleRemoveProduct = (storeId: string, productId: string) => {
+  const handleRemoveProduct = (storeId: string, indexToRemove: number) => {
     const saleStore: TSaleStoreFormSchema | undefined = find(saleStores, {
       storeId,
     });
@@ -366,20 +858,18 @@ export default function CreateSalePage() {
     if (saleStore?.products?.length && saleStore?.products?.length > 1) {
       saleStore.products = filter(
         saleStore.products,
-        (saleStoreProduct: TSaleStoreProductFormSchema) =>
-          saleStoreProduct.productId !== productId
+        (_, indexSaleStoreProduct: number) =>
+          indexSaleStoreProduct !== indexToRemove,
       );
     } else {
       saleStores = filter(
         saleStores,
-        (saleStore: TSaleStoreFormSchema) => saleStore.storeId !== storeId
+        (saleStore: TSaleStoreFormSchema) => saleStore.storeId !== storeId,
       );
     }
 
     setValue("saleStores", saleStores);
   };
-
-  const handleSeeSaleResume = () => {};
 
   // Calculation Part
 
@@ -388,22 +878,27 @@ export default function CreateSalePage() {
       saleStores,
       (
         accSaleStore: ISaleStoresProductsTotals,
-        saleStore: TSaleStoreFormSchema
+        saleStore: TSaleStoreFormSchema,
       ) => {
         const productsQuantityPrice = reduce(
           saleStore.products,
           (
             accSaleStoreProduct: ISaleStoresProductsTotals,
-            saleStoreProduct: TSaleStoreProductFormSchema
+            saleStoreProduct: TSaleStoreProductFormSchema,
           ) => {
+            if (!saleStoreProduct.isValid) {
+              return accSaleStoreProduct;
+            }
+
             accSaleStoreProduct.quantity += saleStoreProduct.quantity;
-            accSaleStoreProduct.subtotal += saleStoreProduct.price;
+            accSaleStoreProduct.subtotal +=
+              saleStoreProduct.price * saleStoreProduct.quantity;
             return accSaleStoreProduct;
           },
           {
             quantity: 0,
             subtotal: 0,
-          }
+          },
         );
 
         accSaleStore.quantity += productsQuantityPrice.quantity;
@@ -414,7 +909,7 @@ export default function CreateSalePage() {
       {
         quantity: 0,
         subtotal: 0,
-      }
+      },
     );
 
     return {
@@ -440,7 +935,7 @@ export default function CreateSalePage() {
   const getTotalFinal = (): number => {
     const shippingAmount: number =
       deliveryType === SalesEnum.DeliveryType.DELIVERY
-        ? watch("shipping.amount") ?? 0
+        ? (watch("shipping.amount") ?? 0)
         : 0;
 
     const taxAmount: number = watch("tax.amount") ?? 0;
@@ -460,7 +955,7 @@ export default function CreateSalePage() {
 
         return acc;
       },
-      0
+      0,
     );
 
     return total > 0 ? total : 0;
@@ -471,6 +966,126 @@ export default function CreateSalePage() {
   const totalAfterPayment: number = totalFinal - totalPayment;
 
   const isEnableCreateSale: boolean = saleStores?.length > 0;
+
+  const validatePayment = () => {
+    if (totalAfterPayment !== 0) {
+      modal.confirm({
+        title: t("sales.confirmPayment"),
+        icon: <QuestionCircleTwoTone />,
+        content: (
+          <Alert
+            message={`${t("sales.paymentDifference")}: $${totalAfterPayment.toFixed(2)}`}
+            description={t("sales.confirmPaymentMessage")}
+            type="warning"
+            showIcon
+          />
+        ),
+        okText: t("common.confirm"),
+        cancelText: t("common.cancel"),
+        onOk: () => {
+          callHandleSubmit(false);
+        },
+        onCancel: () => {},
+      });
+
+      return false;
+    }
+
+    return true;
+  };
+
+  const callHandleSubmit = (shouldValidatePayment: boolean = true) => {
+    if (shouldValidatePayment) {
+      const isValid = validatePayment();
+      if (!isValid) {
+        return;
+      }
+    }
+
+    handleSubmit(onSubmit)();
+  };
+
+  const updateSaleFiles = async (
+    fileListToUpload: UploadFile[],
+    updateSaleFilesDto: UpdateSaleFilesDto,
+    defaultSale: ISale,
+  ): Promise<ISale> => {
+    try {
+      if (
+        fileListToUpload.length === 0 &&
+        updateSaleFilesDto.deletedFilesUrl.length === 0
+      ) {
+        return defaultSale;
+      }
+
+      const formData = new FormData();
+
+      for (var i = 0; i < fileListToUpload.length; i++) {
+        formData.append("files", fileListToUpload[i].originFileObj as RcFile);
+      }
+
+      for (const property of Object.keys(updateSaleFilesDto)) {
+        let value: any = (updateSaleFilesDto as any)[property];
+
+        if (isArray(value)) {
+          value = JSON.stringify(value);
+        }
+
+        formData.append(property, value);
+      }
+
+      return serviceMethodsInstance.salesServiceMethods.updateSaleFiles(
+        formData,
+      );
+    } catch {
+      return defaultSale;
+    }
+  };
+
+  const create = async (createSaleDto: CreateSaleDto): Promise<ISale> => {
+    const createdSale: ISale =
+      await serviceMethodsInstance.salesServiceMethods.createManual(
+        createSaleDto,
+      );
+
+    return await updateSaleFiles(
+      fileList,
+      {
+        deletedFilesUrl: [],
+        saleId: createdSale._id,
+      },
+      createdSale,
+    );
+  };
+
+  const update = async (updateSaleDto: UpdateSaleDto): Promise<ISale> => {
+    const updatedSale: ISale =
+      await serviceMethodsInstance.salesServiceMethods.updateManual(
+        updateSaleDto,
+      );
+
+    const fileListToUpload: UploadFile<any>[] = fileList.filter(
+      (file) => file.originFileObj,
+    );
+
+    const deletedFilesUrl: string[] = filter(
+      saleById!.filesUrl,
+      (fileUrl: string) => {
+        return !fileList.find(
+          (file) => file.name === fileUrl && !file.originFileObj,
+        );
+      },
+    );
+
+    return await updateSaleFiles(
+      fileListToUpload,
+      {
+        deletedFilesUrl,
+        saleId: updatedSale._id,
+      },
+      updatedSale,
+    );
+  };
 
   const onSubmit: SubmitHandler<TFormSchema> = async (data: TFormSchema) => {
     try {
@@ -498,19 +1113,29 @@ export default function CreateSalePage() {
         zip: data.customer.address.zip,
       };
 
-      const saleNumber: string = `${Date.now()}`;
-
-      const dataSaleStoresLength: number = data.saleStores?.length ?? 0;
+      const dataSaleStoresLength: number =
+        filter(data.saleStores, (saleStore) => {
+          return some(saleStore.products, { isValid: true });
+        })?.length ?? 0;
 
       const dataDiscountAmount: number = data.discount.amount ?? 0;
+      const dataDiscountNote: string | null = data.discount.note;
+
       const dataShippingAmount: number = data.shipping.amount ?? 0;
+      const dataShippingNote: string | null = data.shipping.note;
+
       const dataTaxAmount: number = data.tax.amount ?? 0;
+      const dataTaxNote: string | null = data.tax.note;
 
       const dataDiscountAmountByStore: number =
         dataDiscountAmount / dataSaleStoresLength;
+
       const dataShippingAmountByStore: number =
         dataShippingAmount / dataSaleStoresLength;
+
       const dataTaxAmountByStore: number = dataTaxAmount / dataSaleStoresLength;
+
+      const customerId: string | null = data.customer?.customerId ?? null;
 
       const createSaleDto: CreateSaleDto = {
         buyer: {
@@ -518,8 +1143,8 @@ export default function CreateSalePage() {
           birthDate: data.customer.birthDate
             ? moment(data.customer.birthDate).startOf("day").toDate()
             : null,
-          email: data.customer.email,
-          gender: data.customer.gender as UsersEnum.Gender,
+          email: data.customer.email || null,
+          gender: data.customer.gender as PersonEnum.Gender,
           name: data.customer.name,
           phoneNumber: {
             messengers: [],
@@ -528,12 +1153,19 @@ export default function CreateSalePage() {
             uid: `${Date.now()}`,
           },
           userId: selectedCustomer?.userId ?? null,
+          idNumber: data.customer.idNumber || null,
+          cpf: data.customer.cpf || null,
+          cnpj: data.customer.cnpj || null,
         },
-        createdByUserId: user!._id,
-        description: null,
+        createdByUserId: user?._id!,
+        createdByEmployeeId: employee?._id!,
         header: {
           shipping: {
             address,
+            trackingNumber:
+              data.deliveryType === SalesEnum.DeliveryType.DELIVERY
+                ? data.trackingNumber?.trim() || null
+                : null,
           },
           billing: {
             address,
@@ -541,8 +1173,8 @@ export default function CreateSalePage() {
           deliveryType: data.deliveryType as SalesEnum.DeliveryType,
         },
         isCreateQuote: data.isCreateQuote,
+        isSendCustomerNotifications: data.isSendCustomerNotifications,
         note: data.note,
-        number: saleNumber,
         payments: map(
           data.payments,
           (payment: TSalePaymentFormSchema): SalePaymentDto => ({
@@ -550,7 +1182,8 @@ export default function CreateSalePage() {
             provider: null,
             status: data.paymentStatus as SalesEnum.PaymentStatus,
             type: payment.type as SalesEnum.PaymentType,
-          })
+            note: payment.note ?? null,
+          }),
         ),
         paymentStatus: data.paymentStatus as SalesEnum.PaymentStatus,
         status: data.status as SalesEnum.Status,
@@ -558,31 +1191,41 @@ export default function CreateSalePage() {
         totals: {
           discount: dataDiscountAmount
             ? {
-                normal: dataDiscountAmount,
+                distributed: {
+                  amount: dataDiscountAmount,
+                  note: dataDiscountNote,
+                },
               }
             : null,
-          shippingAmount: dataShippingAmount,
-          taxAmount: dataTaxAmount,
+          shipping: { amount: dataShippingAmount, note: dataShippingNote },
+          tax: { amount: dataTaxAmount, note: dataTaxNote },
           subtotalAmount: saleStoresProductsTotals.subtotal,
           totalFinalAmount: totalFinal,
         },
+        tagsIds: data.tagsIds,
+        categoriesIds: data.categoriesIds,
         stores: map(
           data.saleStores,
           (saleStore: TSaleStoreFormSchema): SaleStoreDto => {
-            const productsQuantityPrice = reduce(
+            const productsQuantityPrice: ISaleStoresProductsTotals = reduce(
               saleStore.products,
               (
                 accSaleStoreProduct: ISaleStoresProductsTotals,
-                saleStoreProduct: TSaleStoreProductFormSchema
+                saleStoreProduct: TSaleStoreProductFormSchema,
               ) => {
+                if (!saleStoreProduct.isValid) {
+                  return accSaleStoreProduct;
+                }
+
                 accSaleStoreProduct.quantity += saleStoreProduct.quantity;
-                accSaleStoreProduct.subtotal += saleStoreProduct.price;
+                accSaleStoreProduct.subtotal +=
+                  saleStoreProduct.price * saleStoreProduct.quantity;
                 return accSaleStoreProduct;
               },
               {
                 quantity: 0,
                 subtotal: 0,
-              }
+              },
             );
 
             const getTotalAfterDiscountByStore = (): number => {
@@ -612,34 +1255,76 @@ export default function CreateSalePage() {
             const totalFinalAmountByStore: number = getTotalFinalByStore();
 
             return {
-              customerId: data.customer?.customerId ?? null,
-              number: saleNumber,
-              products: saleStore.products,
+              customerId,
+              products: map(
+                saleStore.products,
+                (saleStoreProduct): SaleStoreProductDto => {
+                  const saleStoreProductPercentage: number =
+                    getPercentageByValue(
+                      saleStoreProduct.price * saleStoreProduct.quantity,
+                      productsQuantityPrice.subtotal,
+                    );
+
+                  const discountByPercentage: number = getValueByPercentage(
+                    saleStoreProductPercentage,
+                    dataDiscountAmountByStore,
+                  );
+
+                  return {
+                    ...saleStoreProduct,
+                    discount:
+                      saleStoreProduct.isValid && discountByPercentage
+                        ? {
+                            distributedAmount: +discountByPercentage.toFixed(2),
+                          }
+                        : null,
+                  };
+                },
+              ),
               storeId: saleStore.storeId,
               totals: {
                 discount: dataDiscountAmountByStore
                   ? {
-                      normal: dataDiscountAmountByStore,
+                      distributedAmount: dataDiscountAmountByStore,
                     }
                   : null,
-                shippingAmount: dataShippingAmountByStore,
+                shipping: {
+                  amount: dataShippingAmountByStore,
+                  note: dataShippingNote,
+                },
                 subtotalAmount: productsQuantityPrice.subtotal,
-                taxAmount: dataTaxAmountByStore,
+                tax: { amount: dataTaxAmountByStore, note: dataTaxNote },
                 totalFinalAmount: totalFinalAmountByStore,
               },
             };
-          }
+          },
         ),
+        deliveryAt: data.deliveryAt ? moment(data.deliveryAt).toDate() : null,
+        createdDate: data.createdDate
+          ? moment(data.createdDate).toDate()
+          : null,
+        numberManual: data.numberManual?.trim() ?? null,
+        noteToCustomer: data.noteToCustomer?.trim() ?? null,
       };
 
-      const response: ISale =
-        await serviceMethodsInstance.salesServiceMethods.createManual(
-          createSaleDto
-        );
+      let response: ISale | null = null;
 
-      alert(JSON.stringify(response));
+      if (isEditMode) {
+        const updateSaleDto: UpdateSaleDto = {
+          ...createSaleDto,
+          updatedByUserId: user!._id,
+          updatedByEmployeeId: employee?._id!,
+          saleId: saleById!._id,
+        };
 
-      // show sale number on modal screen and redirect to sales table
+        response = await update(updateSaleDto);
+      } else {
+        response = await create(createSaleDto);
+      }
+
+      setSale(response);
+
+      setIsOpenSaleSuccessfullyModal(true);
     } catch (error) {
       handleClientError(error);
     } finally {
@@ -647,184 +1332,354 @@ export default function CreateSalePage() {
     }
   };
 
+  const renderGoToSaleButton = (): JSX.Element | null => {
+    const saleId: string | undefined = sale?._id ?? saleById?._id;
+
+    if (saleId) {
+      return (
+        <Tooltip title={t("sales.goToSale")}>
+          <Button
+            type="primary"
+            onClick={() => router.push(Urls.SALE.replace(":saleId", saleId))}
+            className="px-3 shadow-lg"
+            icon={<EnterOutlined />}
+          >
+            {t("sales.sale")}
+          </Button>
+        </Tooltip>
+      );
+    }
+
+    return null;
+  };
+
+  const handleNewSaleAfterSubmit = () => {
+    setIsOpenSaleSuccessfullyModal(false);
+    router.push(Urls.SALES_CREATE);
+    setFormValues(generateFormSchemaDefault());
+    setSelectedCustomer(null);
+    setSelectedAddressUid(null);
+    setFileList([]);
+    setSale(null);
+    setSaleIdByParam(null);
+  };
+
   return (
-    <Layout subtitle="Create manual sale" title="Create Sale" hasBackButton>
+    <Layout
+      subtitle={
+        isEditMode
+          ? t("sales.updateManualSaleSubtitle")
+          : t("sales.createManualSaleSubtitle")
+      }
+      title={isEditMode ? t("sales.updateSale") : t("sales.createSale")}
+      hasBackButton
+    >
       {isSubmitting && (
-        <div className="h-full w-full absolute flex justify-center items-center bg-gray-500/30 top-0 left-0 z-50">
+        <div className="h-full w-full fixed flex justify-center items-center bg-gray-500/30 top-0 left-0 z-50">
           <Loading />
         </div>
       )}
 
-      <Row gutter={[16, 16]} className="mt-5">
+      <Row gutter={[16, 16]} className="mt-5" justify={"end"}>
         <Col xs={24}>
-          <div className="bg-white w-full py-3 px-5 rounded-md">
-            <span className="text-lg mr-2">Sale Number:</span>
-            <span className="text-lg font-bold e-radius">{"SALE NUMBER"}</span>
-          </div>
+          <Card
+            size="small"
+            className="w-full bg-white dark:bg-ink-800 border-l-4 border-l-indigo-500 shadow-sm"
+          >
+            <div className="flex flex-wrap justify-between w-full items-center gap-3">
+              <div className="flex items-center gap-3">
+                <ShoppingCartOutlined className="text-indigo-500 text-xl" />
+                <span className="text-base font-medium text-gray-500 dark:text-ink-400">
+                  {t("sales.saleNumberLabel")}
+                </span>
+                {saleById?.number ? (
+                  <span className="bg-indigo-500 text-white font-bold text-lg px-4 py-0.5 rounded-full shadow-sm">
+                    #{saleById?.number}
+                  </span>
+                ) : (
+                  <span className="bg-white dark:bg-ink-700 text-gray-400 dark:text-ink-500 font-medium text-sm px-3 py-0.5 rounded-full border border-dashed border-gray-300 dark:border-ink-700">
+                    {isEditMode ? "—" : t("sales.newSale")}
+                  </span>
+                )}
+              </div>
+
+              <Space wrap>
+                {renderGoToSaleButton()}
+
+                <Tooltip title={t("sales.seeSummaryTooltip")}>
+                  <Button
+                    type="primary"
+                    onClick={() => setIsOpenSaleSummaryModal(true)}
+                    icon={<EyeOutlined />}
+                  >
+                    {t("sales.seeSummary")}
+                  </Button>
+                </Tooltip>
+
+                <Tooltip title={t("sales.openCreateSaleTooltip")}>
+                  <Button
+                    href={Urls.SALES_CREATE}
+                    target="_blank"
+                    icon={<ShoppingCartOutlined />}
+                  >
+                    {t("sales.createSale")}
+                  </Button>
+                </Tooltip>
+
+                <Tooltip title={t("sales.openSalesTooltip")}>
+                  <Button
+                    onClick={() => setIsOpenSalesTable(true)}
+                    icon={<TableOutlined />}
+                  >
+                    {t("sales.openSales")}
+                  </Button>
+                </Tooltip>
+
+                <Tooltip title={t("sales.goToSalesTooltip")}>
+                  <Button
+                    onClick={() => router.push(Urls.SALES)}
+                    icon={<TableOutlined />}
+                  >
+                    {t("sales.goToSales")}
+                  </Button>
+                </Tooltip>
+              </Space>
+            </div>
+
+            {saleById && (
+              <>
+                <Divider className="my-2" />
+
+                <SaleExtraInfo sale={saleById} />
+              </>
+            )}
+          </Card>
         </Col>
       </Row>
 
-      <Row gutter={[8, 8]} className="mt-2">
+      <Row gutter={[16, 16]} className="mt-4">
         {/* Customer Info */}
-        <Col xs={24} md={12}>
+        <Col xs={24} xl={12} className="flex flex-col">
           <Card
             title={
-              <div className="flex">
-                <label className="mr-2">Customer: </label>
-                <SelectCustomer onSelectCustomer={handleSelectCustomer} />
+              <div className="flex items-center gap-2">
+                <UserOutlined className="text-blue-500" />
+                <span className="font-semibold">{t("sales.customer")}</span>
               </div>
             }
-            className="h-min-80"
+            extra={
+              <Space>
+                {/* Only a saved customer can be invited; keyed so the
+                    "invited at" state resets when another one is picked. */}
+                {selectedCustomer?._id && (
+                  <InviteCustomerButton
+                    key={selectedCustomer._id}
+                    customer={selectedCustomer}
+                  />
+                )}
+
+                {!isEditMode && (
+                  <SelectCustomer
+                    // Remounted when the default customer arrives: the
+                    // select reads its initial option only once.
+                    key={defaultSaleCustomer?._id ?? "none"}
+                    initialCustomer={defaultSaleCustomer}
+                    onSelectCustomer={handleSelectCustomer}
+                  />
+                )}
+              </Space>
+            }
+            className="flex-1 border-l-4 border-l-blue-500"
           >
-            <Row gutter={[8, 8]}>
-              <Col xs={24} md={4}>
-                <Tooltip title="See avatar">
-                  <Image
-                    width={110}
-                    height={110}
-                    src={
-                      selectedCustomer?.avatar
-                        ? getImageUrl(selectedCustomer.avatar)
-                        : defaultAvatarImage
-                    }
-                    onError={() => (
-                      <Image
-                        width={110}
-                        height={110}
-                        src={defaultAvatarImage}
-                        alt="avatar"
-                        className="rounded-full shadow-md"
-                      />
-                    )}
-                    alt="avatar"
-                    className="rounded-full shadow-md"
+            <Row gutter={[16, 8]}>
+              <Col xs={24} md={4} className="flex flex-col items-center pt-1">
+                <Tooltip title={t("profile.seeAvatar")}>
+                  <ImageOrDefault
+                    width={96}
+                    src={selectedCustomer?.avatar}
+                    className="rounded-full"
                   />
                 </Tooltip>
               </Col>
 
-              <Col xs={24} md={10}>
+              <Col xs={24} sm={12} md={10}>
                 <InputCustomAntd
                   controller={{ control, name: "customer.name" }}
-                  label="Name"
+                  label={t("common.name")}
                   divClassName="mt-0"
-                  placeholder={"Enter customer name"}
+                  placeholder={t("sales.enterCustomerName")}
                   errorMessage={errors?.customer?.name?.message}
                   maxLength={200}
                 />
 
                 <InputCustomAntd
                   controller={{ control, name: "customer.email" }}
-                  label="Email"
+                  label={t("common.email")}
                   type="email"
                   divClassName="mt-1"
-                  placeholder={"Enter customer email"}
+                  placeholder={t("sales.enterCustomerEmail")}
                   errorMessage={errors?.customer?.email?.message}
                   maxLength={200}
                 />
 
                 <InputCustomAntd
                   controller={{ control, name: "customer.phoneNumber" }}
-                  label="Phone Number"
+                  label={t("sales.phoneNumber")}
                   divClassName="mt-1"
-                  placeholder={"Enter customer phone number"}
+                  placeholder={t("sales.enterCustomerPhone")}
                   errorMessage={errors?.customer?.phoneNumber?.message}
                   maxLength={200}
                 />
+
+                <InputCustomAntd
+                  controller={{ control, name: "customer.cpf" }}
+                  label={t("common.cpf")}
+                  divClassName="mt-1"
+                  placeholder={t("placeholders.enterCpf")}
+                  errorMessage={errors?.customer?.cpf?.message}
+                  maxLength={20}
+                />
               </Col>
 
-              <Col xs={24} md={10}>
+              <Col xs={24} sm={12} md={10}>
                 <InputCustomAntd
                   controller={{ control, name: "customer.birthDate" }}
-                  label="Birth Date"
+                  label={t("sales.birthDate")}
                   divClassName="mt-0"
                   type="date"
-                  placeholder={"Enter customer birthDate"}
+                  placeholder={t("sales.enterCustomerBirthDate")}
                   errorMessage={errors?.customer?.birthDate?.message}
                   maxLength={200}
                 />
 
                 <SelectCustomAntd
                   controller={{ control, name: "customer.gender" }}
-                  label="Gender"
+                  label={t("sales.gender")}
                   divClassName="mt-1"
                   errorMessage={errors.customer?.gender?.message}
                 >
-                  {Object.keys(UsersEnum.Gender).map((gender: string) => (
+                  {Object.keys(PersonEnum.Gender).map((gender: string) => (
                     <Select.Option key={gender} value={gender}>
-                      {UsersEnum.GenderLabels[gender as UsersEnum.Gender]}
+                      {t(PersonEnum.GenderLabels[gender as PersonEnum.Gender])}
                     </Select.Option>
                   ))}
                 </SelectCustomAntd>
+
+                <InputCustomAntd
+                  controller={{ control, name: "customer.idNumber" }}
+                  label={t("common.idNumber")}
+                  divClassName="mt-1"
+                  placeholder={t("placeholders.enterIdNumber")}
+                  errorMessage={errors?.customer?.idNumber?.message}
+                  maxLength={50}
+                />
+
+                <InputCustomAntd
+                  controller={{ control, name: "customer.cnpj" }}
+                  label={t("common.cnpj")}
+                  divClassName="mt-1"
+                  placeholder={t("placeholders.enterCnpj")}
+                  errorMessage={errors?.customer?.cnpj?.message}
+                  maxLength={20}
+                />
               </Col>
             </Row>
           </Card>
         </Col>
 
         {/* Customer Address */}
-        <Col xs={24} md={12}>
+        <Col xs={24} xl={12} className="flex flex-col">
           <Card
             title={
-              <div className="flex justify-between">
-                <div className="flex">
-                  <label className="mr-2">
-                    {selectedCustomer
-                      ? "Shipping Address: "
-                      : "Shipping Address"}{" "}
-                  </label>
-
-                  {selectedCustomer && (
-                    <Select
-                      style={{ width: 250 }}
-                      onChange={handleSelectAddress}
-                      defaultValue={null}
-                      value={selectedAddressUid}
-                    >
-                      <Select.Option key={"NEW_ADDRESS"} value={null}>
-                        New Address
-                      </Select.Option>
-
-                      {selectedCustomer?.addresses.map((address: IAddress) => (
-                        <Select.Option key={address.uid} value={address.uid}>
-                          <Tooltip title={createAddressName(address)}>
-                            {createAddressName(address)}
-                          </Tooltip>
-                        </Select.Option>
-                      ))}
-                    </Select>
-                  )}
-                </div>
-
-                <div className="flex">
-                  <label className="mr-2">Delivery Type:</label>
-
-                  <SelectCustomAntd
-                    controller={{
-                      control,
-                      name: `deliveryType`,
+              <div className="flex items-center gap-2">
+                <EnvironmentOutlined className="text-green-500" />
+                <span className="font-semibold">
+                  {t("address.shippingAddress")}
+                </span>
+                {customerAddress && (
+                  <DeliveryAddressMapButton
+                    address={{
+                      ...customerAddress,
+                      country: {
+                        code: customerAddress.countryCode,
+                        name: customerAddress.countryCode,
+                      },
+                      state: {
+                        code: customerAddress.stateCode,
+                        name: customerAddress.stateCode,
+                      },
+                      types: customerAddress.types as AddressEnum.Type[],
                     }}
-                    divClassName="mt-0"
-                    errorMessage={errors?.deliveryType?.message}
-                    placeholder={"Select delivery type"}
-                    style={{ width: 150 }}
-                  >
-                    {Object.keys(SalesEnum.DeliveryType).map((type: string) => (
-                      <Select.Option key={type} value={type}>
-                        <Tooltip title={createAddressName(type)}>
-                          {
-                            SalesEnum.DeliveryTypeLabels[
-                              type as SalesEnum.DeliveryType
-                            ]
-                          }
-                        </Tooltip>
-                      </Select.Option>
-                    ))}
-                  </SelectCustomAntd>
-                </div>
+                  />
+                )}
               </div>
             }
-            className="h-min-80"
+            extra={
+              selectedCustomer &&
+              !isEditMode && (
+                <Select
+                  style={{ width: "min(250px, 45vw)" }}
+                  onChange={handleSelectAddress}
+                  defaultValue={null}
+                  value={selectedAddressUid}
+                >
+                  <Select.Option key={"NEW_ADDRESS"} value={null}>
+                    {t("address.newAddress")}
+                  </Select.Option>
+
+                  {selectedCustomer?.addresses.map((address: IAddress) => (
+                    <Select.Option key={address.uid} value={address.uid}>
+                      <Tooltip title={createAddressName(address, t)}>
+                        {createAddressName(address, t)}
+                      </Tooltip>
+                    </Select.Option>
+                  ))}
+                </Select>
+              )
+            }
+            className="flex-1 border-l-4 border-l-green-500"
           >
-            <Row gutter={[8, 8]}>
+            {/* Delivery Type banner */}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg px-4 py-3 mb-4">
+              <div className="flex items-center gap-2 text-green-600 dark:text-green-400 whitespace-nowrap">
+                <CarOutlined className="text-lg" />
+                <span className="font-semibold text-sm">
+                  {t("sales.deliveryType")}
+                </span>
+              </div>
+              <div className="w-52">
+                <SelectCustomAntd
+                  controller={{ control, name: `deliveryType` }}
+                  divClassName="mt-0"
+                  errorMessage={errors?.deliveryType?.message}
+                  placeholder={t("sales.selectDeliveryType")}
+                >
+                  {Object.keys(SalesEnum.DeliveryType).map((type: string) => (
+                    <Select.Option key={type} value={type}>
+                      {t(
+                        SalesEnum.DeliveryTypeLabels[
+                          type as SalesEnum.DeliveryType
+                        ],
+                      )}
+                    </Select.Option>
+                  ))}
+                </SelectCustomAntd>
+              </div>
+
+              {deliveryType === SalesEnum.DeliveryType.DELIVERY && (
+                <div className="flex-1 min-w-52">
+                  <InputCustomAntd
+                    controller={{ control, name: "trackingNumber" }}
+                    divClassName="mt-0"
+                    placeholder={t("sales.trackingNumberPlaceholder")}
+                    errorMessage={errors?.trackingNumber?.message}
+                    maxLength={300}
+                  />
+                </div>
+              )}
+            </div>
+
+            <Row gutter={[16, 8]}>
               <Col xs={24} md={8}>
                 <SelectCustomAntd
                   controller={{
@@ -833,8 +1688,8 @@ export default function CreateSalePage() {
                   }}
                   divClassName="mt-0"
                   errorMessage={errors?.customer?.address?.countryCode?.message}
-                  label="Country"
-                  placeholder={"Select country"}
+                  label={t("sales.country")}
+                  placeholder={t("address.selectCountry")}
                 >
                   {countries.map((country: ICountryMockData) => (
                     <Select.Option key={country.code} value={country.code}>
@@ -846,9 +1701,10 @@ export default function CreateSalePage() {
                 <SelectCustomAntd
                   controller={{ control, name: `customer.address.stateCode` }}
                   errorMessage={errors?.customer?.address?.stateCode?.message}
-                  label="State"
+                  label={t("sales.state")}
                   divClassName="mt-1"
-                  placeholder={"Select state"}
+                  placeholder={t("address.selectState")}
+                  showSearch
                 >
                   {states.map((state: IStateMockData) => (
                     <Select.Option key={state.code} value={state.code}>
@@ -860,15 +1716,16 @@ export default function CreateSalePage() {
                 <SelectCustomAntd
                   controller={{ control, name: `customer.address.city` }}
                   errorMessage={errors?.customer?.address?.city?.message}
-                  label="City"
+                  label={t("sales.city")}
                   divClassName="mt-1"
-                  placeholder={"Select city"}
+                  placeholder={t("address.selectCity")}
+                  showSearch
                 >
                   {stateCities
                     .find(
                       (stateCity: ICityMockData) =>
                         stateCity.stateCode ===
-                        formValues?.customer?.address.stateCode
+                        watch("customer.address.stateCode"),
                     )
                     ?.cities.map((city: string) => (
                       <Select.Option key={city} value={city}>
@@ -881,27 +1738,27 @@ export default function CreateSalePage() {
               <Col xs={24} md={8}>
                 <InputCustomAntd
                   controller={{ control, name: "customer.address.address1" }}
-                  label="Address1"
+                  label={t("sales.address1")}
                   divClassName="mt-0"
-                  placeholder={"Enter address1"}
+                  placeholder={t("address.enterAddress1")}
                   errorMessage={errors?.customer?.address?.address1?.message}
                   maxLength={200}
                 />
 
                 <InputCustomAntd
                   controller={{ control, name: "customer.address.address2" }}
-                  label="Address2"
+                  label={t("sales.address2")}
                   divClassName="mt-1"
-                  placeholder={"Enter address2"}
+                  placeholder={t("address.enterAddress2")}
                   errorMessage={errors?.customer?.address?.address2?.message}
                   maxLength={200}
                 />
 
                 <InputCustomAntd
                   controller={{ control, name: "customer.address.district" }}
-                  label="District"
+                  label={t("sales.district")}
                   divClassName="mt-1"
-                  placeholder={"Enter district"}
+                  placeholder={t("address.enterDistrict")}
                   errorMessage={errors?.customer?.address?.district?.message}
                   maxLength={200}
                 />
@@ -910,33 +1767,33 @@ export default function CreateSalePage() {
               <Col xs={24} md={8}>
                 <InputCustomAntd
                   controller={{ control, name: "customer.address.zip" }}
-                  label="Zipcode"
+                  label={t("sales.zipcode")}
                   divClassName="mt-0"
-                  placeholder={"Enter zip"}
+                  placeholder={t("address.enterZipcode")}
                   errorMessage={errors?.customer?.address?.zip?.message}
                   maxLength={200}
                 />
 
                 <InputCustomAntd
                   controller={{ control, name: "customer.address.description" }}
-                  label="Description"
+                  label={t("common.description")}
                   divClassName="mt-1"
-                  placeholder={"Enter description"}
+                  placeholder={t("placeholders.enterDescription")}
                   errorMessage={errors?.customer?.address?.description?.message}
                   maxLength={200}
                 />
 
                 <SelectCustomAntd
                   controller={{ control, name: `customer.address.types` }}
-                  label="Types"
+                  label={t("sales.types")}
                   divClassName="mt-1"
-                  placeholder={"Select types"}
+                  placeholder={t("sales.selectTypes")}
                   errorMessage={errors?.customer?.address?.types?.message?.toString()}
                   mode="multiple"
                 >
                   {Object.keys(AddressEnum.Type).map((type: string) => (
                     <Select.Option key={type} value={type}>
-                      {AddressEnum.TypesLabels[type as AddressEnum.Type]}
+                      {t(AddressEnum.TypesLabels[type as AddressEnum.Type])}
                     </Select.Option>
                   ))}
                 </SelectCustomAntd>
@@ -946,45 +1803,46 @@ export default function CreateSalePage() {
         </Col>
       </Row>
 
-      <Row gutter={[8, 8]} className="mt-2">
+      <Row gutter={[16, 16]} className="mt-4">
         {/* Select Products */}
-        <Col xs={24} md={12}>
+        <Col xs={24} xl={12} className="flex flex-col">
           <Card
             title={
-              <div className="flex justify-between">
-                <div className="flex items-center">
-                  <label className="mr-2">Select Products</label>
-
-                  <Tooltip
-                    title="Here you can select what stores and products will be on sale, note: only will 
-                  show products available in stores selected"
-                  >
-                    <QuestionCircleTwoTone />
-                  </Tooltip>
-                </div>
-
-                <span className="flex">
-                  <label className="mr-2">Select Stores: </label>
-                  <SelectCustomAntd
-                    allowClear
-                    controller={{ control, name: "selectedStoreIds" }}
-                    errorMessage={errors.selectedStoreIds?.message}
-                    placeholder={"Select stores"}
-                    onClear={handleRemoveAllProduct}
-                    onDeselect={handleRemoveAllProductByStore}
-                    mode="multiple"
-                    divClassName="mt-0"
-                    style={{ width: 300 }}
-                  >
-                    {stores.map((store: IStore) => (
-                      <Select.Option key={store._id} value={store._id}>
-                        {store.name}
-                      </Select.Option>
-                    ))}
-                  </SelectCustomAntd>
-                </span>
+              <div className="flex items-center gap-2">
+                <ShoppingCartOutlined className="text-orange-400" />
+                <span className="font-semibold">{t("sales.products")}</span>
+                <Tooltip title={t("sales.selectProductsTooltip")}>
+                  <QuestionCircleTwoTone />
+                </Tooltip>
               </div>
             }
+            extra={
+              <div className="flex items-center">
+                <label className="hidden sm:inline mr-2 text-gray-600 dark:text-ink-300 font-normal">
+                  {t("stores.selectStores")}
+                </label>
+                <SelectCustomAntd
+                  allowClear
+                  controller={{ control, name: "selectedStoreIds" }}
+                  errorMessage={errors.selectedStoreIds?.message}
+                  placeholder={t("sales.selectStores")}
+                  onClear={handleRemoveAllProduct}
+                  onDeselect={(value: any) =>
+                    handleRemoveAllProductByStore(value as string)
+                  }
+                  mode="multiple"
+                  divClassName="mt-0"
+                  style={{ width: "min(300px, 50vw)" }}
+                >
+                  {stores.map((store: IStore) => (
+                    <Select.Option key={store._id} value={store._id}>
+                      <StoreNameStatus store={store} />
+                    </Select.Option>
+                  ))}
+                </SelectCustomAntd>
+              </div>
+            }
+            className="flex-1 border-l-4 border-l-orange-400"
           >
             <AddProductsTable
               selectedStoreIds={watch("selectedStoreIds")}
@@ -995,7 +1853,7 @@ export default function CreateSalePage() {
         </Col>
 
         {/* Selected Products */}
-        <Col xs={24} md={12}>
+        <Col xs={24} xl={12} className="flex flex-col">
           <SelectedProductsList
             stores={stores}
             control={control}
@@ -1008,89 +1866,138 @@ export default function CreateSalePage() {
             quantity={saleStoresProductsTotals.quantity}
             totalFinal={totalFinal}
             totalAfterDiscount={totalAfterDiscount}
+            suggestedDiscount={suggestedDiscount}
           />
         </Col>
       </Row>
 
-      <Row gutter={[8, 8]} className="mt-2">
+      <Row gutter={[16, 16]} className="mt-4">
         {/* Payment */}
-        <Col xs={24} md={12}>
-          <Card
-            title={
-              <div className="flex">
-                <label className="mr-2">Payment</label>
-                <Tooltip title="Here you can create which payments were made on the purchase">
-                  <QuestionCircleTwoTone />
-                </Tooltip>
-              </div>
-            }
-          >
-            <SalePayments control={control} errors={errors} />
-
-            <Divider />
-
-            <Descriptions
-              bordered
-              size="small"
-              labelStyle={{ width: 200 }}
-              className="md:w-2/3 sm:w-full"
-            >
-              <Descriptions.Item label="Total" span={3}>
-                {formatToMoneyDecimal(totalFinal)}
-              </Descriptions.Item>
-
-              <Descriptions.Item label="Total Payment" span={3}>
-                {formatToMoneyDecimal(totalPayment)}
-              </Descriptions.Item>
-
-              <Descriptions.Item label="Total After Payment" span={3}>
-                {formatToMoneyDecimal(totalAfterPayment)}
-              </Descriptions.Item>
-            </Descriptions>
-          </Card>
+        <Col xs={24} xl={12}>
+          <SalePayments
+            control={control}
+            errors={errors}
+            totalFinal={totalFinal}
+            totalPayment={totalPayment}
+            totalAfterPayment={totalAfterPayment}
+          />
         </Col>
 
         {/* Confirmation */}
-        <Col xs={24} md={12}>
+        <Col xs={24} xl={12}>
           <Card
             title={
-              <div className="flex justify-between">
-                <span>Confirmation</span>
+              <div className="flex items-center gap-2">
+                <CheckSquareOutlined className="text-purple-500" />
+                <span className="font-semibold">{t("sales.confirmation")}</span>
               </div>
             }
+            className="border-l-4 border-l-purple-500"
           >
             <Row>
               <Col xs={24}>
+                <AddSaleFiles sale={saleById} onSetFileList={setFileList} />
+              </Col>
+            </Row>
+
+            <Divider orientation="left" className="my-2">
+              {t("common.note")}
+            </Divider>
+
+            <Row className="mt-2">
+              <Col xs={24}>
                 <TextareaCustomAntd
                   controller={{ control, name: "note" }}
-                  label="Note"
+                  label={t("common.note")}
                   divClassName="mt-0"
-                  placeholder={"Enter any note if you need"}
+                  placeholder={t("placeholders.enterNote")}
                   errorMessage={errors?.note?.message}
                   maxLength={1000}
                 />
               </Col>
             </Row>
 
+            <Row className="mt-2">
+              <Col xs={24}>
+                <TextareaCustomAntd
+                  controller={{ control, name: "noteToCustomer" }}
+                  label={t("sales.noteToCustomer")}
+                  divClassName="mt-0"
+                  placeholder={t("placeholders.enterNote")}
+                  errorMessage={errors?.noteToCustomer?.message}
+                  maxLength={1000}
+                />
+              </Col>
+            </Row>
+
+            <Divider orientation="left" className="my-2">
+              {t("sales.tagsAndCategories")}
+            </Divider>
+
             <Row>
-              <Col xs={24} md={8}>
+              <Col xs={24}>
+                <SelectCustomAntd<ICustomer>
+                  controller={{ control, name: "tagsIds" }}
+                  label={t("sales.tags")}
+                  divClassName="mt-0"
+                  errorMessage={errors.tagsIds?.message}
+                  placeholder={t("sales.selectTags")}
+                  mode="multiple"
+                >
+                  {sortArray(tags, "name").map((tag: ITag) => (
+                    <Select.Option key={tag._id} value={tag._id}>
+                      <TagTagCustomAntd tag={tag} useTag={false} />
+                    </Select.Option>
+                  ))}
+                </SelectCustomAntd>
+              </Col>
+            </Row>
+
+            <Row>
+              <Col xs={24}>
+                <SelectCustomAntd<ICategory>
+                  controller={{ control, name: "categoriesIds" }}
+                  label={t("sales.categories")}
+                  divClassName="mt-1"
+                  errorMessage={errors.categoriesIds?.message}
+                  placeholder={t("sales.selectCategories")}
+                  mode="multiple"
+                  loading={isLoadingCategories}
+                >
+                  {sortArray(categories, "name").map((category: ICategory) => (
+                    <Select.Option key={category._id} value={category._id}>
+                      <TagCategoryCustomAntd
+                        category={category}
+                        useTag={false}
+                      />
+                    </Select.Option>
+                  ))}
+                </SelectCustomAntd>
+              </Col>
+            </Row>
+
+            <Divider orientation="left" className="my-2">
+              {t("common.status")}
+            </Divider>
+
+            <Row gutter={[16, 8]}>
+              <Col xs={24} md={12}>
                 <SelectCustomAntd
                   controller={{
                     control,
                     name: `status`,
                   }}
-                  label="Sale Status"
+                  label={t("sales.saleStatus")}
                   errorMessage={errors?.status?.message}
-                  placeholder={"Select sale status"}
-                  style={{ width: 200 }}
+                  placeholder={t("sales.selectSaleStatus")}
+                  style={{ width: "100%" }}
                 >
                   {Object.keys(SalesEnum.Status).map((status: string) => (
                     <Select.Option key={status} value={status}>
-                      <span className="mr-1">
-                        {SalesEnum.StatusLabels[status as SalesEnum.Status]}
-                      </span>
-
-                      <Badge
+                      <LabelBadgeCustomAntd
+                        label={t(
+                          SalesEnum.StatusLabels[status as SalesEnum.Status],
+                        )}
                         color={
                           SalesEnum.StatusColors[status as SalesEnum.Status]
                         }
@@ -1098,31 +2005,38 @@ export default function CreateSalePage() {
                     </Select.Option>
                   ))}
                 </SelectCustomAntd>
+
+                {saleById?.completedAt && (
+                  <Tooltip title={t("sales.completedAt")}>
+                    <small className="ml-1 italic">
+                      {moment(saleById.completedAt).format(
+                        DatesEnum.Format.DDMMYYYYhhmmss,
+                      )}
+                    </small>
+                  </Tooltip>
+                )}
               </Col>
 
-              <Col xs={24} md={8}>
+              <Col xs={24} md={12}>
                 <SelectCustomAntd
                   controller={{
                     control,
                     name: `paymentStatus`,
                   }}
-                  label="Payment Status"
-                  errorMessage={errors?.status?.message}
-                  placeholder={"Select payment status"}
-                  style={{ width: 200 }}
+                  label={t("sales.paymentStatus")}
+                  errorMessage={errors?.paymentStatus?.message}
+                  placeholder={t("sales.selectPaymentStatus")}
+                  style={{ width: "100%" }}
                 >
                   {Object.keys(SalesEnum.PaymentStatus).map(
                     (paymentStatus: string) => (
                       <Select.Option key={paymentStatus} value={paymentStatus}>
-                        <span className="mr-1">
-                          {
+                        <LabelBadgeCustomAntd
+                          label={t(
                             SalesEnum.PaymentStatusLabels[
                               paymentStatus as SalesEnum.PaymentStatus
-                            ]
-                          }
-                        </span>
-
-                        <Badge
+                            ],
+                          )}
                           color={
                             SalesEnum.PaymentStatusColors[
                               paymentStatus as SalesEnum.PaymentStatus
@@ -1130,48 +2044,163 @@ export default function CreateSalePage() {
                           }
                         />
                       </Select.Option>
-                    )
+                    ),
                   )}
                 </SelectCustomAntd>
               </Col>
+            </Row>
 
+            <Divider orientation="left" className="my-2">
+              {t("common.details")}
+            </Divider>
+
+            <Row gutter={[16, 8]} className="mt-3">
               <Col xs={24} md={8}>
-                <CheckboxCustomAntd
-                  controller={{ control, name: "isCreateQuote" }}
-                  label="Create Quote"
+                <InputCustomAntd
+                  controller={{ control, name: "deliveryAt" }}
+                  label={t("sales.deliveryDate")}
+                  divClassName="mt-0"
+                  type="date"
+                  placeholder={t("sales.enterDeliveryAt")}
+                  errorMessage={errors?.deliveryAt?.message}
                 />
               </Col>
-            </Row>
-            <Row>
+
               <Col xs={24} md={8}>
-                <Tooltip title="See sale resume">
-                  <Button
-                    type="primary"
-                    className="mt-4"
-                    onClick={handleSeeSaleResume}
-                  >
-                    See Resume
-                  </Button>
-                </Tooltip>
+                <InputCustomAntd
+                  controller={{ control, name: "createdDate" }}
+                  label={t("sales.createdDate")}
+                  divClassName="mt-0"
+                  type="date"
+                  placeholder={t("sales.enterCreatedDate")}
+                  errorMessage={errors?.createdDate?.message}
+                />
+              </Col>
+              <Col xs={24} md={8}>
+                <InputCustomAntd
+                  controller={{ control, name: "numberManual" }}
+                  label={t("sales.saleNumberManual")}
+                  divClassName="mt-0"
+                  placeholder={t("sales.enterSaleNumberManual")}
+                  errorMessage={errors?.numberManual?.message}
+                />
               </Col>
             </Row>
 
             <Row>
               <Col xs={24}>
+                <CheckboxCustomAntd
+                  controller={{ control, name: "isSendCustomerNotifications" }}
+                  label={t("sales.sendCustomerNotifications")}
+                  className="ml-1"
+                />
+              </Col>
+            </Row>
+
+            <Row>
+              <Divider style={{ marginTop: 15, marginBottom: 5 }} />
+              <Col xs={24}>
                 <Button
-                  type="success"
+                  type="primary"
+                  size="large"
                   disabled={!isEnableCreateSale}
-                  className="w-full text-center mt-5 h-10 font-bold text-lg"
-                  onClick={handleSubmit(onSubmit)}
+                  className="font-bold shadow-lg !bg-green-600 hover:!bg-green-700
+                    disabled:!bg-gray-200 disabled:!text-gray-400 disabled:!shadow-none
+                    dark:disabled:!bg-ink-800 dark:disabled:!text-ink-500 dark:disabled:!border-ink-700 w-full mt-2"
+                  onClick={() => callHandleSubmit(true)}
                   loading={isSubmitting}
+                  icon={<CheckCircleOutlined />}
                 >
-                  Create Sale
+                  {isEditMode ? t("sales.saveSale") : t("sales.createSaleBtn")}
                 </Button>
               </Col>
             </Row>
           </Card>
         </Col>
       </Row>
+
+      <Modal
+        title={t("sales.sale")}
+        closable={false}
+        open={isOpenSaleSuccessfullyModal}
+        cancelButtonProps={{ hidden: true }}
+        footer={
+          <div className="flex justify-end">
+            <Button
+              type="primary"
+              className="mr-2"
+              onClick={handleNewSaleAfterSubmit}
+              icon={<ShoppingCartOutlined />}
+            >
+              {t("sales.newSale")}
+            </Button>
+
+            {renderGoToSaleButton()}
+
+            <Button
+              type="primary"
+              className="ml-2"
+              onClick={() => router.push(Urls.SALES)}
+            >
+              {t("sales.goToSales")}
+            </Button>
+          </div>
+        }
+      >
+        <Alert
+          type="success"
+          icon={<CheckCircleOutlined />}
+          message={
+            <div>
+              <div>
+                {isEditMode
+                  ? t("sales.saleUpdatedSuccessfully")
+                  : t("sales.saleCreatedSuccessfully")}
+              </div>
+              <div>
+                {t("sales.saleNumberLabel")} <b>{sale?.number}</b>
+              </div>
+            </div>
+          }
+        />
+      </Modal>
+
+      <Modal
+        title={t("sales.saleSummary")}
+        open={isOpenSaleSummaryModal}
+        cancelButtonProps={{ hidden: true }}
+        onOk={() => setIsOpenSaleSummaryModal(false)}
+        onCancel={() => setIsOpenSaleSummaryModal(false)}
+        width={700}
+      >
+        <SaleSummaryByCreate
+          formSchema={watch()}
+          selectedCustomer={selectedCustomer}
+          stores={stores}
+          tags={tags}
+          subtotal={saleStoresProductsTotals.subtotal}
+          quantity={saleStoresProductsTotals.quantity}
+          totalFinal={totalFinal}
+          totalAfterDiscount={totalAfterDiscount}
+          totalPayment={totalPayment}
+          totalAfterPayment={totalAfterPayment}
+          saleNumber={saleById?.number}
+        />
+      </Modal>
+
+      <Drawer
+        open={isOpenSalesTable}
+        onClose={() => setIsOpenSalesTable(false)}
+        placement="right"
+        width={"90%"}
+      >
+        <SalesTable
+          onEdit={(sale) => {
+            setIsOpenSalesTable(false);
+            router.push(Urls.SALES_EDIT.replace(":saleId", sale._id));
+          }}
+        />
+      </Drawer>
     </Layout>
   );
 }

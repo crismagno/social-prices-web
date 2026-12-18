@@ -19,19 +19,40 @@ import Cookies from 'js-cookie';
 import { useRouter } from 'next/navigation';
 
 import handleClientError
-  from '../../../components/common/handleClientError/handleClientError';
+  from '../../../components/common/HandleClientError/HandleClientError';
 import firebaseApp from '../../../services/firebase/config';
 import {
   serviceMethodsInstance,
-} from '../../../services/social-prices-api/ServiceMethods';
+} from '../../../services/social-prices-api/service-methods';
+import {
+  IAuthLogin,
+  IAuthUserEmployee,
+} from '../../../shared/business/auth/auth.types';
+import {
+  IEmployee,
+} from '../../../shared/business/employees/employee.interface';
+import PhoneNumberEnum
+  from '../../../shared/business/shared/phone/phone-number.enum';
 import IUser from '../../../shared/business/users/user.interface';
 import UsersEnum from '../../../shared/business/users/users.enum';
 import CookiesEnum from '../../../shared/common/cookies/cookies.enum';
-import LocalStorageEnum
-  from '../../../shared/common/local-storage/local-storage.enum';
-import LocalStorageUserMethods
-  from '../../../shared/common/local-storage/methods/local-storage-user.methods';
+import {
+  localStorageMethodsInstance,
+} from '../../../shared/common/local-storage/local-storage-methods';
+import { clearAllCachedContacts } from "../../../shared/utils/google-contacts-cache/google-contacts-cache";
 import Urls from '../../../shared/common/routes-app/routes-app';
+import {
+  canSwitchToCustomerView,
+  homeUrlFor,
+  isCustomerView,
+} from "../../../shared/common/routes-app/home-url";
+import { takePostLoginRedirect } from "../../../shared/utils/auth/post-login-redirect";
+
+const VIEW_MODE_KEY: string = "socialPrices.viewMode";
+import {
+  makeRandomCode,
+  sleep,
+} from '../../../shared/utils/functions/functions';
 
 const googleProvider: GoogleAuthProvider = new GoogleAuthProvider();
 googleProvider.addScope("https://www.googleapis.com/auth/contacts.readonly");
@@ -41,31 +62,56 @@ auth.languageCode = "it";
 
 export interface IAuthContext {
   user: IUser | null;
+  employee: IEmployee | null;
+  authToken: string | null;
   isLogged: boolean;
   isLoading: boolean;
   loginGoogle: () => Promise<void>;
   validateSignInCode: (codeValue: string) => Promise<boolean>;
-  login: (username: string, password: string) => Promise<void>;
-  create: (username: string, password: string) => Promise<void>;
+  validateSignInEmployeeCode: (codeValue: string) => Promise<boolean>;
+  login: (emailOrUsername: string, password: string) => Promise<void>;
+  loginEmployee: (username: string, password: string) => Promise<void>;
+  create: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   setUser: (user: IUser | null) => void;
+  setEmployee: (employee: IEmployee | null) => void;
   updateUserSession: (newUser: IUser | null) => void;
+  updateEmployeeSession: (newEmployee: IEmployee | null) => void;
+  // Customer screens are shown: a CUSTOMER account, or a company owner in the
+  // customer view. Employees are never customers.
+  isCustomer: boolean;
+  // Only a company's owner can look at the account as a customer.
+  canSwitchView: boolean;
+  viewMode: UsersEnum.Type;
+  switchViewMode: (viewMode: UsersEnum.Type) => void;
 }
 
 const AuthContext = createContext<IAuthContext>({
   user: null,
+  employee: null,
+  authToken: null,
   isLoading: true,
   isLogged: false,
   validateSignInCode: async (codeValue: string): Promise<any> => {},
+  validateSignInEmployeeCode: async (codeValue: string): Promise<any> => {},
   setUser: (user: IUser | null): void => {},
+  setEmployee: (employee: IEmployee | null): void => {},
   updateUserSession: (newUser: IUser | null): void => {},
+  updateEmployeeSession: (newEmployee: IEmployee | null): void => {},
+  isCustomer: false,
+  canSwitchView: false,
+  viewMode: UsersEnum.Type.COMPANY,
+  switchViewMode: (): void => {},
   loginGoogle: async (): Promise<void> => {},
   logout: async (): Promise<void> => {},
   login: async (): Promise<void> => {},
+  loginEmployee: async (): Promise<void> => {},
   create: async (): Promise<void> => {},
 });
 
-const __normalizeUser = async (userFirebase: User): Promise<IUser> => {
+const __normalizeUserFromFirebase = async (
+  userFirebase: User
+): Promise<IUser> => {
   const providerToken: string = await userFirebase.getIdToken();
 
   const now: Date = new Date();
@@ -78,12 +124,11 @@ const __normalizeUser = async (userFirebase: User): Promise<IUser> => {
     avatar: userFirebase.photoURL,
     providerId: userFirebase.providerId,
     authProvider: UsersEnum.Provider.GOOGLE,
-    authToken: null,
     extraDataProvider: null,
     phoneNumbers: userFirebase.phoneNumber
       ? [
           {
-            type: UsersEnum.Type.OTHER,
+            type: PhoneNumberEnum.Type.OTHER,
             number: userFirebase.phoneNumber,
             uid: Date.now().toString(),
             messengers: [],
@@ -98,8 +143,12 @@ const __normalizeUser = async (userFirebase: User): Promise<IUser> => {
     loggedByAuthProvider: UsersEnum.Provider.GOOGLE,
     _id: userFirebase.uid,
     about: null,
+    idNumber: null,
+    cpf: null,
+    cnpj: null,
     createdAt: now,
     updatedAt: now,
+    type: UsersEnum.Type.COMPANY,
   };
 };
 
@@ -113,11 +162,33 @@ const __managerCookie = (isLogged: boolean) => {
   }
 };
 
-const __managerLocalStorage = (user: IUser | null) => {
-  if (user) {
-    localStorage.setItem(LocalStorageEnum.keys.USER, JSON.stringify(user));
+const __managerLocalStorage = (
+  params: {
+    user: IUser | null;
+    employee: IEmployee | null;
+    authToken: string | null;
+  } | null = null
+) => {
+  if (params?.user) {
+    localStorageMethodsInstance.localStorageUserMethods.setUser(params.user);
   } else {
-    localStorage.removeItem(LocalStorageEnum.keys.USER);
+    localStorageMethodsInstance.localStorageUserMethods.removeUser();
+  }
+
+  if (params?.employee) {
+    localStorageMethodsInstance.localStorageEmployeeMethods.setEmployee(
+      params.employee
+    );
+  } else {
+    localStorageMethodsInstance.localStorageEmployeeMethods.removeEmployee();
+  }
+
+  if (params?.authToken) {
+    localStorageMethodsInstance.localStorageAuthTokenMethods.setAuthToken(
+      params.authToken
+    );
+  } else {
+    localStorageMethodsInstance.localStorageAuthTokenMethods.removeAuthToken();
   }
 };
 
@@ -127,108 +198,176 @@ const __mergeUserUpdated = (currentUser: IUser, newUser: IUser): IUser => {
     providerId: currentUser.providerId,
     providerToken: currentUser.providerToken,
     loggedByAuthProvider: currentUser.loggedByAuthProvider,
-    authToken:
-      newUser.authToken && newUser.authToken !== currentUser.authToken
-        ? newUser.authToken
-        : currentUser.authToken,
   };
 };
 
 export const AuthProvider = ({ children }: { children?: any }) => {
   const [user, setUser] = useState<IUser | null>(null);
 
+  const [employee, setEmployee] = useState<IEmployee | null>(null);
+
+  const [authToken, setAuthToken] = useState<string | null>(null);
+
   const [isLoading, setIsLoading] = useState<boolean>(true);
+
+  // Kept in this browser only, so a reload stays in the same view.
+  const [viewMode, setViewMode] = useState<UsersEnum.Type>(() => {
+    try {
+      return localStorage.getItem(VIEW_MODE_KEY) === UsersEnum.Type.CUSTOMER
+        ? UsersEnum.Type.CUSTOMER
+        : UsersEnum.Type.COMPANY;
+    } catch {
+      return UsersEnum.Type.COMPANY;
+    }
+  });
+
+  const _rememberViewMode = (newViewMode: UsersEnum.Type): void => {
+    setViewMode(newViewMode);
+
+    try {
+      localStorage.setItem(VIEW_MODE_KEY, newViewMode);
+    } catch {
+      // Private mode or blocked storage: the view just is not remembered.
+    }
+  };
 
   const [isLogged, setIsLogged] = useState<boolean>(false);
 
   const router = useRouter();
 
-  const _settingSession = (user: IUser | null) => {
-    if (user?.email) {
-      setUser(user);
+  const _settingSession = (
+    params: {
+      user: IUser | null;
+      employee: IEmployee | null;
+      authToken: string | null;
+    } | null = null
+  ): string | null => {
+    if (params?.user?.email) {
+      setUser(params.user);
+      setEmployee(params.employee);
+      setAuthToken(params.authToken);
       __managerCookie(true);
-      __managerLocalStorage(user);
-      setIsLoading(false);
+      __managerLocalStorage(params);
       setIsLoading(false);
       setIsLogged(true);
-      return user.email;
+
+      return params.user.email;
     }
 
     setUser(null);
+    setEmployee(null);
+    setAuthToken(null);
     __managerCookie(false);
-    __managerLocalStorage(null);
+    __managerLocalStorage();
     setIsLoading(false);
     setIsLogged(false);
+
     return null;
   };
 
-  const _validateToken = async (userParam: IUser): Promise<IUser | null> => {
+  const _validateToken = async (
+    userParam: IUser,
+    authTokenParam: string
+  ): Promise<IUser | null> => {
     try {
       setIsLoading(true);
 
-      if (!userParam.authToken) {
-        _settingSession(null);
+      if (!userParam || !authTokenParam) {
+        _settingSession();
         return null;
       }
 
       const isValidToken: boolean =
         await serviceMethodsInstance.authServiceMethods.validateToken(
-          userParam.authToken
+          authTokenParam
         );
 
       if (isValidToken) {
-        const userResponse: IUser =
-          await serviceMethodsInstance.usersServiceMethods.getUser();
+        const response: IAuthUserEmployee =
+          await serviceMethodsInstance.authServiceMethods.getAuthUserEmployee();
 
-        const newUser: IUser = __mergeUserUpdated(userParam, userResponse);
+        const newUser: IUser = __mergeUserUpdated(userParam, response.user);
 
-        _settingSession(newUser);
-        return newUser;
+        _settingSession({
+          authToken:
+            localStorageMethodsInstance.localStorageAuthTokenMethods.getAuthToken(),
+          employee: response.employee,
+          user: newUser,
+        });
+
+        return response.user;
       }
 
-      _settingSession(null);
+      _settingSession();
 
       if (userParam?.authProvider === UsersEnum.Provider.GOOGLE) {
         await signOut(auth);
       }
 
       router.push(Urls.LOGIN);
+
       return null;
     } catch (error: any) {
-      return null;
+      // The API could not be asked (starting up, no network): that says
+      // nothing about the session, so it stays as it was stored instead of
+      // leaving a signed in user on the login. A token that is really over is
+      // refused by the next request.
+      _settingSession({
+        authToken: authTokenParam,
+        employee:
+          localStorageMethodsInstance.localStorageEmployeeMethods.getEmployee(),
+        user: userParam,
+      });
+
+      return userParam;
     } finally {
       setIsLoading(false);
     }
   };
 
-  const _settingSessionFirebase = async (userFirebase: User | null) => {
+  const _settingSessionFirebase = async (
+    userFirebase: User | null
+  ): Promise<string | null | undefined> => {
     const userFromLocalStorage: IUser | null =
-      LocalStorageUserMethods.getUser();
+      localStorageMethodsInstance.localStorageUserMethods.getUser();
 
-    if (userFirebase?.email && userFromLocalStorage) {
-      const userNormalized: IUser = await __normalizeUser(userFirebase);
+    const authTokenFromLocalStorage: string | null =
+      localStorageMethodsInstance.localStorageAuthTokenMethods.getAuthToken();
+
+    if (
+      userFirebase?.email &&
+      userFromLocalStorage &&
+      authTokenFromLocalStorage
+    ) {
+      const userNormalized: IUser = await __normalizeUserFromFirebase(
+        userFirebase
+      );
 
       userFromLocalStorage.providerId = userNormalized.providerId;
       userFromLocalStorage.providerToken = userNormalized.providerToken;
 
       const userValidateToken: IUser | null = await _validateToken(
-        userFromLocalStorage
+        userFromLocalStorage,
+        authTokenFromLocalStorage
       );
 
       return userValidateToken?.email;
     }
 
-    _settingSession(null);
+    _settingSession();
+
     return null;
   };
 
   const _createOrSignInUserByLoginGoogle = async (userFirebase: User) => {
-    const userNormalized: IUser = await __normalizeUser(userFirebase);
+    const userNormalized: IUser = await __normalizeUserFromFirebase(
+      userFirebase
+    );
 
-    const responseUser: IUser =
+    const response: IAuthLogin =
       await serviceMethodsInstance.authServiceMethods.signUp({
         email: `${userNormalized.email}`,
-        password: `${process.env.NEXT_PUBLIC_SOCIAL_PRICES_SIGN_UP_PASSWORD_TEMP}`,
+        password: makeRandomCode(10),
         authProvider: userNormalized.authProvider,
         avatar: userNormalized.avatar,
         extraDataProvider: userNormalized.extraDataProvider,
@@ -237,11 +376,13 @@ export const AuthProvider = ({ children }: { children?: any }) => {
         about: null,
       });
 
-    responseUser.providerId = userNormalized.providerId;
-    responseUser.providerToken = userNormalized.providerToken;
-    responseUser.loggedByAuthProvider = UsersEnum.Provider.GOOGLE;
+    response.user.providerId = userNormalized.providerId;
+    response.user.providerToken = userNormalized.providerToken;
+    response.user.loggedByAuthProvider = UsersEnum.Provider.GOOGLE;
 
-    setUser(responseUser);
+    setUser(response.user);
+    setEmployee(response.employee);
+    setAuthToken(response.authToken);
 
     router.push(Urls.VALIDATE_SIGN_IN_CODE);
 
@@ -261,19 +402,21 @@ export const AuthProvider = ({ children }: { children?: any }) => {
     }
   };
 
-  const login = async (username: string, password: string) => {
+  const login = async (emailOrUsername: string, password: string) => {
     try {
       setIsLoading(true);
 
-      const response: IUser =
+      const response: IAuthLogin =
         await serviceMethodsInstance.authServiceMethods.signIn(
-          username,
+          emailOrUsername,
           password
         );
 
-      response.loggedByAuthProvider = UsersEnum.Provider.SOCIAL_PRICES;
+      response.user.loggedByAuthProvider = UsersEnum.Provider.SOCIAL_PRICES;
 
-      setUser(response);
+      setUser(response.user);
+      setEmployee(response.employee);
+      setAuthToken(response.authToken);
 
       router.push(Urls.VALIDATE_SIGN_IN_CODE);
     } catch (error: any) {
@@ -283,11 +426,38 @@ export const AuthProvider = ({ children }: { children?: any }) => {
     }
   };
 
-  const create = async (email: string, password: string) => {
+  const loginEmployee = async (username: string, password: string) => {
     try {
       setIsLoading(true);
 
-      const response: IUser =
+      const response: IAuthLogin =
+        await serviceMethodsInstance.authServiceMethods.signInEmployee(
+          username,
+          password
+        );
+
+      response.user.loggedByAuthProvider = UsersEnum.Provider.SOCIAL_PRICES;
+
+      setUser(response.user);
+      setEmployee(response.employee);
+      setAuthToken(response.authToken);
+
+      router.push(Urls.VALIDATE_SIGN_IN_EMPLOYEE_CODE);
+    } catch (error: any) {
+      throw error;
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const create = async (
+    email: string,
+    password: string,
+  ) => {
+    try {
+      setIsLoading(true);
+
+      const response: IAuthLogin =
         await serviceMethodsInstance.authServiceMethods.signUp({
           email: email,
           password,
@@ -299,9 +469,11 @@ export const AuthProvider = ({ children }: { children?: any }) => {
           uid: null,
         });
 
-      response.loggedByAuthProvider = UsersEnum.Provider.SOCIAL_PRICES;
+      response.user.loggedByAuthProvider = UsersEnum.Provider.SOCIAL_PRICES;
 
-      setUser(response);
+      setUser(response.user);
+      setEmployee(response.employee);
+      setAuthToken(response.authToken);
 
       router.push(Urls.VALIDATE_SIGN_IN_CODE);
     } catch (error: any) {
@@ -319,7 +491,10 @@ export const AuthProvider = ({ children }: { children?: any }) => {
         await signOut(auth);
       }
 
-      _settingSession(null);
+      _settingSession();
+
+      // Contacts kept in the browser belong to the person who just left.
+      await clearAllCachedContacts();
 
       router.push(Urls.LOGIN);
     } catch (error: any) {
@@ -332,7 +507,7 @@ export const AuthProvider = ({ children }: { children?: any }) => {
 
   const validateSignInCode = async (codeValue: string): Promise<boolean> => {
     try {
-      if (!user?.authToken) {
+      if (!user || !authToken) {
         router.push(Urls.LOGIN);
         return false;
       }
@@ -341,7 +516,7 @@ export const AuthProvider = ({ children }: { children?: any }) => {
 
       const isValidateSignInCode: boolean =
         await serviceMethodsInstance.authServiceMethods.validateSignInCode(
-          user.authToken,
+          authToken,
           codeValue
         );
 
@@ -349,16 +524,32 @@ export const AuthProvider = ({ children }: { children?: any }) => {
         return false;
       }
 
-      const userResponse: IUser =
-        await serviceMethodsInstance.usersServiceMethods.getUserByToken(
-          user.authToken!
+      const response: IAuthLogin =
+        await serviceMethodsInstance.authServiceMethods.getAuthLoginByToken(
+          authToken
         );
 
-      const newUser: IUser = __mergeUserUpdated(user, userResponse);
+      const newUser: IUser = __mergeUserUpdated(user, response.user);
 
-      _settingSession(newUser);
+      _settingSession({
+        authToken: response.authToken,
+        employee: response.employee,
+        user: newUser,
+      });
 
-      router.push(Urls.DASHBOARD);
+      _rememberViewMode(UsersEnum.Type.COMPANY);
+
+      const isCustomerAccount: boolean =
+        newUser.type === UsersEnum.Type.CUSTOMER;
+
+      // The page asked for before the login, when there was one, else home.
+      router.push(
+        takePostLoginRedirect(isCustomerAccount) ??
+          homeUrlFor(isCustomerAccount),
+      );
+
+      await sleep(5000);
+
       return true;
     } catch (error: any) {
       throw error;
@@ -367,19 +558,106 @@ export const AuthProvider = ({ children }: { children?: any }) => {
     }
   };
 
-  const updateUserSession = (newUser: IUser | null): void => {
+  const updateUserSession = (newUser: IUser | null) => {
     if (!newUser) {
       return;
     }
 
     if (!user) {
-      _settingSession(null);
+      _settingSession();
       return;
     }
 
     const userUpdated: IUser = __mergeUserUpdated(user, newUser);
 
-    _settingSession(userUpdated);
+    _settingSession({
+      authToken:
+        localStorageMethodsInstance.localStorageAuthTokenMethods.getAuthToken(),
+      employee:
+        localStorageMethodsInstance.localStorageEmployeeMethods.getEmployee(),
+      user: userUpdated,
+    });
+  };
+
+  const validateSignInEmployeeCode = async (
+    codeValue: string
+  ): Promise<boolean> => {
+    try {
+      if (!user || !authToken) {
+        router.push(Urls.LOGIN_EMPLOYEE);
+        return false;
+      }
+
+      setIsLoading(true);
+
+      const isValidateSignInEmployeeCode: boolean =
+        await serviceMethodsInstance.authServiceMethods.validateSignInEmployeeCode(
+          authToken,
+          codeValue
+        );
+
+      if (!isValidateSignInEmployeeCode) {
+        return false;
+      }
+
+      const response: IAuthLogin =
+        await serviceMethodsInstance.authServiceMethods.getAuthLoginByToken(
+          authToken
+        );
+
+      const newUser: IUser = __mergeUserUpdated(user, response.user);
+
+      _settingSession({
+        authToken: response.authToken,
+        employee: response.employee,
+        user: newUser,
+      });
+
+      _rememberViewMode(UsersEnum.Type.COMPANY);
+
+      const isCustomerAccount: boolean =
+        newUser.type === UsersEnum.Type.CUSTOMER;
+
+      // The page asked for before the login, when there was one, else home.
+      router.push(
+        takePostLoginRedirect(isCustomerAccount) ??
+          homeUrlFor(isCustomerAccount),
+      );
+
+      await sleep(5000);
+
+      return true;
+    } catch (error: any) {
+      throw error;
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // A company owner looks at the account as a customer or as a company. Only
+  // the screens change: nothing is saved on the account, the token is the same.
+  const switchViewMode = (newViewMode: UsersEnum.Type): void => {
+    _rememberViewMode(newViewMode);
+
+    router.push(homeUrlFor(newViewMode === UsersEnum.Type.CUSTOMER));
+  };
+
+  const updateEmployeeSession = (newEmployee: IEmployee | null) => {
+    if (!newEmployee) {
+      return;
+    }
+
+    if (!employee) {
+      _settingSession();
+      return;
+    }
+
+    _settingSession({
+      authToken:
+        localStorageMethodsInstance.localStorageAuthTokenMethods.getAuthToken(),
+      employee: newEmployee,
+      user: localStorageMethodsInstance.localStorageUserMethods.getUser(),
+    });
   };
 
   /**
@@ -391,15 +669,18 @@ export const AuthProvider = ({ children }: { children?: any }) => {
     );
 
     if (hasNoCookieAuth) {
-      _settingSession(null);
+      _settingSession();
       return;
     }
 
     const userFromLocalStorage: IUser | null =
-      LocalStorageUserMethods.getUser();
+      localStorageMethodsInstance.localStorageUserMethods.getUser();
 
-    if (!userFromLocalStorage) {
-      _settingSession(null);
+    const authTokenFromLocalStorage: string | null =
+      localStorageMethodsInstance.localStorageAuthTokenMethods.getAuthToken();
+
+    if (!userFromLocalStorage || !authTokenFromLocalStorage) {
+      _settingSession();
       return;
     }
 
@@ -411,7 +692,7 @@ export const AuthProvider = ({ children }: { children?: any }) => {
       return () => cancel();
     }
 
-    await _validateToken(userFromLocalStorage);
+    await _validateToken(userFromLocalStorage, authTokenFromLocalStorage);
   }, []);
 
   useEffect(() => {
@@ -422,15 +703,25 @@ export const AuthProvider = ({ children }: { children?: any }) => {
     <AuthContext.Provider
       value={{
         user,
+        employee,
+        authToken,
         isLogged,
-        loginGoogle,
         isLoading,
-        logout,
+        loginGoogle,
         login,
+        loginEmployee,
         create,
+        logout,
         validateSignInCode,
+        validateSignInEmployeeCode,
         setUser,
         updateUserSession,
+        setEmployee,
+        updateEmployeeSession,
+        isCustomer: isCustomerView(user, employee, viewMode),
+        canSwitchView: canSwitchToCustomerView(user, employee),
+        viewMode,
+        switchViewMode,
       }}
     >
       {children}

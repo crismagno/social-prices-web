@@ -1,11 +1,14 @@
 "use client";
 
-import axios, { AxiosRequestConfig, AxiosResponse } from "axios";
+import axios, {
+  AxiosRequestConfig,
+  AxiosResponse,
+} from 'axios';
 
 export default class FetchAxios {
   //#region Private Properties
 
-  private _defaultConfig: AxiosRequestConfig<any>;
+  private readonly _defaultConfig: AxiosRequestConfig<any>;
 
   //#endregion
 
@@ -59,6 +62,22 @@ export default class FetchAxios {
     config = this._getConfig<D>(config);
 
     const response: AxiosResponse<T, D> = await axios.put<T>(url, data, config);
+
+    return response;
+  }
+
+  public async patch<T = any, D = any>(
+    url: string,
+    data?: any,
+    config?: AxiosRequestConfig<D>
+  ): Promise<AxiosResponse<T, D>> {
+    config = this._getConfig<D>(config);
+
+    const response: AxiosResponse<T, D> = await axios.patch<T>(
+      url,
+      data,
+      config
+    );
 
     return response;
   }

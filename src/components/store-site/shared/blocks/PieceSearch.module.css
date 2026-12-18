@@ -1,0 +1,14 @@
+/* A search section: the field in the room the section gives it. */
+.piece {
+  display: flex;
+  width: 100%;
+}
+
+.center {
+  justify-content: center;
+}
+
+/* Without a width of its own, the field is a comfortable line long. */
+.search {
+  width: var(--search-width, min(100%, 560px));
+}

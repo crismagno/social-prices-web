@@ -1,0 +1,175 @@
+/*
+ * Slides side by side, one in the middle at a time. The track scrolls and
+ * snaps on its own (touch, trackpad, keyboard); the pointer drags it and the
+ * arrows and dots step it.
+ */
+.slider {
+  /* The slides are sized by the room the slider has, not by the screen. */
+  container-type: inline-size;
+  --slide-w: min(86cqi, 880px);
+}
+
+.track {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  /* Room on both ends, so the first and the last can sit in the middle. */
+  padding: 4px calc((100cqi - var(--slide-w)) / 2) 8px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  cursor: grab;
+  outline-offset: 4px;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Under the pointer the track follows the hand, and snaps when let go. */
+.track[data-dragging] {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.slide {
+  display: flex;
+  flex: 0 0 var(--slide-w);
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 28px;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  scroll-snap-align: center;
+  opacity: 0.45;
+  transition: opacity 0.45s ease;
+}
+
+.slide[data-active] {
+  opacity: 1;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  /* The picture is not picked up when the slide is dragged. */
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 24px 28px 28px;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(20px, 3cqi, 30px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  opacity: 0.8;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: var(--slide-w);
+  margin: 18px auto 0;
+}
+
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* A dot small to the eye, with room around it for a finger. */
+.dot {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.3;
+  transition:
+    opacity 0.3s ease,
+    width 0.3s ease;
+}
+
+.dot[aria-current="true"]::before {
+  width: 20px;
+  opacity: 0.9;
+}
+
+.arrows {
+  display: flex;
+  flex: none;
+  gap: 10px;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  color: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.arrow:hover:not(:disabled) {
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.dot:focus-visible,
+.arrow:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .dot::before {
+    transition: none;
+  }
+}

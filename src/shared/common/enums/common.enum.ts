@@ -5,8 +5,18 @@ namespace CommonEnum {
   }
 
   export const YesNoLabels = {
-    [YesNo.YES]: "Yes",
-    [YesNo.NO]: "No",
+    [YesNo.YES]: "common.yes",
+    [YesNo.NO]: "common.no",
+  };
+
+  export enum QuantityOrTotal {
+    QUANTITY = "QUANTITY",
+    TOTAL = "TOTAL",
+  }
+
+  export const QuantityOrTotalLabels = {
+    [QuantityOrTotal.QUANTITY]: "common.quantity",
+    [QuantityOrTotal.TOTAL]: "common.total",
   };
 }
 

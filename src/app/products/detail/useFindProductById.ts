@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
 
-import handleClientError from "../../../components/common/handleClientError/handleClientError";
-import { serviceMethodsInstance } from "../../../services/social-prices-api/ServiceMethods";
+import handleClientError from "../../../components/common/HandleClientError/HandleClientError";
+import { serviceMethodsInstance } from "../../../services/social-prices-api/service-methods";
 import { IProduct } from "../../../shared/business/products/products.interface";
 
 export const useFindProductById = (
-  productsId: string | null
+  productId: string | null
 ): {
   isLoading: boolean;
   product: IProduct | null;
-  fetchFindProductById: () => void;
+  fetchFindProductById: () => Promise<void>;
 } => {
   const [product, setProduct] = useState<IProduct | null>(null);
 
@@ -19,10 +19,10 @@ export const useFindProductById = (
     try {
       setIsLoading(true);
 
-      if (productsId) {
-        const response: IProduct =
+      if (productId) {
+        const response: IProduct | null =
           await serviceMethodsInstance.productsServiceMethods.findById(
-            productsId
+            productId
           );
 
         setProduct(response);
@@ -32,7 +32,7 @@ export const useFindProductById = (
     } finally {
       setIsLoading(false);
     }
-  }, [productsId]);
+  }, [productId]);
 
   useEffect(() => {
     fetchFindProductById();

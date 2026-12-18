@@ -1,6 +1,6 @@
 import { Tag, Tooltip } from "antd";
 
-import { PlusCircleOutlined } from "@ant-design/icons";
+import { BlockOutlined, QuestionCircleOutlined } from "@ant-design/icons";
 
 import { ICategory } from "../../../shared/business/categories/categories.interface";
 
@@ -12,11 +12,17 @@ export const TagCategoryCustomAntd: React.FC<Props> = ({
   category,
   useTag = true,
 }) => {
+  const categoryColor: string = category.color ?? "";
+
+  const icon: JSX.Element = <BlockOutlined style={{ color: categoryColor }} />;
+
   if (useTag) {
     return (
       <Tooltip title={category.description}>
-        <Tag icon={category.ownerUserId ? <PlusCircleOutlined /> : null}>
+        <Tag icon={icon}>
           {category.name}
+
+          {category.description && <QuestionCircleOutlined className="ml-1" />}
         </Tag>
       </Tooltip>
     );
@@ -24,9 +30,7 @@ export const TagCategoryCustomAntd: React.FC<Props> = ({
 
   return (
     <Tooltip title={category.description}>
-      {category.ownerUserId && (
-        <PlusCircleOutlined style={{ marginRight: 5 }} />
-      )}
+      {icon}
       {category.name}
     </Tooltip>
   );

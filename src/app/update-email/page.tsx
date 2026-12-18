@@ -2,21 +2,27 @@
 
 import { useState } from "react";
 
-import { message } from "antd";
+import { App } from "antd";
 import { useRouter } from "next/navigation";
 
 import AuthInput from "../../components/common/AuthInput/AuthInput";
+import Avatar from "../../components/common/Avatar/Avatar";
 import ButtonCommon from "../../components/common/ButtonCommon/ButtonCommon";
-import handleClientError from "../../components/common/handleClientError/handleClientError";
+import handleClientError from "../../components/common/HandleClientError/HandleClientError";
 import HrCustom from "../../components/common/HrCustom/HrCustom";
 import Loading from "../../components/common/Loading/Loading";
+import { Logo1 } from "../../components/common/Logo/Logo1";
 import useAuthData from "../../data/context/auth/useAuthData";
-import { serviceMethodsInstance } from "../../services/social-prices-api/ServiceMethods";
+import useLanguageData from "../../data/context/language/useLanguageData";
+import { serviceMethodsInstance } from "../../services/social-prices-api/service-methods";
 import IUser from "../../shared/business/users/user.interface";
 
 export default function UpdateEmailPage() {
-  const { updateUserSession } = useAuthData();
+  const { updateUserSession, user } = useAuthData();
 
+  const { t } = useLanguageData();
+
+  const { message } = App.useApp();
   const router = useRouter();
 
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
@@ -37,7 +43,7 @@ export default function UpdateEmailPage() {
 
       if (!email.trim()) {
         setCodeValue("");
-        message.warning("Please fill email.");
+        message.warning(t("auth.pleaseFillEmail"));
         return;
       }
 
@@ -47,9 +53,9 @@ export default function UpdateEmailPage() {
 
       setIsSentUpdateEmail(true);
 
-      message.success("Code to update email was sent to your email.");
+      message.success(t("auth.codeToUpdateEmailSent"));
     } catch (error: any) {
-      message.error("Error when attempt send update email code.");
+      message.error(t("auth.errorSendUpdateEmailCode"));
     } finally {
       setIsSubmitting(false);
     }
@@ -62,7 +68,7 @@ export default function UpdateEmailPage() {
       setIsSubmitting(true);
 
       if (!email.trim() || !codeValue.trim() || !newEmail.trim()) {
-        message.warning("Please fill input values.");
+        message.warning(t("auth.pleaseFillInputValues"));
         return;
       }
 
@@ -73,7 +79,7 @@ export default function UpdateEmailPage() {
           newEmail,
         });
 
-      message.success("Your email has been reset.");
+      message.success(t("auth.emailHasBeenReset"));
 
       updateUserSession(newUser);
 
@@ -87,23 +93,26 @@ export default function UpdateEmailPage() {
 
   return (
     <div
-      className="h-screen w-screen flex flex-col justify-center items-center 
-        bg-gradient-to-r from-teal-100 to-slate-200"
+      className="h-screen w-screen flex flex-col justify-between items-center 
+        bg-gradient-to-r from-teal-100 to-slate-200 dark:from-ink-925 dark:to-ink-850"
     >
+      <div />
+
       <div className="flex flex-col justify-center items-center lg:w-1/4 md:w-1/2">
         <div
           className="flex flex-col justify-center items-center 
           w-full h-full p-3 shadow-2xl bg-white rounded-lg"
         >
-          <span className="text-lg text-center mt-6">Update Email</span>
+          <span className="text-lg text-center mt-6 mb-4">{t("auth.updateEmail")}</span>
+          <Avatar src={user?.avatar} alt="Image logo" width={100} />
 
           <form onSubmit={handleSendUpdateEmailCode} className="w-full">
             <AuthInput
               value={email}
               onChange={setEmail}
-              placeholder="Type your email"
+              placeholder={t("auth.typeYourEmail")}
               disabled={isSubmitting}
-              label="Email"
+              label={t("common.email")}
               divClassName="w-full"
             />
 
@@ -115,7 +124,7 @@ export default function UpdateEmailPage() {
               {isSubmitting ? (
                 <Loading height={30} width={30} />
               ) : (
-                "Send update email code"
+                t("auth.sendUpdateEmailCode")
               )}
             </button>
           </form>
@@ -127,18 +136,18 @@ export default function UpdateEmailPage() {
               <AuthInput
                 value={codeValue}
                 onChange={setCodeValue}
-                placeholder="Type code value"
+                placeholder={t("auth.typeCodeValue")}
                 disabled={isSubmitting}
-                label="Code"
+                label={t("auth.code")}
                 divClassName="w-full"
               />
 
               <AuthInput
                 value={newEmail}
                 onChange={setNewEmail}
-                placeholder="Type your new email"
+                placeholder={t("auth.typeYourNewEmail")}
                 disabled={isSubmitting}
-                label="New Email"
+                label={t("auth.newEmail")}
                 divClassName="w-full"
               />
 
@@ -153,7 +162,7 @@ export default function UpdateEmailPage() {
                   width: 30,
                 }}
               >
-                Update
+                {t("common.update")}
               </ButtonCommon>
             </form>
           )}
@@ -165,11 +174,16 @@ export default function UpdateEmailPage() {
           className="text-sm rounded-2xl px-4"
           onClick={() => router.back()}
           disabled={isSubmitting}
+          type="button"
           color="success"
         >
-          Go Back
+          {t("common.goBack")}
         </ButtonCommon>
       </div>
+
+      <footer>
+        <Logo1 size={50} />
+      </footer>
     </div>
   );
 }

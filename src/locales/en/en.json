@@ -1,0 +1,4751 @@
+{
+  "common": {
+    "qty": "Qty",
+    "percentage": "Percentage",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "update": "Update",
+    "search": "Search",
+    "filter": "Filter",
+    "loading": "Loading...",
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No",
+    "ok": "OK",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "actions": "Actions",
+    "status": "Status",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "address": "Address",
+    "date": "Date",
+    "price": "Price",
+    "quantity": "Quantity",
+    "total": "Total",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "tax": "Tax",
+    "shipping": "Shipping",
+    "note": "Note",
+    "description": "Description",
+    "close": "Close",
+    "apply": "Apply",
+    "clear": "Clear",
+    "reset": "Reset",
+    "upload": "Upload",
+    "download": "Download",
+    "remove": "Remove",
+    "add": "Add",
+    "view": "View",
+    "details": "Details",
+    "continue": "Continue",
+    "submit": "Submit",
+    "refresh": "Refresh",
+    "export": "Export",
+    "import": "Import",
+    "print": "Print",
+    "more": "More",
+    "less": "Less",
+    "show": "Show",
+    "hide": "Hide",
+    "select": "Select",
+    "selected": "Selected",
+    "all": "All",
+    "none": "None",
+    "or": "or",
+    "and": "and",
+    "of": "of",
+    "to": "to",
+    "from": "from",
+    "in": "in",
+    "at": "at",
+    "on": "on",
+    "by": "by",
+    "for": "for",
+    "with": "with",
+    "without": "without",
+    "new": "New",
+    "error": "Error",
+    "success": "Success",
+    "warning": "Warning",
+    "info": "Info",
+    "required": "Required",
+    "optional": "Optional",
+    "active": "Active",
+    "inactive": "Inactive",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "welcome": "Welcome",
+    "pleaseWait": "Please wait...",
+    "noData": "No data",
+    "noResults": "No results found",
+    "items": "items",
+    "goBack": "Go Back",
+    "previewImage": "Preview Image",
+    "male": "Male",
+    "female": "Female",
+    "other": "Other",
+    "pending": "Pending",
+    "stopped": "Stopped",
+    "processing": "Processing",
+    "cancelled": "Cancelled",
+    "completed": "Completed",
+    "refunded": "Refunded",
+    "started": "Started",
+    "partially": "Partially",
+    "light": "Light",
+    "dark": "Dark",
+    "cash": "Cash",
+    "card": "Card",
+    "pix": "PIX",
+    "pickup": "Pickup",
+    "manual": "Manual",
+    "shopping": "Shopping",
+    "online": "Online",
+    "physical": "Physical",
+    "hybrid": "Hybrid",
+    "mobile": "Mobile",
+    "home": "Home",
+    "business": "Business",
+    "normal": "Normal",
+    "any": "Any",
+    "admin": "Admin",
+    "master": "Master",
+    "employee": "Employee",
+    "company": "Company",
+    "news": "News",
+    "default": "Default",
+    "google": "Google",
+    "whatsapp": "Whatsapp",
+    "telegram": "Telegram",
+    "messenger": "Messenger",
+    "socialPrices": "Social Prices",
+    "birthDate": "Birth Date",
+    "editImage": "Edit Image",
+    "idNumber": "ID Number",
+    "cpf": "CPF",
+    "cnpj": "CNPJ"
+  },
+  "navigation": {
+    "allApps": "All apps",
+    "apps": "Apps",
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "profile": "Profile",
+    "settings": "Settings",
+    "notifications": "Notifications",
+    "logout": "Logout",
+    "stores": "Stores",
+    "sales": "Sales",
+    "general": "General",
+    "products": "Products",
+    "customers": "Customers",
+    "categories": "Categories",
+    "employees": "Employees",
+    "promoCodes": "Promo Codes",
+    "discounts": "Discounts",
+    "tags": "Tags",
+    "productItems": "Product Items",
+    "support": "Support",
+    "transactions": "Income and Expenses",
+    "notes": "Notes",
+    "expandMenu": "Expand menu",
+    "collapseMenu": "Collapse menu",
+    "chats": "Chats",
+    "quickMessages": "Quick messages",
+    "myPurchases": "My purchases",
+    "conversations": "Conversations",
+    "sites": "Sites"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Dashboard information",
+    "stores": "Stores",
+    "customers": "Customers",
+    "products": "Products",
+    "categories": "Categories",
+    "totalStores": "Total Stores",
+    "totalCustomers": "Total Customers",
+    "totalProducts": "Total Products",
+    "totalCategories": "Total Categories",
+    "seeStores": "See Stores",
+    "seeCustomers": "See Customers",
+    "productsSold": "Products sold",
+    "pending": "pending",
+    "chats": "Chats",
+    "sales": "Sales",
+    "seeChats": "See Chats",
+    "seeSales": "See Sales",
+    "seeProducts": "See Products",
+    "seeCategories": "See Categories",
+    "createNewStore": "Create a new Store",
+    "createNewCustomer": "Create a new Customer",
+    "createNewProduct": "Create a new Product",
+    "goodMorning": "Good morning",
+    "goodAfternoon": "Good afternoon",
+    "goodEvening": "Good evening",
+    "planUsage": "Usage of your plan limit",
+    "earnings": {
+      "title": "Result: sales, income and expenses",
+      "sales": "Sales",
+      "income": "Other income",
+      "expense": "Expenses",
+      "net": "Result",
+      "netHint": "Sales + income − expenses",
+      "noData": "No sales, income or expenses in this period.",
+      "hint": "Pending, canceled, refunded or failed sales and canceled transactions are left out.",
+      "viewDay": "Day",
+      "viewMonth": "Month",
+      "viewYear": "Year",
+      "viewYears": "Years"
+    }
+  },
+  "settings": {
+    "title": "Settings to update system",
+    "subtitle": "System settings",
+    "layout": "Layout",
+    "colorMode": "Color Mode",
+    "language": "Language",
+    "selectLanguage": "Select Language",
+    "setThemeLight": "Set theme to light",
+    "setThemeDark": "Set theme to dark",
+    "menuPosition": "Menu position",
+    "menuLeft": "Left",
+    "menuRight": "Right",
+    "menuTop": "Top",
+    "menuBottom": "Bottom",
+    "sales": "Sales",
+    "salesChartDateRange": "Sales chart period",
+    "salesChartDateRangeHint": "The period the sales chart opens with. You can still change the dates on the chart.",
+    "defaultSaleCustomer": "Default customer for new sales",
+    "defaultSaleCustomerHint": "A fast sale or a complete sale starts with this customer already selected.",
+    "noDefaultCustomer": "No default customer",
+    "removeDefaultCustomer": "Remove",
+    "saved": "Settings saved",
+    "last7Days": "Last 7 days",
+    "last30Days": "Last 30 days",
+    "last3Months": "Last 3 months",
+    "last6Months": "Last 6 months",
+    "last12Months": "Last 12 months",
+    "thisMonth": "This month",
+    "thisYear": "This year"
+  },
+  "auth": {
+    "login": "Login",
+    "loginEmployee": "Employee Login",
+    "register": "Register",
+    "forgotPassword": "Forgot Password",
+    "resetPassword": "Reset Password",
+    "changePassword": "Change Password",
+    "logout": "Logout",
+    "logoutConfirm": "Are you sure you want to logout?",
+    "username": "Username",
+    "password": "Password",
+    "rememberMe": "Remember me",
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "emailOrUsername": "Email or Username",
+    "enterWithYourAccount": "Enter with your account",
+    "createNewAccount": "Create a new account",
+    "user": "User",
+    "typeEmailOrUsername": "Type email or username",
+    "typeEmail": "Type email",
+    "typeYourPassword": "Type your password",
+    "confirmPassword": "Confirm Password",
+    "typeConfirmYourPassword": "Type confirm your password",
+    "recoverPassword": "Recover password",
+    "enterWithGoogle": "Enter with Google",
+    "enterAsEmployee": "Enter as a Employee",
+    "dontHaveAccount": "Don't you have a account?",
+    "haveAccountAlready": "I have account already!",
+    "createYourCredentials": "Create your credentials",
+    "enterWithMyCredentials": "Enter with my credentials",
+    "pleaseEnterCredentials": "Please enter with your credentials!",
+    "pleaseCheckConfirmPassword": "Please check confirm password!",
+    "selectEmployee": "Select Employee",
+    "backSearch": "Back Search",
+    "enterAsUser": "Enter as a User?",
+    "pleaseEnterEmailOrUsername": "Please enter with your email or username!",
+    "pleaseEnterCorrectCredential": "Please enter with correct credential, email or username valid",
+    "selectedEmployeeInvalid": "Selected employee invalid!",
+    "pleaseEnterPassword": "Please enter with your password!",
+    "sendRecoverPasswordCode": "Send recover password code",
+    "code": "Code",
+    "newPassword": "New Password",
+    "recover": "Recover",
+    "typeYourEmail": "Type your email",
+    "typeCodeValue": "Type code value",
+    "typeYourNewPassword": "Type your new password",
+    "pleaseFillEmail": "Please fill email.",
+    "codeToRecoverPasswordSent": "Code to recover password was sent to your email.",
+    "errorSendRecoverPasswordCode": "Error when attempt send recover password code.",
+    "pleaseFillInputValues": "Please fill input values.",
+    "passwordHasBeenReset": "Your password has been reset.",
+    "errorRecoverPassword": "Error when attempt recover password.",
+    "updateEmail": "Update Email",
+    "sendUpdateEmailCode": "Send update email code",
+    "newEmail": "New Email",
+    "typeYourNewEmail": "Type your new email",
+    "codeToUpdateEmailSent": "Code to update email was sent to your email.",
+    "errorSendUpdateEmailCode": "Error when attempt send update email code.",
+    "emailHasBeenReset": "Your email has been reset.",
+    "signInCode": "Sign In Code",
+    "typeYourCodeHere": "Type your code here...",
+    "send": "Send",
+    "goToLogin": "Go to login",
+    "pleaseFillCodeValue": "Please fill code value!",
+    "codeInvalid": "Code invalid"
+  },
+  "sales": {
+    "salesTable": "Sales Table",
+    "salesChart": "Sales Chart",
+    "salesBalance": "Sales Balance",
+    "salesStatistics": "Sales Statistics",
+    "hourBalance": "Hour Balance",
+    "dayBalance": "Day Balance",
+    "monthBalance": "Month Balance",
+    "annualBalance": "Annual Balance",
+    "amount": "Amount",
+    "quantity": "Quantity",
+    "salesQuantityOfDayPerHour": "Sales quantity of day per hour",
+    "salesAmountOfDayPerHour": "Sales amount of day per hour",
+    "salesQuantityOfMonthPerDay": "Sales quantity of month per day",
+    "salesAmountOfMonthPerDay": "Sales amount of month per day",
+    "salesQuantityOfYearPerMonth": "Sales quantity of year per month",
+    "salesAmountOfYearPerMonth": "Sales amount of year per month",
+    "salesQuantityOfYearPerLastYears": "Sales quantity of year per last 6 years",
+    "salesAmountOfYearPerLastYears": "Sales amount of year per last 6 years",
+    "createdDate": "Created Date",
+    "reloadFilters": "Reload filters",
+    "types": "Types",
+    "tags": "Tags",
+    "categories": "Categories",
+    "tagsAndCategories": "Tags & Categories",
+    "download": "Download",
+    "upload": "Upload",
+    "completeMultipleSales": "Complete Multiple Sales",
+    "complete": "Complete",
+    "number": "Number",
+    "numberManual": "Number Manual",
+    "buyer": "Buyer",
+    "type": "Type",
+    "isActive": "Is Active",
+    "action": "Action",
+    "editSale": "Edit Sale",
+    "goToSale": "Go to sale",
+    "seeSaleSummary": "See sale summary",
+    "deleteSale": "Delete sale",
+    "activateSale": "Activate sale",
+    "deleteManualSale": "Delete Manual Sale",
+    "activateManualSale": "Activate Manual Sale",
+    "areYouSureDeleteSale": "Are you sure delete sale? Sale Number:",
+    "areYouSureActivateSale": "Are you sure activate sale? Sale Number:",
+    "deliveryAt": "Delivery At",
+    "createdAt": "Created At",
+    "updatedAt": "Updated At",
+    "daysRemaining": "Days Remaining",
+    "searchSales": "Search sales...",
+    "selectedSalesCompletedSuccessfully": "Selected sales completed successfully.",
+    "uploadSales": "Upload Sales",
+    "downloadSales": "Download Sales",
+    "title": "Sales",
+    "createSale": "Create Sale",
+    "updateSale": "Update Sale",
+    "newSale": "New Sale",
+    "saleNumber": "Sale Number",
+    "saleNumberManual": "Sale Number Manual",
+    "customer": "Customer",
+    "customerName": "Customer Name",
+    "deliveryType": "Delivery Type",
+    "trackingNumber": "Tracking number",
+    "trackingNumberPlaceholder": "Code or tracking link",
+    "paymentStatus": "Payment Status",
+    "saleStatus": "Sale Status",
+    "selectProducts": "Select Products",
+    "products": "Products",
+    "selectedProducts": "Selected Products",
+    "cart": "Cart",
+    "payment": "Payment",
+    "confirmation": "Confirmation",
+    "createQuote": "Create Quote",
+    "deliveryDate": "Delivery Date",
+    "noteToCustomer": "Note to Customer",
+    "sendSaleSummaryViaEmail": "Send sale summary via email",
+    "downloadSaleSummary": "Download sale summary",
+    "sendingSaleSummaryMessage": "Sending sale summary message...",
+    "sentMessage": "Sent Message!",
+    "enterEmailToSendSaleSummary": "Enter the email address where you want to send the sale summary",
+    "sendCustomerNotifications": "Send Customer Notifications",
+    "saleCreatedSuccessfully": "Sale has been created successfully!",
+    "saleUpdatedSuccessfully": "Sale has been updated successfully!",
+    "confirmPayment": "Confirm Payment",
+    "paymentDifference": "Payment difference",
+    "confirmPaymentMessage": "Please confirm total after payment, and payment status?",
+    "seeSummary": "See Summary",
+    "saleSummary": "Sale Summary",
+    "goToSales": "Go to Sales",
+    "openSales": "Open Sales",
+    "sale": "Sale",
+    "completedAt": "Completed At",
+    "addProduct": "Add Product",
+    "product": "Product",
+    "removeProduct": "Remove Product",
+    "removeAllProducts": "Remove All Products",
+    "paymentType": "Payment Type",
+    "paymentAmount": "Payment Amount",
+    "addPayment": "Add Payment",
+    "totalPayment": "Total Payment",
+    "totalAfterPayment": "Total After Payment",
+    "finalTotal": "Final Total",
+    "productQty": "Product Qty",
+    "createSaleByProduct": "Create Sale By Product",
+    "totalAmount": "Total Amount",
+    "productQuantity": "Product Quantity",
+    "selectProductItems": "Select product items",
+    "salesQuantity": "Sales Quantity",
+    "productsByHighestSalesRevenue": "Products by Highest Sales Revenue",
+    "salesQuantityByPeriod": "Sales Quantity by Period",
+    "salesRevenueByPeriod": "Sales Revenue by Period",
+    "hour": "Hour",
+    "day": "Day",
+    "month": "Month",
+    "year": "Year",
+    "edit": "Edit",
+    "seePayments": "See payments",
+    "openDeliveryRoute": "Open Delivery Route",
+    "updateCustomerOnSale": "Update Customer on Sale",
+    "stores": "Stores",
+    "information": "Sales information",
+    "files": "Files",
+    "noFilesUploaded": "No files uploaded yet",
+    "removePayment": "Remove payment",
+    "incorrectPayment": "Incorrect Payment",
+    "storeProducts": "Store Products",
+    "closeSelectProductItem": "Close",
+    "searchProductItemsByName": "Search by name, barcode, or SKU...",
+    "noProductItemsFound": "No product items found",
+    "sortField": "Sort Field",
+    "sortOrder": "Sort Order",
+    "deliveryTypes": "Delivery Types",
+    "both": "Both",
+    "salesAmountByPeriod": "Sales Amount by Period:",
+    "salesQuantityLabel": "Sales Quantity:",
+    "saleCreatedByEmployee": "Sale created by employee",
+    "storesCard": "Stores",
+    "filterByCategories": "Filter by Categories",
+    "filterByTags": "Filter by Tags",
+    "filterByActive": "Filter by Active",
+    "amountNotePlaceholder": "Description (optional)",
+    "moreFilters": "More filters",
+    "clearFilters": "Clear filters",
+    "filterByBrand": "Filter by brand",
+    "filterByLocation": "Filter by location",
+    "filterByStock": "Filter by stock",
+    "inStock": "In stock",
+    "stock": "Stock",
+    "outOfStock": "Out of stock",
+    "filterByPriceMin": "Min price",
+    "filterByPriceMax": "Max price",
+    "filterByYear": "Made for the year",
+    "filterMin": "Min",
+    "filterMax": "Max",
+    "filterByDynamicFieldName": "Custom field name",
+    "filterByDynamicFieldValue": "Custom field value",
+    "productNotFound": "Product not found",
+    "productQuantityInvalid": "Product quantity invalid",
+    "productHasNoActiveProductItems": "This product has no active product items",
+    "productAddedToSaleSuccessfully": "Product added to sale successfully!",
+    "errorLoadingProductItems": "Error loading product items",
+    "addProductByStore": "Add product by store",
+    "seeNoteProduct": "See note product",
+    "productNote": "Product Note",
+    "editNoteProduct": "Edit note product",
+    "editProductNote": "Edit Product Note",
+    "subtotalAfterDiscount": "Total After Discount:",
+    "selectCustomer": "Select Customer",
+    "currentCustomer": "Current Customer",
+    "newCustomer": "New Customer",
+    "name": "Name",
+    "email": "Email",
+    "phoneNumber": "Phone Number",
+    "birthDate": "Birth Date",
+    "gender": "Gender",
+    "address1": "Address1",
+    "address2": "Address2",
+    "district": "District",
+    "zipcode": "Zipcode",
+    "country": "Country",
+    "state": "State",
+    "city": "City",
+    "note": "Note",
+    "status": "Status",
+    "paymentConfirmation": "Payment",
+    "editSaleInfo": "Edit sale",
+    "saleInfo": "Information about sale",
+    "saleNumberLabel": "Sale Number: ",
+    "seeSummaryTooltip": "See sale summary",
+    "openSalesTooltip": "Open Sales",
+    "goToSalesTooltip": "Go to Sales",
+    "updateManualSaleSubtitle": "Update information for manual sale",
+    "createManualSaleSubtitle": "Create manual sale",
+    "openCreateSaleTooltip": "Open create sale in a new tab",
+    "enterCustomerName": "Enter customer name",
+    "enterCustomerEmail": "Enter customer email",
+    "enterCustomerPhone": "Enter customer phone number",
+    "enterCustomerBirthDate": "Enter birth date",
+    "selectDeliveryType": "Select delivery type",
+    "selectProductsTooltip": "Here you can select what stores and products will be on sale, note: only will show products available in stores selected",
+    "selectSaleStatus": "Select sale status",
+    "enterDeliveryAt": "Enter delivery at",
+    "enterCreatedDate": "Enter created date",
+    "enterSaleNumberManual": "Enter sale number manual",
+    "saveSale": "SAVE",
+    "createSaleBtn": "CREATE",
+    "fastSale": "Fast Sale",
+    "fastSaleSearchProducts": "Search product to add...",
+    "fastSaleNoItems": "No items added yet",
+    "fastSaleNoItemsError": "Add at least one product",
+    "fastSaleNewCustomerRequired": "Name is required for the new customer",
+    "fastSaleAddressRequired": "Fill in address, city and state for delivery",
+    "fastSaleAddressNotSaved": "Sale created, but the new address could not be saved on the customer.",
+    "fastSaleCustomerRequired": "Select a customer",
+    "createSaleBtnCamelCase": "Create Sale",
+    "removeAllProductsByStore": "Remove all products by store",
+    "markProductAsCompleted": "Mark product as completed",
+    "markProductAsValid": "Mark product as valid",
+    "selectedProductsTooltip": "Here you can see what products has been selected and also you can edit in same time the product price, quantity and also add a note for this product if you need",
+    "editDiscount": "Edit Discount",
+    "useDiscount": "Use Discount",
+    "removeDiscount": "Remove Discount",
+    "discountAmount": "Discount amount",
+    "editShipping": "Edit Shipping",
+    "useShipping": "Use Shipping",
+    "removeShipping": "Remove Shipping",
+    "shippingAmount": "Shipping amount",
+    "editTax": "Edit Tax",
+    "useTax": "Use Tax",
+    "removeTax": "Remove Tax",
+    "taxAmount": "Tax amount",
+    "sumAllPricesProducts": "Sum all prices products",
+    "sumTotalAfterDiscounts": "Sum total after all discounts",
+    "isCompleted": "Is Completed?",
+    "isValid": "Is Valid?",
+    "paymentsTooltip": "Here you can create which payments were made on the purchase",
+    "salePaymentsInfoTooltip": "Here you can see sale payments information",
+    "updateSalePayments": "Update Sale Payments",
+    "saleCurrentlyDeleted": "This sale is currently deleted. Do you want to activate it again?",
+    "saleCurrentlyActive": "This sale is currently active. Do you want to delete it?",
+    "selectTypes": "Select types",
+    "selectDeliveryTypes": "Select delivery types",
+    "selectStatus": "Select status",
+    "selectPaymentStatus": "Select payment status",
+    "selectStores": "Select stores",
+    "selectTags": "Select tags",
+    "selectCategories": "Select categories",
+    "selectStatusActive": "Select a status active",
+    "statusStarted": "Started",
+    "statusCancelled": "Cancelled",
+    "statusStopped": "Stopped",
+    "statusError": "Error",
+    "statusCompleted": "Completed",
+    "statusProcessing": "Processing",
+    "statusPending": "Pending",
+    "statusRefunded": "Refunded",
+    "statusDelivery": "Delivery",
+    "paymentPix": "PIX",
+    "paymentCash": "Cash",
+    "paymentCard": "Card",
+    "paymentOther": "Other",
+    "paymentCompleted": "Completed",
+    "paymentPending": "Pending",
+    "paymentPartially": "Partially",
+    "paymentCancelled": "Cancelled",
+    "paymentRefunded": "Refunded",
+    "deliveryPickup": "Pickup",
+    "deliveryDelivery": "Delivery",
+    "typeManual": "Manual",
+    "typeShopping": "Shopping",
+    "originAll": "All sales",
+    "originSite": "Website",
+    "originManual": "Manual",
+    "paymentNote": "Note about payment",
+    "typeSite": "Site",
+    "searchSalesDownload": "Search by number, customer, email, CPF, CNPJ, ID number or tracking code..."
+  },
+  "customers": {
+    "filterName": "Filter by name",
+    "filterUniqName": "Filter by unique name",
+    "filterEmail": "Filter by email",
+    "title": "Customers",
+    "manageMyCustomers": "Manage My Customers",
+    "customerName": "Customer Name",
+    "customerEmail": "Customer Email",
+    "customerPhone": "Customer Phone",
+    "birthDate": "Birth Date",
+    "gender": "Gender",
+    "selectCustomer": "Select Customer",
+    "createCustomer": "Create Customer",
+    "updateCustomer": "Update Customer",
+    "customerDetails": "Customer Details",
+    "about": "About",
+    "newCustomer": "New Customer",
+    "editCustomer": "Edit Customer",
+    "goToCustomer": "Go to Customer",
+    "goToCustomers": "Go to Customers",
+    "customer": "Customer",
+    "uniqName": "Unique Name",
+    "searchCustomers": "Search by name, email, ID number, CPF or CNPJ...",
+    "uploadCustomers": "Upload Customers",
+    "downloadCustomers": "Download Customers",
+    "sortField": "Sort Field",
+    "sortOrder": "Sort Order",
+    "selectSortField": "Select sort field",
+    "selectSortOrder": "Select sort order",
+    "enterUniqName": "Enter unique name",
+    "newCustomerDetails": "New customer details",
+    "editCustomerDetails": "Edit customer details",
+    "customerCreatedSuccessfully": "Your customer has been created successfully!",
+    "customerUpdatedSuccessfully": "Your customer has been updated successfully!",
+    "customerNotFoundToUpdate": "Customer not found to update!",
+    "openInApp": "Open in {app}",
+    "sourceApps": "Source apps",
+    "productsBought": "Products bought",
+    "purchases": "Purchases",
+    "lastPurchase": "Last purchase",
+    "customerProfile": "Customer Profile",
+    "customerProfileSubtitle": "Customer profile of",
+    "customerEmailTooltip": "Customer email, click to send an email",
+    "uniqueUsername": "Unique username",
+    "uploadFilename": "Upload Filename",
+    "goToCreateSale": "Create sale",
+    "goToCreateSaleTooltip": "Go to create sale for this customer",
+    "openChat": "Open chat",
+    "chatChannels": "Chats",
+    "stores": "Stores",
+    "selectStores": "Select stores",
+    "noStores": "No stores",
+    "invite": "Invite to Social Prices",
+    "inviteAgain": "Invite again",
+    "inviteTooltip": "Send this customer a link to follow their purchases with their own account",
+    "invited": "Invite sent.",
+    "invitedAt": "Invited on {date}. Click to send again.",
+    "inviteNeedsEmail": "Add an email to this customer to invite them",
+    "alreadyHasAccount": "This customer already has an account"
+  },
+  "stores": {
+    "editSite": "Edit site",
+    "editSiteTooltip": "Open the site editor on this store",
+    "openSite": "Open site",
+    "openSiteTooltip": "Open the published site of this store in a new tab",
+    "copyChatLink": "Copy chat link",
+    "copyChatLinkTooltip": "Copy the link customers open to talk to this store",
+    "chatLinkCopied": "Chat link copied",
+    "visibleInSearch": "Appear in the store search",
+    "visibleInSearchHelp": "Customers can find this store and start a conversation. When off, only the chat link and customers who already bought here reach it.",
+    "title": "Stores",
+    "subtitle": "My Stores",
+    "myStores": "My Stores",
+    "storeName": "Store Name",
+    "selectStores": "Select Stores",
+    "createStore": "Create Store",
+    "updateStore": "Update Store",
+    "storeDetails": "Store Details",
+    "newStore": "New Store",
+    "editStore": "Edit Store",
+    "goToStore": "Go to Store",
+    "goToStores": "Go to Stores",
+    "createSale": "Create Sale",
+    "searchStores": "Search stores...",
+    "logo": "Logo",
+    "storeSubtitle": "Here we can see about store",
+    "information": "Information",
+    "seeLogo": "See logo",
+    "storeEmail": "Store Email, click to send an email",
+    "type": "Type",
+    "cnpjCpf": "CNPJ / CPF",
+    "startedAt": "Started At",
+    "description": "Description",
+    "about": "About",
+    "phoneNumbers": "Phone Numbers",
+    "addresses": "Addresses",
+    "salesChart": "Sales Chart",
+    "salesTable": "Sales Table",
+    "editStoreDetails": "Edit store details",
+    "newStoreDetails": "New store details",
+    "editLogo": "Edit logo",
+    "store": "Store",
+    "selectStatus": "Select status",
+    "selectCategories": "Select categories",
+    "selectTags": "Select tags",
+    "enterCnpjCpf": "Enter cnpj/cpf",
+    "selectType": "Select type",
+    "enterAbout": "Enter about",
+    "storeCreatedSuccessfully": "Your store has been created successfully!",
+    "storeUpdatedSuccessfully": "Your store has been updated successfully!",
+    "storeNotFoundToUpdate": "Store not found to update!",
+    "statusActive": "Active",
+    "statusInactive": "Inactive",
+    "statusStopped": "Stopped",
+    "typeOnline": "Online",
+    "typePhysical": "Physical",
+    "typeHybrid": "Hybrid",
+    "typeOther": "Other",
+    "goToCreateSale": "Create sale",
+    "goToCreateSaleTooltip": "Go to create sale for this store",
+    "customersTab": "Customers",
+    "productsTab": "Products",
+    "associateProducts": "Associate products",
+    "associateProductsTitle": "Associate products with the store",
+    "alreadyInStore": "Already in this store",
+    "productsAssociated": "Products associated with the store",
+    "removeFromStore": "Remove from store",
+    "removeFromStoreConfirm": "Remove the selected products from this store?",
+    "productsRemovedFromStore": "Products removed from the store",
+    "productsKeptOnlyStore": "product(s) kept: this is their only store",
+    "associateCustomers": "Associate customers",
+    "associateCustomersTitle": "Associate customers with the store",
+    "customersAssociated": "Customers associated with the store",
+    "removeCustomersFromStoreConfirm": "Remove the selected customers from this store?",
+    "customersRemovedFromStore": "Customers removed from the store"
+  },
+  "products": {
+    "title": "Products",
+    "tags": "Tags",
+    "categories": "Categories",
+    "productName": "Product Name",
+    "barcode": "Barcode",
+    "sku": "SKU",
+    "createProduct": "Create Product",
+    "updateProduct": "Update Product",
+    "productDetails": "Product Details",
+    "productItems": "Product Items",
+    "selectProduct": "Select Product",
+    "addProducts": "Add Products",
+    "manageMyProducts": "Manage My Products",
+    "seeProductHistoricPrices": "See Product Historic Prices",
+    "newProduct": "New Product",
+    "editProduct": "Edit Product",
+    "goToProduct": "Go to Product",
+    "goToProducts": "Go to Products",
+    "product": "Product",
+    "searchProducts": "Search products...",
+    "uploadProducts": "Upload Products",
+    "downloadProducts": "Download Products",
+    "sortField": "Sort Field",
+    "sortOrder": "Sort Order",
+    "selectSortField": "Select sort field",
+    "selectSortOrder": "Select sort order",
+    "newProductDetails": "New product details",
+    "editProductDetails": "Edit product details",
+    "productCreatedSuccessfully": "Your product has been created successfully!",
+    "productUpdatedSuccessfully": "Your product has been updated successfully!",
+    "productNotFoundToUpdate": "Product not found to update!",
+    "productProfile": "Product Profile",
+    "productProfileSubtitle": "Product profile of",
+    "uploadFilename": "Upload Filename",
+    "selectCategories": "Select Categories",
+    "selectTags": "Select Tags",
+    "selectStatus": "Select Status",
+    "type": "Type",
+    "selectType": "Select Type",
+    "about": "About",
+    "enterAbout": "Enter about",
+    "images": "Images",
+    "addImages": "Add Images",
+    "removeImage": "Remove Image",
+    "mainImage": "Main Image",
+    "enterName": "Enter name",
+    "enterBarcode": "Enter barcode",
+    "enterSku": "Enter sku",
+    "brand": "Brand",
+    "enterBrand": "Enter brand",
+    "yearRange": "Years",
+    "yearFrom": "Year from",
+    "yearTo": "Year to",
+    "yearPlaceholder": "E.g. 2015",
+    "location": "Location",
+    "enterLocation": "Enter location",
+    "height": "Height(m)",
+    "width": "Width(m)",
+    "length": "Length(m)",
+    "depth": "Depth(m)",
+    "diameter": "Diameter(m)",
+    "thickness": "Thickness(m)",
+    "volume": "Volume(l)",
+    "weight": "Weight(kg)",
+    "dimensions": "Dimensions",
+    "size": "Size",
+    "isActive": "Is Active",
+    "isDefault": "Is Default",
+    "releaseDate": "Release Date",
+    "expirationDate": "Expiration Date",
+    "enterReleaseDate": "Enter release date",
+    "enterExpirationDate": "Enter expiration date",
+    "addProductTooltip": "Add new product",
+    "addProductDrawerTitle": "Add Product",
+    "needsToBeFilledStock": "Needs to be filled stock",
+    "qrcode": "QRCode",
+    "enterQuantity": "Enter quantity",
+    "selectStores": "Select stores",
+    "confirmCreateProduct": "Please confirm if you want to create a new product",
+    "stores": "Stores",
+    "editImage": "Edit Image",
+    "colors": "Colors",
+    "productSubtitle": "Here we can see about product",
+    "seeImage": "See image",
+    "productBarcode": "Product Barcode",
+    "productHistoricPrices": "Product Historic Prices",
+    "goToCreateSale": "Create sale",
+    "goToCreateSaleTooltip": "Go to create sale for this product",
+    "yearFor": "Made for the year"
+  },
+  "productItems": {
+    "title": "Product Items",
+    "myProductItems": "My Product Items",
+    "productItem": "Product Item",
+    "newProductItem": "New Product Item",
+    "editProductItem": "Edit Product Item",
+    "goToProductItem": "Go to product item",
+    "goToProductItems": "Go to Product Items",
+    "productItemCreatedSuccessfully": "Your product item has been created successfully!",
+    "productItemUpdatedSuccessfully": "Your product item has been update successfully!",
+    "editProductItemDetails": "Edit product item details",
+    "newProductItemDetails": "New product item details",
+    "searchProductItems": "Search product items...",
+    "uploadProductItems": "Upload Product Items",
+    "downloadProductItems": "Download Product Items",
+    "createSale": "Create Sale",
+    "isDefault": "Is Default",
+    "defaultProductItemNotice": "This is a default product item. It is automatically synchronized with the product and cannot be edited directly...",
+    "confirmCreateProductItem": "Please confirm if you want to create a new product item",
+    "name": "Name",
+    "product": "Product",
+    "barcode": "Barcode",
+    "sku": "SKU",
+    "quantity": "Quantity",
+    "price": "Price",
+    "categories": "Categories",
+    "tags": "Tags",
+    "stores": "Stores",
+    "active": "Active",
+    "default": "Default",
+    "releaseDate": "Release Date",
+    "expirationDate": "Expiration Date",
+    "createdAt": "Created At",
+    "updatedAt": "Updated At",
+    "action": "Action",
+    "editProductItemTooltip": "Edit product item",
+    "goToProductItemTooltip": "Go to product item",
+    "productItemSubtitle": "Here we can see about product item",
+    "productItemBarcode": "Product Item Barcode",
+    "defaultItem": "Default Item"
+  },
+  "address": {
+    "shippingAddress": "Shipping Address",
+    "billingAddress": "Billing Address",
+    "address1": "Address 1",
+    "address2": "Address 2",
+    "city": "City",
+    "state": "State",
+    "country": "Country",
+    "zipcode": "Zipcode",
+    "district": "District",
+    "types": "Types",
+    "newAddress": "New Address",
+    "selectAddress": "Select Address",
+    "addNewAddress": "Add a new address",
+    "removeAddress": "Remove address",
+    "selectCountry": "Select country",
+    "enterZipcode": "Enter zipcode",
+    "enterDistrict": "Enter district",
+    "selectState": "Select state",
+    "enterAddress1": "Enter address 1",
+    "enterAddress2": "Enter address 2",
+    "selectCity": "Select city",
+    "selectTypes": "Select types",
+    "shipping": "Shipping",
+    "home": "Home",
+    "normal": "Normal",
+    "business": "Business"
+  },
+  "categories": {
+    "title": "Categories",
+    "myCategories": "My Categories",
+    "categoryName": "Category Name",
+    "createCategory": "Create Category",
+    "updateCategory": "Update Category",
+    "editCategory": "Edit Category",
+    "newCategory": "New Category",
+    "color": "Color",
+    "type": "Type",
+    "searchCategories": "Search categories...",
+    "categoryCreatedSuccessfully": "Your category has been created successfully!",
+    "categoryUpdatedSuccessfully": "Your category has been updated successfully!"
+  },
+  "employees": {
+    "title": "Employees",
+    "employeeName": "Employee Name",
+    "createEmployee": "Create Employee",
+    "updateEmployee": "Update Employee",
+    "manageMyEmployees": "Manage My Employees",
+    "newEmployee": "New Employee",
+    "editEmployee": "Edit Employee",
+    "goToEmployee": "Go to employee",
+    "goToEmployees": "Go to employees",
+    "employee": "Employee",
+    "username": "Username",
+    "level": "Level",
+    "searchEmployees": "Search employees...",
+    "uploadEmployees": "Upload Employees",
+    "downloadEmployees": "Download Employees",
+    "sortField": "Sort Field",
+    "sortOrder": "Sort Order",
+    "selectSortField": "Select sort field",
+    "selectSortOrder": "Select sort order",
+    "newEmployeeDetails": "New employee details",
+    "editEmployeeDetails": "Edit employee details",
+    "employeeCreatedSuccessfully": "Your employee has been created successfully!",
+    "employeeUpdatedSuccessfully": "Your employee has been updated successfully!",
+    "employeeNotFoundToUpdate": "Employee not found to update!",
+    "employeeSubtitle": "Here we can see about employee",
+    "employeeEmailTooltip": "Employee Email, click to send a email",
+    "passwordRequired": "Password is required!",
+    "passwordUpdateTooltip": "If you want to update 'password' you just need type on input.",
+    "filters": "Filters",
+    "goToCustomer": "Go to customer",
+    "uploadFilename": "Upload Filename",
+    "searchEmployeesDownload": "Search by name, email, username, ID number or CPF..."
+  },
+  "discounts": {
+    "title": "Discounts",
+    "myDiscounts": "Discounts of my products",
+    "newDiscount": "New Discount",
+    "editDiscount": "Edit Discount",
+    "addDiscount": "Add discount",
+    "searchProducts": "Search products or discounts...",
+    "enterName": "E.g. 10% off on shirts",
+    "enterDescription": "A note for you and your team",
+    "product": "Product",
+    "price": "Price",
+    "discountsOfProduct": "Discounts",
+    "noDiscount": "No discount",
+    "off": "Off",
+    "useOnSiteHint": "Visitors of your store's site get this discount in the cart.",
+    "productsRequired": "Select at least one product",
+    "createdSuccessfully": "Discount created successfully",
+    "updatedSuccessfully": "Discount updated successfully",
+    "bestWins": "When more than one discount fits the same product, the biggest one is given. A promo code then comes off the price that is left.",
+    "ofProducts": "Discounts of the products"
+  },
+  "priceRules": {
+    "types": {
+      "simple": "Always",
+      "quantity": "By quantity",
+      "combo": "Bought together"
+    },
+    "typeHints": {
+      "simple": "Every unit of the selected products gets the discount.",
+      "quantity": "The discount is given when the purchase has the minimum quantity of the product.",
+      "combo": "The discount is given when all the selected products are in the same purchase."
+    },
+    "valueTypes": {
+      "amount": "Amount",
+      "percentage": "Percentage"
+    },
+    "valueHints": {
+      "perPurchase": "Taken off the purchase once, shared among its products.",
+      "perUnit": "Taken off each unit.",
+      "perCombo": "Taken off each complete set of the products.",
+      "percentage": "Taken off the price of the product."
+    },
+    "errors": {
+      "nameRequired": "Name is required",
+      "comboProducts": "Select at least 2 products to be bought together",
+      "valueRequired": "The discount must be greater than zero",
+      "percentageMax": "A percentage cannot be over 100",
+      "minQuantity": "The minimum quantity must be a whole number from 2"
+    },
+    "type": "Rule",
+    "value": "Discount",
+    "valueType": "Discount as",
+    "products": "Products",
+    "selectProducts": "Select the products",
+    "allVariations": "Every variation of a selected product gets the discount.",
+    "minQuantity": "Minimum quantity",
+    "minQuantityHint": "Units of the same product in the purchase that turn the discount on.",
+    "useOnSite": "Use on the site",
+    "isActive": "Active",
+    "isActiveHint": "While off, the rule is kept but gives no discount.",
+    "onSite": "On the site",
+    "updatedAt": "Updated At",
+    "action": "Action",
+    "stores": "Stores",
+    "selectStores": "Select the stores",
+    "allStoresHint": "Leave it empty to be valid in all your stores.",
+    "anyStore": "All stores",
+    "expiresAt": "Valid until",
+    "expiresAtHint": "Valid through the end of this day. Leave it empty for it never to expire.",
+    "noExpiry": "No expiry",
+    "expired": "Expired",
+    "notExpired": "Not expired"
+  },
+  "promoCodes": {
+    "title": "Promo Codes",
+    "myPromoCodes": "My Promo Codes",
+    "newPromoCode": "New Promo Code",
+    "editPromoCode": "Edit Promo Code",
+    "editPromoCodeTooltip": "Edit promo code",
+    "searchPromoCodes": "Search promo codes...",
+    "enterName": "E.g. Summer sale",
+    "enterDescription": "A note for you and your team",
+    "useOnSiteHint": "Visitors of your store's site may type this code in the cart.",
+    "createdSuccessfully": "Promo code created successfully",
+    "updatedSuccessfully": "Promo code updated successfully",
+    "errors": {
+      "codeInvalid": "Use 3 to 30 letters, digits, dashes or underscores, without spaces",
+      "codeRequired": "The code is required"
+    },
+    "code": "Code",
+    "enterCode": "E.g. SUMMER10",
+    "codeHint": "Typed at the sale or in the site's cart to get the discount.",
+    "anyProduct": "Any product",
+    "allProductsHint": "Leave it empty for the code to be valid for the whole purchase, whatever is in it.",
+    "enterPromoCode": "Promo code",
+    "apply": "Apply",
+    "remove": "Remove",
+    "codeApplied": "Code applied",
+    "codeNotFound": "This code is not valid",
+    "onTopHint": "A promo code comes off the price already with the discounts of the products.",
+    "breakdown": "Products",
+    "someProducts": "Chosen products"
+  },
+  "tags": {
+    "title": "Tags",
+    "tagName": "Tag Name",
+    "selectTags": "Select Tags",
+    "myTags": "My Tags",
+    "newTag": "New Tag",
+    "editTag": "Edit Tag",
+    "editTagTooltip": "Edit tag",
+    "searchTags": "Search tags...",
+    "color": "Color",
+    "type": "Type",
+    "createdAt": "Created At",
+    "updatedAt": "Updated At",
+    "action": "Action",
+    "tagCreatedSuccessfully": "Your tag has been created successfully!",
+    "tagUpdatedSuccessfully": "Your tag has been updated successfully!",
+    "enterName": "Enter name",
+    "enterDescription": "Enter description"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "subtitle": "My Notifications",
+    "myNotifications": "My Notifications",
+    "markAsRead": "Mark as Read",
+    "markAllAsRead": "Mark All as Read",
+    "allMarkedAsRead": "All notifications marked as read.",
+    "noNotifications": "No notifications",
+    "type": "Type",
+    "sort": "Sort",
+    "date": "Date",
+    "selectType": "Select a Type",
+    "selectSort": "Select a Sort",
+    "searchNotifications": "Search notifications...",
+    "loadMore": "Load More"
+  },
+  "profile": {
+    "title": "Profile",
+    "subtitle": "See my information",
+    "updateProfile": "Update Profile",
+    "editProfile": "Edit profile",
+    "personalDataToUpdate": "Your personal data to update",
+    "avatar": "Avatar",
+    "uploadAvatar": "Upload Avatar",
+    "removeAvatar": "Remove Avatar",
+    "editAvatar": "Edit Avatar",
+    "seeAvatar": "See avatar",
+    "myEmail": "My Email, click to send an email",
+    "information": "Information",
+    "authentication": "Authentication",
+    "loggedBy": "Logged By",
+    "authProvider": "Auth Provider",
+    "personalInformation": "Personal Information",
+    "phoneNumbers": "Phone Numbers",
+    "addresses": "Addresses",
+    "createdAt": "Created At",
+    "updatedAt": "Updated At",
+    "saveProfile": "Save Profile",
+    "saveAddresses": "Save Addresses",
+    "savePhones": "Save Phones",
+    "basicInfoUpdated": "Your basic information was updated!",
+    "addressesInfoUpdated": "Your addresses information was updated!",
+    "phoneNumbersInfoUpdated": "Your phone numbers information was updated!",
+    "pleaseSelectImage": "Please select a image to avatar.",
+    "deleteAccount": "Delete Account",
+    "deleteAccountSubtitle": "Delete your account and all your data",
+    "deleteAccountConfirm": "Are you sure you want to delete your account? This action cannot be undone.",
+    "deleteAccountSuccess": "Your account has been deleted successfully.",
+    "deleteAccountError": "An error occurred while deleting your account. Please try again later.",
+    "deleteAccountButton": "Delete Account",
+    "deleteAccountCancel": "Cancel",
+    "deleteAccountConfirmButton": "Yes, delete my account",
+    "confirmRequired": "Please confirm that you want to delete your account by checking the box below.",
+    "deleteAccountWarningTitle": "Warning: this action is irreversible",
+    "deleteAccountWarning1": "Your account will be marked as inactive.",
+    "deleteAccountWarning2": "All your data will be removed from the system.",
+    "deleteAccountWarning3": "This action cannot be undone.",
+    "deleteAccountWarning4": "You will no longer be able to access your account.",
+    "deleteAccountWarning5": "If you have any questions, please contact support before proceeding.",
+    "deleteAccountReason": "Please provide a reason for deleting your account (optional).",
+    "deleteEnterReason": "Enter the reason for deleting your account",
+    "deleteAccountConfirmLabel": "I understand that this action is permanent and cannot be undone.",
+    "dangerZone": "Danger Zone"
+  },
+  "phoneNumber": {
+    "phoneNumber": "Phone Number",
+    "addNewPhoneNumber": "Add a new phone number",
+    "removePhoneNumber": "Remove phone number",
+    "type": "Type",
+    "messengers": "Messengers",
+    "selectMessengers": "Select messengers"
+  },
+  "errors": {
+    "required": "This field is required",
+    "invalidEmail": "Invalid email",
+    "invalidPhone": "Invalid phone",
+    "somethingWentWrong": "Something went wrong",
+    "errorOccurred": "An error occurred",
+    "tryAgain": "Please try again",
+    "nameRequired": "Name is required",
+    "birthDateRequired": "Birth date is required",
+    "selectAtLeastOneStore": "Should select at least one store",
+    "customerNameRequired": "Customer name is required",
+    "customerEmailRequired": "Customer email is required",
+    "deliveryTypeRequired": "Delivery type is required",
+    "statusRequired": "Status is required",
+    "paymentStatusRequired": "Payment status is required"
+  },
+  "messages": {
+    "savedSuccessfully": "Saved successfully",
+    "updatedSuccessfully": "Updated successfully",
+    "deletedSuccessfully": "Deleted successfully",
+    "createdSuccessfully": "Created successfully",
+    "uploadedSuccessfully": "Uploaded successfully",
+    "confirmDelete": "Are you sure you want to delete this item?",
+    "confirmAction": "Are you sure you want to proceed?",
+    "noChanges": "No changes were made",
+    "changesDiscarded": "Changes discarded"
+  },
+  "placeholders": {
+    "enterName": "Enter name",
+    "enterEmail": "Enter email",
+    "enterPhone": "Enter phone number",
+    "enterAddress": "Enter address",
+    "enterDescription": "Enter description",
+    "enterNote": "Enter any note if you need",
+    "selectOption": "Select an option",
+    "searchHere": "Search here...",
+    "typeToSearch": "Type to search",
+    "enterUsername": "Enter a username",
+    "enterBirthDate": "Enter birth date",
+    "selectGender": "Select gender",
+    "enterAbout": "Enter about",
+    "enterIdNumber": "Enter the ID number",
+    "enterCpf": "Enter the CPF",
+    "enterCnpj": "Enter the CNPJ"
+  },
+  "upload": {
+    "selectProductBeforeUpload": "Please select a product before upload files!",
+    "filesBeingProcessed": "Your files are been processed! We will send a notification when ready, or any information related to process.",
+    "maxFilesReached": "Max bulk files to upload reached. Max {{max}} files!",
+    "downloadTemplateFile": "Download Template File",
+    "clickOrDragFile": "Click or drag file to this area to upload",
+    "uploadHint": "Support for a single or bulk upload. Strictly prohibited from uploading company data or other banned files.",
+    "uploading": "Uploading",
+    "startUpload": "Start Upload"
+  },
+  "filesUploads": {
+    "title": "Files Uploads",
+    "filename": "Filename",
+    "status": "Status",
+    "createdAt": "Created At",
+    "totalToProcess": "Total To Process",
+    "totalSuccess": "Total Success",
+    "totalError": "Total Error",
+    "totalProcessed": "Total Processed",
+    "action": "Action",
+    "downloadErrors": "Download Errors",
+    "searchFilesUploads": "Search files uploads...",
+    "pending": "Pending",
+    "processing": "Processing",
+    "completed": "Completed",
+    "error": "Error",
+    "uploadCustomers": "Upload Customers",
+    "uploadProducts": "Upload Products",
+    "uploadProductItems": "Upload Product Items",
+    "uploadEmployees": "Upload Employees",
+    "uploadSales": "Upload Sales"
+  },
+  "users": {
+    "typeCustomer": "Customer",
+    "typeCompany": "Company"
+  },
+  "dynamicFields": {
+    "title": "Dynamic Fields",
+    "name": "Name",
+    "type": "Type",
+    "value": "Value",
+    "empty": "No dynamic fields yet. Use the + button to add one.",
+    "duplicatedName": "Field names must be unique",
+    "requiredName": "Name is required",
+    "true": "True",
+    "false": "False",
+    "types": {
+      "BOOLEAN": "True/False",
+      "STRING": "Characters",
+      "INT": "Integer",
+      "DECIMAL": "Decimal"
+    }
+  },
+  "limits": {
+    "featureActive": "feature active",
+    "featureActiveHint": "When off, the account cannot see or use this feature.",
+    "reached": "You reached the limit of {limit} {feature}.",
+    "usage": "{used}/{limit}",
+    "unlimited": "Unlimited",
+    "title": "Limits",
+    "used": "Used",
+    "save": "Save",
+    "saved": "Limits updated.",
+    "features": {
+      "products": "Products",
+      "product-items": "Product Items",
+      "customers": "Customers",
+      "employees": "Employees",
+      "stores": "Stores",
+      "categories": "Categories",
+      "tags": "Tags",
+      "quick-messages": "Quick messages",
+      "site-mocks": "Site mocks"
+    },
+    "whenUnset": "Default: {limit}"
+  },
+  "support": {
+    "title": "Support",
+    "subtitle": "We are here to help",
+    "contactTitle": "Contact",
+    "email": "Email",
+    "phone": "Phone",
+    "socialTitle": "Follow us",
+    "instagram": "Instagram",
+    "feedbackTitle": "Send us your feedback",
+    "feedbackDescription": "Tell us what you liked, what can be better or any problem you found. Every message is read by our team.",
+    "feedbackPlaceholder": "Write your feedback here...",
+    "sendFeedback": "Send feedback",
+    "feedbackSent": "Thank you! Your feedback was sent."
+  },
+  "feedbacks": {
+    "statusNew": "New",
+    "statusSeen": "Seen",
+    "statusCompleted": "Completed",
+    "statusRejected": "Rejected",
+    "markSeen": "Mark as seen",
+    "markCompleted": "Mark as completed",
+    "markRejected": "Mark as rejected",
+    "view": "View feedback",
+    "sender": "Sender",
+    "message": "Message",
+    "employee": "Employee",
+    "statusUpdated": "Feedback status updated.",
+    "receivedAt": "Received at",
+    "statusUpdatedAt": "Status updated at"
+  },
+  "transactions": {
+    "view": "View transaction",
+    "createdAt": "Created at",
+    "title": "Income and Expenses",
+    "subtitle": "Track what comes in and what goes out",
+    "transaction": "Transaction",
+    "new": "New transaction",
+    "edit": "Edit transaction",
+    "typeIncome": "Income",
+    "typeExpense": "Expense",
+    "statusCompleted": "Completed",
+    "statusPending": "Pending",
+    "statusCanceled": "Canceled",
+    "name": "Name",
+    "type": "Type",
+    "value": "Value",
+    "status": "Status",
+    "date": "Date",
+    "note": "Note",
+    "categories": "Categories",
+    "tags": "Tags",
+    "stores": "Stores",
+    "enterName": "What is this about?",
+    "enterNote": "Add a note (optional)",
+    "dateHint": "Leave empty to use today",
+    "created": "Transaction created.",
+    "updated": "Transaction updated.",
+    "removed": "Transaction removed.",
+    "deleteTitle": "Remove this transaction?",
+    "deleteDescription": "This permanently deletes it and cannot be undone.",
+    "filters": "Filters",
+    "valueMin": "Min value",
+    "valueMax": "Max value",
+    "period": "Period",
+    "searchTransactions": "Search by name or note...",
+    "totalIncome": "Total income",
+    "totalExpense": "Total expenses",
+    "balance": "Balance",
+    "expensesByCategory": "Expenses by category",
+    "incomeVsExpenses": "Income vs expenses",
+    "uncategorized": "Uncategorized",
+    "byDay": "By day",
+    "byMonth": "By month",
+    "noData": "No data for these filters.",
+    "canceledHint": "Canceled entries are left out of the totals unless you filter by status.",
+    "errors": {
+      "nameRequired": "Name is required",
+      "valueRequired": "Value is required",
+      "valuePositive": "Value must be greater than zero"
+    }
+  },
+  "apps": {
+    "title": "Apps",
+    "subtitle": "Connect your other apps",
+    "unread": "{count} unread",
+    "notEnabledTag": "Not enabled",
+    "notEnabledHint": "Ask your manager to enable this app for your account.",
+    "noneEnabled": "No apps are available for your account yet.",
+    "notEnabled": "This app is not available for your account.",
+    "comingSoon": "Coming soon",
+    "open": "Open",
+    "status": {
+      "connected": "Connected",
+      "expired": "Connection expired",
+      "revoked": "Disconnected",
+      "notConnected": "Not connected"
+    },
+    "names": {
+      "GOOGLE_CONTACTS": "Google Contacts",
+      "INSTAGRAM": "Instagram",
+      "FACEBOOK": "Messenger",
+      "WHATSAPP": "WhatsApp",
+      "TELEGRAM": "Telegram",
+      "SITE": "Site"
+    },
+    "google": {
+      "title": "Google Contacts",
+      "signIn": "Sign in with Google",
+      "reconnect": "Sign in again",
+      "connectedAs": "Connected as {account}",
+      "disconnect": "Disconnect",
+      "disconnectConfirm": "Disconnect Google Contacts? Imported customers are kept.",
+      "disconnected": "Google Contacts disconnected.",
+      "expiredHint": "Your Google connection expired. Sign in again to keep syncing.",
+      "lastSync": "Last sync",
+      "never": "Never",
+      "managersOnly": "Only admin or master employees can manage this app.",
+      "sync": "Sync now",
+      "importResult": "{created} created, {linked} linked, {skipped} skipped, {failed} failed.",
+      "hasMore": "Showing the first {count} contacts. Some contacts are not listed.",
+      "limitReached": "Your customers limit was reached, so some contacts were not saved.",
+      "focus": {
+        "showing": "Showing only the contact linked to this customer.",
+        "notFound": "This contact is not in the loaded list. Sync again to bring it from Google.",
+        "showAll": "Show all contacts"
+      },
+      "listHint": "Pick the contacts to save. New contacts become customers; contacts that already match a customer by e-mail are only linked to it, and nothing else on that customer is changed.",
+      "grid": {
+        "name": "Name",
+        "email": "E-mail",
+        "phone": "Phone",
+        "status": "Status",
+        "new": "New",
+        "search": "Search by name, e-mail or phone",
+        "selected": "{count} selected",
+        "clear": "Clear selection",
+        "save": "Save",
+        "empty": "No contacts found in your Google account.",
+        "saved": "Contacts saved.",
+        "existing": "Customer - will be linked",
+        "linked": "Already linked",
+        "selectAll": "Select all",
+        "range": "{from}-{to} of {total} items",
+        "goToCustomer": "Go to customer",
+        "linkToCustomer": "Link to a customer",
+        "linkedTo": "Linked to {name}",
+        "customerNotFound": "The customer of this contact was not found. Sync again to refresh the list.",
+        "customer": "Customer",
+        "changeCustomer": "Change linked customer"
+      },
+      "fetchedAt": "Contacts loaded on {time}",
+      "cooldown": "You can sync again in {time}.",
+      "limit": {
+        "remaining": "You can still add {count} new customers.",
+        "reached": "Your customers limit was reached, so new contacts cannot be added. Contacts that already match a customer can still be linked.",
+        "capped": "Only {count} new customers fit in your limit, so the selection was trimmed."
+      },
+      "connectTitle": "Connect Google Contacts",
+      "connectSubtitle": "Bring your Google contacts into the system as customers. Nothing in your Google account is changed.",
+      "steps": {
+        "signIn": {
+          "title": "Sign in with Google",
+          "text": "Use the Google account that has the contacts you want."
+        },
+        "allow": {
+          "title": "Allow access to your contacts",
+          "text": "The system only reads them. It never edits or deletes anything in Google.",
+          "detail": {
+            "1": "Google shows a screen asking to \"see and download your contacts\".",
+            "2": "Keep that box ticked. Without it the system cannot list your contacts.",
+            "3": "The access is read-only: nothing in your Google account is edited, created or deleted."
+          }
+        },
+        "choose": {
+          "title": "Choose who becomes a customer",
+          "text": "Review the list, pick the contacts you want and save. People who already are customers are only linked."
+        }
+      },
+      "result": {
+        "created": "created",
+        "linked": "linked",
+        "skipped": "skipped",
+        "failed": "failed"
+      },
+      "counts": {
+        "total": "{count} contacts",
+        "new": "{count} new",
+        "existing": "{count} to link",
+        "linked": "{count} already linked"
+      },
+      "info": {
+        "needTitle": "Before you start",
+        "need": {
+          "1": "A Google account where your contacts are saved, the same one your phone syncs to.",
+          "2": "Contacts saved in Google Contacts (contacts.google.com). Those kept only on the phone or the SIM are not included.",
+          "3": "Room in your plan for new customers: the page shows how many you can still add."
+        },
+        "worksTitle": "What you get",
+        "works": {
+          "1": "The list of your Google contacts, to look through before saving anything.",
+          "2": "You pick the ones that become customers. Nothing is saved without your choice.",
+          "3": "Contacts that already match a customer by e-mail are only linked to it, and nothing on that customer changes."
+        },
+        "limitsTitle": "Good to know",
+        "limits": {
+          "1": "The access is read-only: the system never edits, creates or deletes anything in Google.",
+          "2": "Up to 2,000 contacts are listed at a time, and the list is refreshed at most every 20 minutes.",
+          "3": "Each account connects one Google account, and you can switch to another by disconnecting."
+        },
+        "faqTitle": "Common questions",
+        "faq": {
+          "1": {
+            "q": "Which Google account should I use?",
+            "a": "The one that has the contacts you want as customers. It can be your personal account or the company's."
+          },
+          "2": {
+            "q": "Some of my contacts are missing.",
+            "a": "Only contacts saved in your Google account are listed (\"My contacts\"). Contacts stored only on the phone or the SIM, and the ones Google suggests as \"Other contacts\", are not included."
+          },
+          "3": {
+            "q": "Will this change my Google contacts?",
+            "a": "No. The permission is read-only. The system only reads, and your Google account stays exactly as it is."
+          },
+          "4": {
+            "q": "Google warns that the app is not verified.",
+            "a": "While the app is under review, Google may show a warning. Choose Advanced and continue to the app. If you are unsure, contact support first."
+          },
+          "5": {
+            "q": "How do I switch accounts or stop the access?",
+            "a": "Use Disconnect on this page and connect again with another account. You can also remove the access in your Google account, under Security."
+          }
+        }
+      }
+    },
+    "errors": {
+      "access_denied": "You cancelled the Google sign-in.",
+      "oauth_error": "Google reported a problem. Try again.",
+      "invalid_state": "The sign-in link expired. Try again.",
+      "missing_code": "Google did not return a sign-in code. Try again.",
+      "not_enabled": "This app is not available for your account.",
+      "missing_scope": "Google contacts permission was not granted. Sign in again and keep every permission checked.",
+      "no_refresh_token": "Google did not grant offline access. Try again and accept all permissions.",
+      "connection_failed": "Could not complete the connection. Try again."
+    },
+    "manager": {
+      "title": "Apps",
+      "hint": "Apps this user can see and connect.",
+      "save": "Save apps",
+      "saved": "Apps updated."
+    },
+    "messenger": {
+      "title": "Messenger",
+      "unnamed": "Unnamed contact",
+      "connectTitle": "Connect your Facebook Page",
+      "connectSubtitle": "Answer your customers' Messenger messages without leaving this system.",
+      "managersOnly": "Only the owner, admins and masters can connect or disconnect the Page.",
+      "connect": "Connect with Facebook",
+      "connectedToast": "Page connected",
+      "disconnected": "Page disconnected",
+      "steps": {
+        "page": {
+          "title": "Have a Facebook Page",
+          "text": "Messenger works with Pages, not personal profiles. You need to be an admin of the Page.",
+          "action": "Create a Page",
+          "detail": {
+            "1": "No Page yet? Create one for free, it takes about two minutes.",
+            "2": "You must be an admin of the Page (full control, or at least permission to manage messages).",
+            "3": "If the Page is in a Meta Business portfolio (Business Suite), you need access to it there too."
+          }
+        },
+        "login": {
+          "title": "Log in with Facebook",
+          "text": "Facebook asks you to allow this system to read your Pages and answer their messages. You do not copy any key.",
+          "detail": {
+            "1": "Log in with the Facebook profile that manages the Page.",
+            "2": "On Facebook's screen, tick the Page you want to connect (use \"Edit settings\" if it is not listed).",
+            "3": "Keep every permission on: they are what lets the system read the Page's messages and answer them."
+          }
+        },
+        "choose": {
+          "title": "Choose the Page",
+          "text": "You manage more than one Page. Pick the one to connect.",
+          "action": "Connect this Page"
+        }
+      },
+      "errors": {
+        "access_denied": "You did not allow access on Facebook. Connect again and accept the permissions.",
+        "oauth_error": "Facebook could not complete the login. Try again.",
+        "invalid_state": "The login took too long or was altered. Connect again.",
+        "missing_code": "Facebook did not send back the login code. Try again.",
+        "not_enabled": "Messenger is not enabled for your account.",
+        "no_pages": "No Page came back. On the Facebook screen, tick the Page you want to connect (use Edit settings if you do not see it), and make sure you are an admin of it.",
+        "missing_permission": "Facebook did not give this system all the permissions it needs. Connect again and keep every permission ticked.",
+        "page_in_use": "This Page is already connected to another account.",
+        "subscribe_failed": "Facebook did not let this system receive the Page messages. Check the permissions you accepted.",
+        "connection_failed": "Could not connect the Page. Try again.",
+        "MESSENGER_PAGE_ALREADY_CONNECTED": "This Page is already connected to another account.",
+        "MESSENGER_PAGE_NOT_AVAILABLE": "This Page is not available any more. Connect with Facebook again.",
+        "MESSENGER_PAGE_SUBSCRIBE_FAILED": "Facebook did not let this system receive the Page messages. Check the permissions you accepted."
+      },
+      "page": {
+        "connected": "Connected",
+        "lastMessage": "Last message:",
+        "none": "none yet",
+        "open": "Open Page",
+        "disconnect": "Disconnect",
+        "disconnectConfirm": "Disconnect this Page? Conversations already received stay here."
+      },
+      "inbox": {
+        "search": "Search conversations",
+        "you": "You: ",
+        "loadOlder": "Load older messages",
+        "noMessages": "No messages in this conversation.",
+        "reply": "Write a reply...",
+        "send": "Send",
+        "sendHint": "Enter sends, Shift+Enter breaks the line",
+        "back": "Conversations",
+        "pick": "Pick a conversation to read and answer.",
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "emptyState": {
+          "title": "No conversations yet",
+          "text": "When someone messages your Page on Facebook or Messenger, the conversation shows up here."
+        },
+        "delete": "Delete",
+        "deleteConfirm": "Remove this message from the inbox? Facebook cannot delete messages, so it stays in Messenger for the customer.",
+        "deleted": "Message removed"
+      },
+      "window": {
+        "open": "You can answer until {time}",
+        "closed": "The 24-hour answer window closed",
+        "closedHint": "Facebook only allows answering for 24 hours after the person last wrote. You can answer again when they write to the Page."
+      },
+      "customer": {
+        "open": "Open customer",
+        "create": "Create customer",
+        "link": "Link customer",
+        "unlink": "Unlink",
+        "unlinkConfirm": "Unlink this customer? The customer is kept, only without the Messenger contact.",
+        "created": "Customer created",
+        "linked": "Customer linked",
+        "unlinked": "Customer unlinked"
+      },
+      "content": {
+        "image": "Photo",
+        "video": "Video",
+        "audio": "Audio",
+        "file": "File"
+      },
+      "media": {
+        "attach": "Attach a file",
+        "remove": "Remove the file",
+        "tooLarge": "The file can be at most 25 MB.",
+        "record": "Record a voice message",
+        "cancelRecording": "Discard the recording",
+        "microphoneDenied": "The microphone is not available. Allow it in the browser and try again.",
+        "retry": "Try again",
+        "play": "Play",
+        "download": "Download"
+      },
+      "info": {
+        "needTitle": "Before you start",
+        "need": {
+          "1": "A Facebook account (your personal profile, only to log in).",
+          "2": "A Facebook Page for your business, where you are an admin. This is the one customers write to.",
+          "3": "Messenger turned on for the Page, which is the default for new Pages.",
+          "4": "A Meta Business account is optional: it helps if the Page is managed in Business Suite."
+        },
+        "worksTitle": "What you get",
+        "works": {
+          "1": "Messages that customers send to the Page show up here in real time.",
+          "2": "You answer from this system with text, photos, files and voice messages.",
+          "3": "What you or your team send from Messenger or Business Suite also shows here.",
+          "4": "Each person can be linked to a customer, or become one with a click."
+        },
+        "limitsTitle": "Good to know",
+        "limits": {
+          "1": "Facebook only allows answering within 24 hours after the customer's last message. After that, wait for the next one.",
+          "2": "Each account connects one Page, and a Page can belong to only one account.",
+          "3": "The system never posts, never reads your personal chats and never sees your password."
+        },
+        "faqTitle": "Common questions",
+        "faq": {
+          "1": {
+            "q": "Why do I log in with Facebook?",
+            "a": "Facebook is how you authorize this system to read and answer your Page's messages. The login is on Facebook's own screen and you can remove the access at any time in Facebook's settings, under Business integrations."
+          },
+          "2": {
+            "q": "My Page does not show up in the list.",
+            "a": "You need to be an admin of the Page. If it belongs to a Meta Business portfolio, ask for access to it with permission to manage messages. Then connect again and tick it on Facebook's screen."
+          },
+          "3": {
+            "q": "I connected, but a customer's message did not arrive.",
+            "a": "Only messages sent after the connection are received. Messages that Facebook keeps in \"Message requests\" arrive after the Page accepts them. If it still does not show up, contact support."
+          },
+          "4": {
+            "q": "Does it work with Instagram?",
+            "a": "Not yet. This connection is only for Facebook Messenger."
+          },
+          "5": {
+            "q": "How do I disconnect?",
+            "a": "Use the Disconnect button on this page. Conversations already received stay here, and nothing changes on your Page."
+          }
+        }
+      }
+    },
+    "telegram": {
+      "title": "Telegram",
+      "steps": {
+        "createBot": {
+          "title": "Create the bot in Telegram",
+          "text": "Open @BotFather and send /newbot.",
+          "action": "Open @BotFather",
+          "detail": {
+            "1": "Open the chat with @BotFather, Telegram's official bot for creating bots.",
+            "2": "Send the message /newbot.",
+            "3": "Name: what your customers see, like \"Ana's Store\".",
+            "4": "Username: unique and ending in \"bot\", like ana_store_bot.",
+            "5": "BotFather answers with a token (123456789:AAH...). Copy all of it."
+          }
+        },
+        "copyToken": {
+          "title": "Copy the token",
+          "text": "BotFather's answer holds a long token. Select all of it and copy, you paste it in the next step."
+        },
+        "paste": {
+          "title": "Paste it here",
+          "text": "The token is stored encrypted and never shown again."
+        }
+      },
+      "tokenLabel": "Bot token",
+      "tokenPlaceholder": "123456789:AA...",
+      "connect": "Connect bot",
+      "connectedToast": "Bot connected.",
+      "managersOnly": "Only admin or master employees can connect, change or disconnect the bot.",
+      "botLabel": "Bot @{username}",
+      "lastMessage": "Last message",
+      "noMessagesYet": "No messages yet",
+      "disconnect": "Disconnect",
+      "disconnectConfirm": "Disconnect the bot? The conversations already received are kept.",
+      "disconnected": "Telegram disconnected.",
+      "unnamed": "Telegram user",
+      "webhook": {
+        "ok": "Telegram is delivering messages to this system.",
+        "pending": "{count} messages are waiting to be delivered.",
+        "urlChanged": "The public address of this system changed, so Telegram is still sending to the old one. Register the webhook again.",
+        "refresh": "Register webhook again",
+        "refreshed": "Webhook registered again.",
+        "lastError": "Last delivery error ({date}): {error}",
+        "check": "Check delivery",
+        "delivering": "Receiving messages"
+      },
+      "inbox": {
+        "search": "Search conversations",
+        "empty": "No conversations yet. When a customer writes to your bot, it shows up here.",
+        "pick": "Pick a conversation to read and answer.",
+        "you": "You: ",
+        "loadOlder": "Load older messages",
+        "noMessages": "No messages in this conversation.",
+        "reply": "Write a reply...",
+        "send": "Send",
+        "sendHint": "Enter sends, Shift+Enter breaks the line",
+        "back": "Conversations",
+        "delete": "Delete",
+        "deleteConfirm": "Delete this message? It is also removed for the customer in Telegram.",
+        "deleted": "Message deleted",
+        "tooLong": "A message can have at most {max} characters.",
+        "emptyState": {
+          "title": "No conversations yet",
+          "text": "Send a message to @{username} from Telegram and it shows up here.",
+          "action": "Open @{username}"
+        },
+        "today": "Today",
+        "yesterday": "Yesterday"
+      },
+      "customer": {
+        "none": "Not linked to a customer",
+        "create": "Create customer",
+        "link": "Link customer",
+        "unlink": "Unlink",
+        "unlinkConfirm": "Unlink this customer? The customer is kept, only without the Telegram contact.",
+        "linkTitle": "Link to a customer",
+        "linkSearch": "Search customers by name or e-mail",
+        "linkEmpty": "No customers found.",
+        "created": "Customer created.",
+        "linked": "Customer linked.",
+        "unlinked": "Customer unlinked.",
+        "open": "Open customer"
+      },
+      "media": {
+        "record": "Record a voice message",
+        "cancelRecording": "Discard the recording",
+        "microphoneDenied": "The microphone is not available. Allow it in the browser and try again.",
+        "attach": "Attach a file",
+        "remove": "Remove the file",
+        "captionPlaceholder": "Add a caption (optional)...",
+        "tooLarge": "The file can be at most 20 MB.",
+        "play": "Play",
+        "download": "Download",
+        "retry": "Try again"
+      },
+      "content": {
+        "TEXT": "Message",
+        "PHOTO": "Photo",
+        "DOCUMENT": "Document",
+        "VOICE": "Voice message",
+        "AUDIO": "Audio",
+        "VIDEO": "Video",
+        "VIDEO_NOTE": "Video message",
+        "STICKER": "Sticker",
+        "LOCATION": "Location",
+        "CONTACT": "Contact",
+        "OTHER": "Message"
+      },
+      "errors": {
+        "TELEGRAM_INVALID_TOKEN": "Telegram did not accept this token. Copy it again from @BotFather.",
+        "TELEGRAM_BOT_ALREADY_CONNECTED": "This bot is already connected to another account.",
+        "TELEGRAM_RATE_LIMITED": "Telegram asked to wait before changing the bot again. Try again in {minutes} min.",
+        "TELEGRAM_BOT_PROFILE_REJECTED": "Telegram did not accept the profile: {reason}",
+        "TELEGRAM_BOT_PHOTO_INVALID": "The photo could not be read as an image. Try another file."
+      },
+      "connectTitle": "Connect your Telegram bot",
+      "connectSubtitle": "Answer the customers who write to your bot without leaving the system.",
+      "tokenInvalid": "This does not look like a bot token. It is numbers, a colon, then letters and digits.",
+      "openBot": "Open in Telegram",
+      "info": {
+        "needTitle": "Before you start",
+        "need": {
+          "1": "A Telegram account, on your phone or on the computer.",
+          "2": "About two minutes to create the bot, which is free.",
+          "3": "No Telegram Business account is needed: a bot is enough."
+        },
+        "worksTitle": "What you get",
+        "works": {
+          "1": "Everyone who writes to your bot shows up in the inbox here, in real time.",
+          "2": "You answer from this system with text, photos, files and voice messages.",
+          "3": "Each person can be linked to a customer, or become one with a click."
+        },
+        "limitsTitle": "Good to know",
+        "limits": {
+          "1": "A bot cannot start a conversation: the customer writes first, by opening your bot's link.",
+          "2": "Each account has one bot, and a bot can belong to only one account.",
+          "3": "The token is the bot's password. Anyone who has it controls the bot, so never share it."
+        },
+        "faqTitle": "Common questions",
+        "faq": {
+          "1": {
+            "q": "Where do customers find the bot?",
+            "a": "Send them the link t.me/your_bot_username. After connecting, the button \"Open in Telegram\" shows it."
+          },
+          "2": {
+            "q": "Can I use my personal Telegram account instead of a bot?",
+            "a": "No. Telegram only lets systems talk to customers through bots. The bot is a separate identity, and your personal account is never touched."
+          },
+          "3": {
+            "q": "I lost the token. What now?",
+            "a": "Open @BotFather, send /mybots, pick your bot and choose API Token. You can also revoke it there and paste the new one here."
+          },
+          "4": {
+            "q": "Is the token safe here?",
+            "a": "It is stored encrypted and never shown again. Disconnecting the bot here removes it."
+          },
+          "5": {
+            "q": "I pasted the token and it was refused.",
+            "a": "Copy the whole token, with the number, the colon and the letters, and no spaces. If you revoked it in BotFather, paste the new one."
+          }
+        }
+      },
+      "editProfile": "Edit profile",
+      "profile": {
+        "title": "Bot profile",
+        "subtitle": "What people see when they open your bot in Telegram. The photo and the @username are changed in @BotFather.",
+        "name": "Name",
+        "nameRequired": "The bot needs a name.",
+        "description": "Description",
+        "descriptionHint": "Shown in the empty chat, before the person presses Start.",
+        "shortDescription": "Short description",
+        "shortDescriptionHint": "Shown on the bot's profile page and when the bot is shared.",
+        "save": "Save",
+        "saved": "Bot profile updated.",
+        "rateLimitNote": "Telegram limits how often a bot can be changed, the name most of all.",
+        "photo": "Photo",
+        "photoChange": "Change photo",
+        "photoRemove": "Remove",
+        "photoRemoveConfirm": "Remove the bot photo?",
+        "photoHint": "Square images look best. It is saved as soon as you pick it.",
+        "photoSaved": "Bot photo updated.",
+        "photoRemoved": "Bot photo removed.",
+        "photoNotImage": "Pick an image file.",
+        "more": "more"
+      }
+    },
+    "instagram": {
+      "title": "Instagram",
+      "unnamed": "Unnamed contact",
+      "connectTitle": "Connect your Instagram account",
+      "connectSubtitle": "Answer the direct messages of your Instagram without leaving this system.",
+      "expiredHint": "The connection expired. Instagram's access lasts 60 days and renews while you use it. Connect again to keep receiving messages.",
+      "managersOnly": "Only the owner, admins and masters can connect or disconnect the account.",
+      "connect": "Connect with Instagram",
+      "reconnect": "Connect again",
+      "disconnected": "Account disconnected",
+      "steps": {
+        "professional": {
+          "title": "Use a professional account",
+          "text": "Instagram only lets systems read and answer messages of professional accounts, which are free.",
+          "detail": {
+            "1": "Business or Creator: both work.",
+            "2": "To switch: in the Instagram app, go to Settings and privacy, then Account type and tools, then Switch to professional account.",
+            "3": "No Facebook Page is needed."
+          }
+        },
+        "access": {
+          "title": "Allow access to messages",
+          "text": "A setting in Instagram itself decides if messages can reach other tools. Without it nothing arrives here.",
+          "detail": {
+            "1": "In the Instagram app, open Settings.",
+            "2": "Go to Messages and story replies, then Message controls.",
+            "3": "Open Connected tools.",
+            "4": "Turn on Allow access to messages."
+          }
+        },
+        "login": {
+          "title": "Log in with Instagram",
+          "text": "You will be taken to Instagram's own screen. You do not copy any key.",
+          "detail": {
+            "1": "Log in with the account you want to connect.",
+            "2": "Keep every permission on: they are what lets the system read your messages and answer them.",
+            "3": "You come back here already connected."
+          }
+        }
+      },
+      "errors": {
+        "access_denied": "You did not allow access on Instagram. Connect again and accept the permissions.",
+        "oauth_error": "Instagram could not complete the login. Try again.",
+        "invalid_state": "The login took too long or was altered. Connect again.",
+        "missing_code": "Instagram did not send back the login code. Try again.",
+        "not_enabled": "Instagram is not enabled for your account.",
+        "missing_permission": "Instagram did not give this system the permission to read and answer messages. Connect again and keep every permission on.",
+        "not_professional": "This account is a personal one. Switch it to a Business or Creator account in the Instagram app and connect again.",
+        "account_in_use": "This Instagram account is already connected to another user.",
+        "subscribe_failed": "Instagram did not let this system receive the account's messages. Check that message access is on for connected tools, then try again.",
+        "connection_failed": "Could not connect the account. Try again."
+      },
+      "account": {
+        "connected": "Connected",
+        "lastMessage": "Last message:",
+        "none": "none yet",
+        "open": "Open Instagram",
+        "disconnect": "Disconnect",
+        "disconnectConfirm": "Disconnect this account? Conversations already received stay here."
+      },
+      "info": {
+        "needTitle": "Before you start",
+        "need": {
+          "1": "An Instagram account, the one customers write to.",
+          "2": "A professional account (Business or Creator). Switching is free and takes a minute.",
+          "3": "Message access turned on for connected tools, in Instagram's settings.",
+          "4": "Nothing else: you do not need a Facebook Page."
+        },
+        "worksTitle": "What you get",
+        "works": {
+          "1": "The direct messages your account receives show up here in real time.",
+          "2": "You answer from this system, within the 24 hours Instagram allows.",
+          "3": "What you or your team send from the Instagram app also shows here.",
+          "4": "Each person can be linked to a customer, or become one with a click."
+        },
+        "limitsTitle": "Good to know",
+        "limits": {
+          "1": "Instagram only allows answering within 24 hours after the customer's last message. After that, wait for the next one.",
+          "2": "For now you answer with text. Photos, videos and audio that customers send are shown here.",
+          "3": "Likes, shared posts and other things Instagram does not carry show as \"not supported\".",
+          "4": "Each user connects one account, and an account can belong to only one user."
+        },
+        "faqTitle": "Common questions",
+        "faq": {
+          "1": {
+            "q": "How do I switch to a professional account?",
+            "a": "In the Instagram app, open Settings and privacy, go to Account type and tools and choose Switch to professional account. Pick Business or Creator. It is free, and you can switch back."
+          },
+          "2": {
+            "q": "Do I need a Facebook Page?",
+            "a": "No. This connection uses only your Instagram account."
+          },
+          "3": {
+            "q": "I connected, but a message did not arrive.",
+            "a": "Check that Allow access to messages is on, under Messages and story replies, Message controls, Connected tools. Only messages sent after the connection are received, and the ones Instagram keeps in \"Message requests\" arrive after you accept them. If it still does not show up, contact support."
+          },
+          "4": {
+            "q": "Why does it say the connection expired?",
+            "a": "Instagram's access lasts 60 days and renews while you use the system. If it stays unused for long, it runs out. Connect again and everything comes back; the conversations you already have stay."
+          },
+          "5": {
+            "q": "Can I send photos or audio?",
+            "a": "Not yet. You can read and see the ones customers send, and answer with text."
+          }
+        }
+      },
+      "inbox": {
+        "search": "Search conversations",
+        "you": "You: ",
+        "loadOlder": "Load older messages",
+        "noMessages": "No messages in this conversation.",
+        "reply": "Write a reply...",
+        "send": "Send",
+        "sendHint": "Enter sends, Shift+Enter breaks the line",
+        "back": "Conversations",
+        "pick": "Pick a conversation to read and answer.",
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "emptyState": {
+          "title": "No conversations yet",
+          "text": "When someone sends a direct message to your Instagram, the conversation shows up here."
+        },
+        "delete": "Delete",
+        "deleteConfirm": "Remove this message from the inbox? Instagram cannot delete messages, so it stays in Instagram for the customer.",
+        "deleted": "Message removed"
+      },
+      "window": {
+        "open": "You can answer until {time}",
+        "closed": "The 24-hour answer window closed",
+        "closedHint": "Instagram only allows answering for 24 hours after the person last wrote. You can answer again when they write to your account."
+      },
+      "customer": {
+        "open": "Open customer",
+        "create": "Create customer",
+        "link": "Link customer",
+        "unlink": "Unlink",
+        "unlinkConfirm": "Unlink this customer? The customer is kept, only without the Instagram contact.",
+        "created": "Customer created",
+        "linked": "Customer linked",
+        "unlinked": "Customer unlinked"
+      },
+      "content": {
+        "image": "Photo",
+        "video": "Video",
+        "audio": "Audio",
+        "file": "File",
+        "unsupported": "Message not supported",
+        "share": "Shared post",
+        "story_mention": "Story mention",
+        "ig_reel": "Reel"
+      },
+      "media": {
+        "retry": "Try again",
+        "play": "Play",
+        "download": "Download"
+      }
+    },
+    "whatsapp": {
+      "title": "WhatsApp",
+      "connectTitle": "Connect your WhatsApp Business number",
+      "connectSubtitle": "Receive and answer your customers' WhatsApp messages without leaving this system.",
+      "revokedHint": "WhatsApp no longer accepts this connection, usually because the app was removed from your business. Connect again to keep receiving messages.",
+      "managersOnly": "Only the owner, admins and masters can connect or disconnect the number.",
+      "connect": "Connect with Facebook",
+      "reconnect": "Connect again",
+      "disconnected": "Number disconnected",
+      "cancelled": "The connection was cancelled. Connect again whenever you want.",
+      "steps": {
+        "business": {
+          "title": "Have your business at Meta",
+          "text": "WhatsApp Business is tied to a Meta business account. If you do not have one, you can create it during the connection.",
+          "detail": {
+            "1": "You log in with the Facebook account that manages the business.",
+            "2": "If there is no business yet, Facebook walks you through creating it.",
+            "3": "Meta may ask for business details (name, website) to verify it."
+          }
+        },
+        "number": {
+          "title": "Pick the number",
+          "text": "The number your customers will write to. It becomes a WhatsApp Business number.",
+          "detail": {
+            "1": "It must not be in use on the regular WhatsApp app, or you can move it during the connection.",
+            "2": "You will receive a code by SMS or call at that number to confirm it is yours.",
+            "3": "You can keep using the WhatsApp Business app on the same number if Meta offers it."
+          }
+        },
+        "login": {
+          "title": "Connect with Facebook",
+          "text": "A Facebook window opens. Follow its steps and, in the end, come back here.",
+          "detail": {
+            "1": "Log in and choose or create your business.",
+            "2": "Add or choose the WhatsApp number and confirm the code.",
+            "3": "Allow this system to receive and send messages."
+          }
+        }
+      },
+      "info": {
+        "needTitle": "Before you start",
+        "need": {
+          "1": "A Facebook account that manages your business (Meta Business).",
+          "2": "A phone number for WhatsApp Business, able to receive an SMS or a call.",
+          "3": "The number is not in use on a regular WhatsApp account, or you are ready to move it.",
+          "4": "Your business details, in case Meta asks to verify them."
+        },
+        "worksTitle": "What you get",
+        "works": {
+          "1": "The messages your number receives show up here in real time, together with the other channels.",
+          "2": "You answer from this system, with text, files and voice messages.",
+          "3": "Each person can be linked to a customer, or become one with a click.",
+          "4": "The conversation of a customer shows every channel together in Chats."
+        },
+        "limitsTitle": "Good to know",
+        "limits": {
+          "1": "WhatsApp only allows free answers within 24 hours after the customer's last message. After that, wait for their next one.",
+          "2": "Starting a conversation, or answering after 24 hours, needs a message template approved by Meta, which is not available here yet.",
+          "3": "Messages cannot be deleted through WhatsApp's API: removing one here is not possible.",
+          "4": "Each user connects one number, and a number can belong to only one user."
+        },
+        "faqTitle": "Common questions",
+        "faq": {
+          "1": {
+            "q": "Do I lose my WhatsApp on the phone?",
+            "a": "A number moved to the WhatsApp Business Platform stops working on the regular WhatsApp app. During the connection Meta may offer to keep using the WhatsApp Business app on the same number. Read what the Facebook window offers before accepting."
+          },
+          "2": {
+            "q": "Does it cost anything?",
+            "a": "Connecting is free here. Meta charges for some messages, mostly the ones you start outside the 24-hour window. Answers within the window are usually free."
+          },
+          "3": {
+            "q": "Why does the Facebook window not open?",
+            "a": "Allow pop-ups for this site in your browser and try again."
+          },
+          "4": {
+            "q": "Can I connect more than one number?",
+            "a": "Not for now: each user has one WhatsApp number."
+          },
+          "5": {
+            "q": "What if I want to stop?",
+            "a": "Disconnect the number here. The conversations already received stay in the system."
+          }
+        }
+      },
+      "account": {
+        "connected": "Connected",
+        "number": "Number",
+        "verifiedName": "Business name",
+        "lastMessage": "Last message:",
+        "none": "none yet",
+        "disconnect": "Disconnect",
+        "disconnectConfirm": "Disconnect this number? Conversations already received stay here."
+      }
+    }
+  },
+  "notes": {
+    "views": {
+      "year": "Year",
+      "month": "Month",
+      "week": "Week",
+      "day": "Day",
+      "today": "Today",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "title": "Notes",
+    "subtitle": "Reminders for what matters",
+    "note": "Note",
+    "new": "New note",
+    "edit": "Edit note",
+    "statusPending": "Pending",
+    "statusCompleted": "Completed",
+    "statusCancelled": "Cancelled",
+    "titleLabel": "Title",
+    "text": "Text",
+    "color": "Color",
+    "view": "View note",
+    "createdAt": "Created at",
+    "calendar": "Calendar",
+    "largeCalendar": "Large calendar",
+    "smallCalendar": "Small calendar",
+    "date": "Date",
+    "status": "Status",
+    "categories": "Categories",
+    "tags": "Tags",
+    "customers": "Customers",
+    "sales": "Sales",
+    "products": "Products",
+    "productItems": "Product items",
+    "employees": "Employees",
+    "stores": "Stores",
+    "enterTitle": "What is this about?",
+    "enterText": "Write the reminder...",
+    "created": "Note created.",
+    "updated": "Note updated.",
+    "removed": "Note removed.",
+    "statusUpdated": "Note status updated.",
+    "deleteTitle": "Remove this note?",
+    "deleteDescription": "This permanently deletes it and cannot be undone.",
+    "searchNotes": "Search by title or text...",
+    "filters": "Filters",
+    "noNotesOnDay": "No notes on this day.",
+    "clearDay": "Clear day filter"
+  },
+  "manager": {
+    "userData": "User data",
+    "editUser": "Edit user",
+    "userSaved": "User updated.",
+    "readOnly": "You have read-only access.",
+    "about": "About",
+    "panel": "Manager Panel",
+    "signIn": "Sign in to the manager panel",
+    "email": "Email",
+    "password": "Password",
+    "typeYourEmail": "Type your email",
+    "typeYourPassword": "Type your password",
+    "login": "Login",
+    "forgotPassword": "Forgot my password",
+    "backToSignIn": "Back to sign in",
+    "signInCode": "Sign in code",
+    "typeYourCodeHere": "Type your code here",
+    "send": "Send",
+    "codeInvalid": "Invalid code",
+    "pleaseFillCodeValue": "Please fill in the code",
+    "pleaseFillEmail": "Please fill in the email",
+    "pleaseFillPassword": "Please fill in the password",
+    "pleaseFillInputValues": "Please fill in all the fields",
+    "recoverPassword": "Recover password",
+    "newPassword": "New password",
+    "codeToRecoverPasswordSent": "If that account exists, we sent a code to its email",
+    "passwordHasBeenReset": "Your password has been reset",
+    "errorSendRecoverPasswordCode": "Error sending the recover password code",
+    "logout": "Logout",
+    "logoutConfirm": "Do you want to leave the manager panel?",
+    "managers": "Managers",
+    "managersSubtitle": "Who can administer the system",
+    "newManager": "New manager",
+    "editManager": "Edit manager",
+    "deleteManager": "Delete manager",
+    "restoreManager": "Restore manager",
+    "deleteManagerConfirm": "Do you want to delete this manager?",
+    "restoreManagerConfirm": "Do you want to restore this manager?",
+    "deleteReason": "Reason",
+    "showDeleted": "Show deleted",
+    "searchManagers": "Search managers",
+    "name": "Name",
+    "level": "Level",
+    "levelAdmin": "Admin",
+    "levelManager": "Manager",
+    "levelSubManager": "Sub Manager",
+    "isActive": "Active",
+    "isMain": "Main",
+    "birthDate": "Birth date",
+    "createdAt": "Created at",
+    "action": "Action",
+    "save": "Save",
+    "cancel": "Cancel",
+    "cannotManageThisManager": "Your level cannot manage this manager",
+    "mainManagerCannotBeRemoved": "The main manager cannot be removed",
+    "cannotChangeYourOwnAccount": "You cannot change your own level or active state",
+    "managerNotFound": "Manager not found.",
+    "managerCreated": "Manager created",
+    "managerUpdated": "Manager updated",
+    "managerDeleted": "Manager deleted",
+    "managerRestored": "Manager restored",
+    "users": "Users",
+    "usersSubtitle": "Everyone using the system",
+    "searchUsers": "Search by name, username, email, ID number, CPF or CNPJ...",
+    "feedbacks": "Feedbacks",
+    "feedbacksSubtitle": "What users are telling us",
+    "searchFeedbacks": "Search by message, name or email...",
+    "username": "Username",
+    "status": "Status",
+    "type": "Type",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "chats": {
+    "mediaComposer": {
+      "title": "Send files ({count})",
+      "chosen": "{count} of {total} chosen",
+      "sending": "Sending {sent} of {total}…",
+      "send": "Send ({count})",
+      "include": "Send this file",
+      "caption": "Add a caption…",
+      "edit": "Edit",
+      "add": "Add files"
+    },
+    "actions": {
+      "edit": "Edit the customer's data without leaving the conversation",
+      "fastSale": "Make a fast sale for this customer",
+      "manage": "See the conversations and link, change or remove the customer",
+      "open": "Open the customer's page"
+    },
+    "title": "Chats",
+    "subtitle": "Every conversation of every channel, by customer",
+    "search": "Search customers or messages",
+    "you": "You: ",
+    "noCustomer": "No customer",
+    "pick": "Pick a conversation",
+    "empty": {
+      "title": "No conversations yet",
+      "text": "Messages from your customers on the store chat and on the apps you connect show up here, grouped by customer."
+    },
+    "filter": {
+      "all": "All",
+      "unlinked": "Only without customer"
+    },
+    "notAnswered": "Not answered",
+    "notAnsweredHint": "Nobody from the store has written to this person yet.",
+    "summary": {
+      "total": "Chats",
+      "pending": "Pending",
+      "pendingHint": "Chats with messages not read yet. Click to show only them.",
+      "unanswered": "To answer",
+      "unansweredHint": "Chats whose last message came from the person. Click to show only them."
+    },
+    "loadOlder": "Load older messages",
+    "noMessages": "No messages yet",
+    "unnamed": "Unnamed",
+    "from": "via {channel}",
+    "unsupported": "Message not supported by the channel",
+    "content": {
+      "image": "Photo",
+      "video": "Video",
+      "audio": "Audio",
+      "voice": "Voice message",
+      "file": "File",
+      "sticker": "Sticker",
+      "location": "Location",
+      "contact": "Contact",
+      "share": "Shared content",
+      "unsupported": "Unsupported message",
+      "other": "Message"
+    },
+    "media": {
+      "retry": "Try again",
+      "play": "Play",
+      "download": "Download",
+      "attach": "Attach a file",
+      "removeFile": "Remove the file",
+      "tooLarge": "The file can be at most {size}.",
+      "noMedia": "This channel takes text only.",
+      "record": "Record a voice message",
+      "cancelRecording": "Discard the recording",
+      "microphoneDenied": "The microphone is not available. Allow it in the browser and try again."
+    },
+    "channels": {
+      "TELEGRAM": "Telegram",
+      "MESSENGER": "Messenger",
+      "INSTAGRAM": "Instagram",
+      "WHATSAPP": "WhatsApp",
+      "STORE": "Store chat",
+      "SITE": "Site chat"
+    },
+    "conversations": {
+      "title": "Conversations of this customer"
+    },
+    "typing": "typing…",
+    "scrollToBottom": "Go to the end of the conversation",
+    "apps": {
+      "title": "Apps"
+    },
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "back": "Back",
+    "openCustomer": "Open customer",
+    "reply": {
+      "emoji": "Emojis",
+      "placeholder": "Write a reply...",
+      "send": "Send",
+      "via": "Send via",
+      "sendHint": "Enter sends, Shift+Enter breaks the line",
+      "windowOpen": "You can answer until {time}",
+      "windowClosed": "The answer window of this channel is closed",
+      "windowClosedHint": "This channel only allows answering for 24 hours after the person last wrote. Pick another channel, or wait for them to write again."
+    },
+    "customer": {
+      "manage": "Conversations",
+      "modalTitle": "Conversations and customers",
+      "change": "Change customer",
+      "link": "Link to customer",
+      "unlink": "Remove customer",
+      "unlinkConfirm": "Remove the customer from this conversation? The history stays with the conversation.",
+      "linked": "Conversation linked",
+      "unlinked": "Customer removed",
+      "none": "No customer",
+      "hint": "Each conversation can be tied to a customer, or moved to another one; its whole history goes with it.",
+      "create": "Create customer",
+      "created": "Customer created and linked",
+      "createHint": "This conversation has no customer yet. Creates one from the data received in it and links the conversation to it."
+    },
+    "delete": {
+      "ok": "Delete",
+      "done": "Message removed",
+      "confirmTelegram": "Delete this message? It is also deleted for the customer in Telegram.",
+      "confirmLocal": "Remove this message from the inbox? The channel cannot delete messages, so it stays there for the customer.",
+      "confirmStore": "Delete this message? It is also deleted for the customer."
+    },
+    "edit": {
+      "action": "Edit message",
+      "placeholder": "Write the message",
+      "done": "Message edited",
+      "edited": "edited",
+      "editedAt": "Edited on"
+    },
+    "pickHint": "Telegram, Messenger and Instagram, together by customer.",
+    "openInApp": "Open in {app}",
+    "limbo": {
+      "active": "Active",
+      "tab": "Limbo",
+      "tabHint": "Chats set aside. They come back by themselves when the person writes again.",
+      "send": "Limbo",
+      "sendHint": "Set this chat aside: it leaves the main list and stops counting as unread. It comes back by itself if the person writes again.",
+      "restore": "Resume",
+      "restoreHint": "Bring this chat back to the main list.",
+      "sent": "Chat moved to the limbo.",
+      "restored": "Chat back in the main list.",
+      "empty": "No chat in the limbo."
+    }
+  },
+  "quickMessages": {
+    "title": "Quick messages",
+    "subtitle": "Ready answers to send in the chat with one click",
+    "new": "New quick message",
+    "edit": "Edit quick message",
+    "search": "Search by name or text",
+    "name": "Name",
+    "namePlaceholder": "E.g.: Price list",
+    "blocks": "Blocks",
+    "blocksHelp": "Blocks are sent one by one, in this order.",
+    "blockText": "Text",
+    "blockMedia": "File",
+    "addText": "Add text",
+    "addMedia": "Add file",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "removeBlock": "Remove block",
+    "textPlaceholder": "Write the message. Use \"Insert field\" for customer or employee data.",
+    "captionPlaceholder": "Caption (optional)",
+    "pickFile": "Choose file",
+    "changeFile": "Change file",
+    "fileTooLarge": "The file is over the {size} limit.",
+    "insertField": "Insert field",
+    "whoCanUse": "Who can use it",
+    "allEmployees": "All employees",
+    "someEmployees": "{count} employee(s)",
+    "pickEmployees": "Choose the employees",
+    "texts": "text(s)",
+    "usageCount": "Uses",
+    "lastUsedAt": "Last used",
+    "confirmDelete": "Deactivate this quick message?",
+    "confirmActivate": "Reactivate this quick message?",
+    "preview": "Preview",
+    "previewHelp": "This is how the message arrives in the chat, one block at a time. Fields in braces are replaced with the customer and employee data when sent.",
+    "saved": "Quick message saved",
+    "forbidden": "Only the owner and ADMIN or MASTER employees manage quick messages.",
+    "disabled": "Quick messages are not active for this account.",
+    "partial": "Sent {sent} of {total} blocks. The channel refused the next one.",
+    "errors": {
+      "name": "Give the message a name.",
+      "incompleteBlock": "Fill in the text or choose the file of every block."
+    },
+    "unavailable": {
+      "windowClosed": "The answer window of this conversation is closed.",
+      "noMedia": "This channel does not take files.",
+      "tooLarge": "A file is over this channel's limit."
+    },
+    "fieldGroups": {
+      "cliente": "Customer",
+      "funcionario": "Employee"
+    },
+    "fields": {
+      "cliente_nome": "Name",
+      "cliente_email": "Email",
+      "cliente_telefone": "Phone",
+      "cliente_cpf": "CPF",
+      "cliente_cnpj": "CNPJ",
+      "cliente_documento": "ID number",
+      "cliente_nascimento": "Birth date",
+      "cliente_sobre": "About",
+      "cliente_endereco_rua": "Street",
+      "cliente_endereco_complemento": "Address line 2",
+      "cliente_endereco_bairro": "District",
+      "cliente_endereco_cidade": "City",
+      "cliente_endereco_estado": "State",
+      "cliente_endereco_cep": "ZIP code",
+      "funcionario_nome": "Name",
+      "funcionario_usuario": "Username",
+      "funcionario_email": "Email",
+      "funcionario_telefone": "Phone"
+    }
+  },
+  "customerChats": {
+    "title": "Chats",
+    "subtitle": "Talk to the stores",
+    "findStore": "Find a store to talk to",
+    "noStoresFound": "No store found",
+    "noConversations": "No conversations yet. Find a store above to start one.",
+    "pick": "Pick a conversation, or find a store to start one",
+    "emptyTitle": "Talk to a store",
+    "pickTitle": "Your conversations with stores",
+    "firstMessage": "Send the first message to start the conversation",
+    "placeholder": "Write a message...",
+    "send": "Send",
+    "visitSite": "Visit the site",
+    "back": "Back",
+    "talkToStore": "Talk to the store",
+    "deleteConfirm": "Delete this message? It is also deleted for the store.",
+    "talkToStoreTooltip": "Ask the store about this purchase",
+    "storeUnavailable": "This store is not available",
+    "storeClosed": "This store is not taking messages at the moment",
+    "errors": {
+      "dailyLimit": "You reached today's limit of new conversations. Try again tomorrow.",
+      "ownStore": "You cannot write to your own store."
+    }
+  },
+  "storeChat": {
+    "start": {
+      "button": "Message",
+      "tooltip": "Write to this customer on the store chat",
+      "title": "Message to {name}",
+      "store": "From the store",
+      "placeholder": "Write the first message...",
+      "send": "Send",
+      "sent": "Message sent",
+      "noAccount": "This customer has no account on the platform yet, so there is nowhere for them to read it. Invite them to create one first.",
+      "noStore": "You need an active store to start a conversation."
+    }
+  },
+  "customerPortal": {
+    "dashboardTitle": "Dashboard",
+    "dashboardSubtitle": "Your purchases at a glance",
+    "totalPurchases": "Purchases",
+    "totalSpent": "Total spent",
+    "openAmount": "Still to pay",
+    "lastPurchases": "Last purchases",
+    "noPurchases": "No purchases yet",
+    "purchasesTitle": "My purchases",
+    "purchasesSubtitle": "Every purchase made for you, from any store",
+    "searchByNumber": "Search by number",
+    "number": "Number",
+    "date": "Date",
+    "stores": "Stores",
+    "total": "Total",
+    "status": "Status",
+    "paymentStatus": "Payment",
+    "openPurchase": "Open purchase",
+    "purchase": "Purchase",
+    "purchaseNotFound": "Purchase not found",
+    "noteFromStore": "Note from the store",
+    "product": "Product",
+    "quantity": "Quantity",
+    "price": "Price",
+    "storeTotal": "Store total",
+    "payments": "Payments",
+    "paymentType": "Type",
+    "amount": "Amount",
+    "noPayments": "No payments yet",
+    "period": "Period",
+    "downloadSummary": "Download summary",
+    "purchaseSubtitle": "Everything about this purchase",
+    "products": "Products",
+    "orderStatus": "Order status",
+    "orderStatusHint": "Which stage your order is at: open, in progress, completed, cancelled...",
+    "paymentStatusHint": "Where the payment of this purchase stands: pending, partially paid, paid, cancelled or refunded",
+    "seeAllPurchases": "See all",
+    "totalPurchasesHint": "Across every store",
+    "totalSpentHint": "On completed purchases",
+    "openAmountHint": "Still to pay",
+    "nothingOpen": "All paid",
+    "noPurchasesHint": "When a store registers a purchase for you, it shows up here.",
+    "sites": {
+      "title": "Sites",
+      "subtitle": "Stores with a site online to visit and buy from",
+      "search": "Search by the name of the store or the site",
+      "none": "No site is online right now.",
+      "noneFound": "No site found for this search.",
+      "onlyShows": "Showcase only",
+      "visitAndBuy": "Visit and buy",
+      "visit": "See the site",
+      "heading": "Sites to visit",
+      "count": "{count} site(s) online"
+    }
+  },
+  "accountMode": {
+    "hint": "See your account as a customer (your purchases) or as a company (your sales)",
+    "switchTo": "Switch to {mode}"
+  },
+  "pricing": {
+    "title": "Pricing",
+    "description": "For your reference only: it helps you find the sale price that covers costs and expenses and leaves the profit you want.",
+    "cost": "Unit cost",
+    "variableExpenses": "Variable expenses (taxes, fees, commissions)",
+    "fixedExpenses": "Fixed expenses (rent, salaries)",
+    "profit": "Desired profit",
+    "suggestedPrice": "Suggested price",
+    "useThisPrice": "Use this price",
+    "withCurrentPrice": "With the current price",
+    "profitAmount": "Profit",
+    "margin": "Margin",
+    "currentProfit": "Profit at the current price",
+    "currentMargin": "Margin at the current price",
+    "overLimit": "Expenses and profit add up to 100% or more of the price, so no price can cover the cost. Lower one of the percentages.",
+    "informCost": "Enter the unit cost to see the suggested price."
+  },
+  "storeSite": {
+    "product": {
+      "open": "See the details",
+      "photo": "Picture {number}",
+      "zoom": "See the picture larger",
+      "previous": "Previous picture",
+      "next": "Next picture",
+      "close": "Close",
+      "details": "Details",
+      "colors": "Colors",
+      "measures": "Measures",
+      "dimensions": {
+        "size": "Size",
+        "height": "Height",
+        "width": "Width",
+        "length": "Length",
+        "depth": "Depth",
+        "diameter": "Diameter",
+        "thickness": "Thickness",
+        "volume": "Volume",
+        "weight": "Weight"
+      },
+      "years": "Years",
+      "discountQuantity": "Buy {count} or more: {value} off each",
+      "discountCombo": "Bought together: {value} off"
+    },
+    "public": {
+      "noProducts": "The products will be here soon.",
+      "noProductsFound": "No product matches your search.",
+      "searchProducts": "Search products",
+      "clearSearch": "Clear the search",
+      "unavailable": "Unavailable",
+      "add": "Add",
+      "cart": "Cart",
+      "bag": "Bag",
+      "products": "Products",
+      "about": "About",
+      "seeProducts": "See the products",
+      "inCart": "{count} in the cart",
+      "madeWith": "Made with Social Prices",
+      "notFoundTitle": "There is no site here",
+      "notFoundText": "The address may have changed, or the store took its site offline.",
+      "handmade": "handmade",
+      "personalized": "made for you",
+      "availableNow": "Available now",
+      "ourStory": "Our story",
+      "news": "News",
+      "filter": {
+        "title": "Filters",
+        "open": "Open or close the filters",
+        "close": "Close the filters",
+        "text": "Search",
+        "sort": "Order",
+        "sorts": {
+          "DEFAULT": "As the store arranged",
+          "PRICE_UP": "Lowest price first",
+          "PRICE_DOWN": "Highest price first",
+          "NAME": "Name, A to Z"
+        },
+        "price": "Price",
+        "onlyAvailable": "Only what is available",
+        "brand": "Brand",
+        "color": "Color",
+        "size": "Size",
+        "found": "{count} products",
+        "clear": "Clear"
+      },
+      "map": {
+        "pin": "Place on the map",
+        "zoomIn": "Zoom in",
+        "zoomOut": "Zoom out"
+      },
+      "search": {
+        "placeholder": "Search the site…",
+        "clear": "Clear the search",
+        "close": "Close the search",
+        "hint": "Type at least {count} letters to search.",
+        "empty": "Nothing found for “{query}”.",
+        "kinds": {
+          "products": "Products",
+          "pages": "Pages",
+          "sections": "On the site"
+        },
+        "home": "Home"
+      }
+    },
+    "cart": {
+      "title": "Your cart",
+      "empty": "Your cart is empty.",
+      "quantity": "Quantity",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "totalToPay": "Total",
+      "promoCode": "Promo code",
+      "promoCodeApply": "Apply",
+      "promoCodeRemove": "Remove",
+      "promoCodeInvalid": "This code is not valid.",
+      "promoCodeTooMany": "Too many tries. Wait a minute and try again.",
+      "shippingNote": "Shipping is arranged with the store after the order.",
+      "checkout": "Continue",
+      "remove": "Remove",
+      "clear": "Remove all",
+      "clearConfirm": "Remove every item from the cart?",
+      "clearCancel": "Keep",
+      "unavailable": "No longer available",
+      "unavailableHint": "Remove what is no longer available to continue.",
+      "removedProduct": "Product removed",
+      "each": "{price} each",
+      "items": "{count} items",
+      "oneItem": "1 item",
+      "details": "See details",
+      "increase": "Add one more",
+      "decrease": "Take one out",
+      "size": "Size",
+      "colors": "Colors",
+      "total": "Products total",
+      "keepShopping": "Keep shopping",
+      "emptyHint": "Pick something you like and it will show up here."
+    },
+    "checkout": {
+      "title": "Your details",
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "zip": "ZIP code",
+      "address1": "Address and number",
+      "address2": "Complement (optional)",
+      "district": "District",
+      "city": "City",
+      "state": "State",
+      "note": "Note to the store",
+      "optional": "(optional)",
+      "addressOptionalHint": "Delivery address (optional). If you fill it in, complete every field.",
+      "doneNote": "The store got your order and will get in touch.",
+      "fieldsChanged": "The store changed what it asks. Refresh the page and send again.",
+      "required": "Required",
+      "invalidEmail": "Enter a valid email",
+      "send": "Send order",
+      "back": "Back to the cart",
+      "tooManyAttempts": "Too many attempts. Wait a minute and try again.",
+      "networkError": "Could not reach the store. Check your connection and try again.",
+      "doneTitle": "Order sent",
+      "doneLabel": "Your order number is",
+      "inviteNote": "We sent you an email to create your account and follow this order. Already have an account? Just sign in.",
+      "followOrder": "Sign in to follow the order",
+      "keepBrowsing": "Keep browsing",
+      "failed": "The order could not be sent. Try again in a moment, or contact the store.",
+      "sections": {
+        "contact": "Contact",
+        "contactHint": "So the store can reach you about the order.",
+        "address": "Delivery",
+        "addressHint": "Where the order should arrive.",
+        "noteHint": "Anything the store should know?",
+        "order": "Your order"
+      },
+      "steps": {
+        "cart": "Cart",
+        "checkout": "Your details",
+        "done": "Confirmation"
+      },
+      "privacy": "Your details go only to the store."
+    },
+    "templates": {
+      "CLEAN": {
+        "name": "Clean",
+        "description": "Plain and undecorated: a blank start to build your own way."
+      },
+      "ATELIER": {
+        "name": "Atelier",
+        "description": "Delicate and pastel, for handmade pieces."
+      },
+      "GARDEN": {
+        "name": "Garden",
+        "description": "Sage and peach, centered, with an arch window."
+      },
+      "STUDIO": {
+        "name": "Studio",
+        "description": "Warm and playful, rounded letters and color blocks."
+      },
+      "AURORA": {
+        "name": "Aurora",
+        "description": "Vivid gradients over the photo, glass cards."
+      },
+      "IMPACT": {
+        "name": "Impact",
+        "description": "Dark and bold, giant outlined title."
+      },
+      "RIVIERA": {
+        "name": "Riviera",
+        "description": "Serene and editorial, serif letters and an arched photo. For hotels and inns by the sea."
+      },
+      "SWELL": {
+        "name": "Swell",
+        "description": "Fast and sporty, condensed italics, diagonal cuts and waves. For water sports."
+      },
+      "BUDDY": {
+        "name": "Buddy",
+        "description": "Round and playful, sticker cards and paw prints. For pet shops."
+      },
+      "ARCADE": {
+        "name": "Arcade",
+        "description": "Neon and retro, pixel letters and scanlines. For games."
+      },
+      "ATLAS": {
+        "name": "Atlas",
+        "description": "Sober and solid, squared corners and thin lines. For any business that wants a neutral look."
+      },
+      "CORPORATE": {
+        "name": "Corporate",
+        "description": "Serious and institutional: a deep blue entrance, numbered sections and hairlines. For established companies."
+      },
+      "MARE": {
+        "name": "Maré",
+        "description": "Calm and natural, in sand, clay and sea blue: soft serif with italics, an arched photo and mosaics. For home, decor and handmade stores."
+      },
+      "NEBULA": {
+        "name": "Nebula",
+        "description": "Immersive and deep: the photo is the background of the whole page, blended with your colors, and everything floats over it as glass."
+      },
+      "LUMEN": {
+        "name": "Lumen",
+        "description": "Light and airy: the photo painted in pastel light behind the whole page, frosted tiles and a picture in a shape that keeps moving."
+      }
+    },
+    "editor": {
+      "title": "Site",
+      "subtitle": "Build the public site of your store",
+      "noStore": "Create a store first to build its site.",
+      "save": "Save",
+      "unsaved": "Changes not saved",
+      "cancel": "Cancel",
+      "preview": "Preview",
+      "desktop": "Desktop",
+      "mobile": "Phone",
+      "inUse": "In use",
+      "changeTemplateTitle": "Change the template?",
+      "changeTemplateText": "Your texts, images and products stay the same. Do you want the colors of the new template, or to keep yours?",
+      "useTemplateColors": "Use the template colors",
+      "keepMyColors": "Keep my colors",
+      "chooseImage": "Choose image",
+      "changeImage": "Change",
+      "removeImage": "Remove image",
+      "imageTooLarge": "The image can be at most 5MB.",
+      "dragToReorder": "Drag to change the order",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "remove": "Remove",
+      "tabs": {
+        "template": "Template",
+        "colors": "Colors",
+        "fonts": "Fonts",
+        "hero": "Entrance",
+        "products": "Products",
+        "cart": "Bag",
+        "publish": "Address",
+        "footer": "Footer",
+        "pages": "Pages",
+        "chat": "Chat",
+        "blocks": "Blocks",
+        "builder": "Build",
+        "mocks": "Mocks",
+        "header": "Header"
+      },
+      "images": {
+        "places": {
+          "product": "Photo shape",
+          "section": "Block shape",
+          "block": "Image shape"
+        },
+        "shape": "Shape",
+        "ratio": "Proportion",
+        "template": "Template",
+        "shapes": {
+          "TEMPLATE": "Template",
+          "SQUARE": "Square",
+          "SOFT": "Soft corners",
+          "ROUNDED": "Rounded",
+          "ARCH": "Arch",
+          "CIRCLE": "Circle",
+          "LEAF": "Leaf"
+        },
+        "circleHint": "A circle is always 1:1.",
+        "hints": {
+          "product": "Applies to the photos of every product on the site.",
+          "section": "Applies to every block with a photo: the whole block takes the shape, not just the image.",
+          "block": "Applies to every builder image: image pieces, columns and team photos."
+        }
+      },
+      "contactForm": {
+        "heading": "Form of this page",
+        "title": "Heading over the form",
+        "fields": "What the form asks",
+        "fieldsHint": "Each field with its kind, in the order shown. Pick its position from the list beside its name; open a field to name it and say whether it must be filled.",
+        "type": "Kind",
+        "types": {
+          "NAME": "Name",
+          "EMAIL": "Email",
+          "PHONE": "Phone",
+          "TEXT": "Short text",
+          "TEXTAREA": "Long text",
+          "SELECT": "Choice among options"
+        },
+        "label": "Name of the field",
+        "placeholder": "Example inside the field",
+        "options": "Options",
+        "optionsHint": "One per line, up to 12.",
+        "required": "Must be filled",
+        "addField": "Add field",
+        "buttonLabel": "Words of the button",
+        "successMessage": "What is said once it was sent",
+        "successMessageHint": "Empty says the usual, according to where the form goes.",
+        "destination": "Where the form is sent",
+        "destinations": {
+          "INBOX": "My inbox here (Social Prices)",
+          "EMAIL": "An email address",
+          "WHATSAPP": "WhatsApp",
+          "WEBHOOK": "Another system (webhook)"
+        },
+        "destinationHints": {
+          "INBOX": "It arrives in Chats as a conversation of the site, and you answer from there.",
+          "EMAIL": "Every answer arrives as an email. Replying to it writes to who filled the form, when the form asks an email.",
+          "WHATSAPP": "The visitor's WhatsApp opens with the answers already written, for them to send to your number. Nothing is kept here.",
+          "WEBHOOK": "The answers are sent as data (JSON, by POST) to an address of yours: an automation tool, your CRM, a spreadsheet. Nothing is kept here."
+        },
+        "email": "Email that receives it",
+        "whatsapp": "WhatsApp number",
+        "whatsappHint": "With the country code and the area code, digits only.",
+        "webhookUrl": "Address that receives it",
+        "webhookUrlHint": "It must start with https:// and be out on the internet. It receives the site, the store, the time and each field with its answer.",
+        "missingAddress": "Until this is filled in, the form keeps going to your inbox here, so no message is lost.",
+        "requiredShort": "Required",
+        "position": "Position in the form",
+        "positionOption": "{n}º",
+        "expandAll": "Open all",
+        "collapseAll": "Fold all",
+        "reset": "Back to the usual",
+        "button": {
+          "heading": "Send button style",
+          "color": "Button colour",
+          "textColor": "Text colour",
+          "textColorAuto": "Automatic",
+          "icon": "Icon",
+          "iconNone": "No icon",
+          "iconPosition": "Icon side",
+          "iconPositions": {
+            "START": "Before the words",
+            "END": "After the words"
+          },
+          "size": "Size",
+          "sizes": {
+            "SMALL": "Small",
+            "MEDIUM": "Medium",
+            "LARGE": "Large"
+          },
+          "shape": "Corners",
+          "shapes": {
+            "PILL": "Round",
+            "ROUNDED": "Soft",
+            "SQUARE": "Straight"
+          },
+          "fullWidth": "Across the whole box",
+          "align": "Position",
+          "aligns": {
+            "START": "Left",
+            "CENTER": "Centre",
+            "END": "Right"
+          }
+        },
+        "box": {
+          "heading": "Form box",
+          "widthMode": "Width",
+          "widthAuto": "Page width",
+          "widthCustom": "Choose",
+          "width": "Maximum width",
+          "padding": "Inner space",
+          "radius": "Corners",
+          "background": "Background",
+          "textColor": "Text colour",
+          "fieldBackground": "Inside the fields",
+          "borderColor": "Border colour",
+          "border": "Show the border",
+          "usual": "Template's own",
+          "shadow": "Shadow",
+          "shadows": {
+            "NONE": "None",
+            "SOFT": "Soft",
+            "STRONG": "Strong"
+          }
+        }
+      },
+      "backdrop": {
+        "types": {
+          "COLOR": "Colour",
+          "IMAGES": "Images",
+          "VIDEO": "Video"
+        },
+        "typeHints": {
+          "COLOR": "The colour of the site, as always.",
+          "IMAGES": "One image, or several that take turns like the slider of the entrance.",
+          "VIDEO": "A video that plays in a loop, without sound, behind everything."
+        },
+        "images": "Images",
+        "imagesHint": "Up to 6. With more than one, they fade from one to the next.",
+        "video": "Video",
+        "videoHint": "Short and light works best: it plays in a loop, without sound.",
+        "poster": "Image of the video",
+        "posterHint": "Shown on phones, where the video does not play, and while it loads.",
+        "veil": "Veil of the site's colour",
+        "veilHint": "How much of the site's background colour lies over it. More keeps the words easier to read.",
+        "blur": "Blur",
+        "blurs": {
+          "NONE": "None",
+          "SOFT": "Soft",
+          "STRONG": "Strong"
+        },
+        "animated": "Slow movement",
+        "animatedHint": "It drifts closer and farther, slowly. Off for who asked their device for less motion.",
+        "pageOwn": "This page has its own background",
+        "pageHint": "Off, the page shows what lies behind the site."
+      },
+      "fonts": {
+        "hint": "Choose a typeface for the titles and another for the texts. Left as the template's, each keeps the one the template was drawn with.",
+        "heading": "Titles",
+        "body": "Texts",
+        "template": "The template's own",
+        "reset": "Back to the template's fonts"
+      },
+      "textStyles": {
+        "title": "Texts by kind",
+        "hint": "A color and a font for each kind of text, on the whole site. What you leave empty stays as the template has it.",
+        "reset": "Back to the template's texts",
+        "resetOne": "Back to the template's",
+        "color": "Color",
+        "font": "Font",
+        "kinds": {
+          "heading": "Titles",
+          "paragraph": "Texts",
+          "link": "Links",
+          "button": "Buttons",
+          "price": "Prices",
+          "header": "Top bar and menu",
+          "footer": "Footer"
+        }
+      },
+      "colors": {
+        "resetOne": "Back to the original color",
+        "primary": "Main color",
+        "secondary": "Second color",
+        "accent": "Detail color",
+        "background": "Background",
+        "text": "Text",
+        "reset": "Back to the template's default colors"
+      },
+      "hero": {
+        "tagline": "Small line above the title",
+        "title": "Title",
+        "subtitle": "Text below the title",
+        "ctaLabel": "Button text",
+        "backgroundMode": {
+          "label": "Background",
+          "modes": {
+            "ENTRANCE": "Entrance only",
+            "SITE": "Whole site"
+          },
+          "hints": {
+            "ENTRANCE": "The image stays behind the entrance; below it the site has its colour.",
+            "SITE": "Images or a video behind the whole site, from the entrance to the footer, while the page scrolls over it. A page can have its own, in Pages."
+          }
+        },
+        "backgroundImage": "Background image",
+        "backgroundImageHint": "Fills the entrance of the site, under a veil of your colors.",
+        "featuredImage": "Featured image",
+        "slides": {
+          "label": "More background images",
+          "hint": "With more than one, the background changes from one image to the next, like a slider. Up to 5 besides the first.",
+          "seconds": "Seconds each image stays"
+        },
+        "featuredSlides": {
+          "label": "More featured images",
+          "hint": "With more than one, the featured image changes from one to the next, like a slider. Up to 5 besides the first."
+        },
+        "options": {
+          "showOnHome": "Show the entrance on the home page",
+          "showOnHomeHint": "Off, the home page starts with the menu and the first section. To move the entrance, or hide it on other pages, use the Build tab.",
+          "pieces": {
+            "title": "What shows",
+            "isTaglineVisible": "Top line",
+            "isTitleVisible": "Title",
+            "isSubtitleVisible": "Subtitle",
+            "isButtonVisible": "Main button",
+            "isFeaturedVisible": "Featured image"
+          },
+          "colors": {
+            "title": "Colours of the entrance",
+            "hint": "They apply to the entrance only. Empty uses the template's colour.",
+            "pageHint": "Only for the entrance of this page. Empty uses the colour of the home's entrance.",
+            "background": "Background",
+            "text": "Title and texts",
+            "button": "Button"
+          },
+          "more": {
+            "title": "More texts and buttons",
+            "extraText": "Extra paragraph",
+            "extraTextHint": "Shown under the subtitle, on the home page only.",
+            "extraTextPageHint": "Shown below the line under the title.",
+            "buttonTarget": "Where the main button leads",
+            "buttonTargetHint": "The words of the button are the button text field, further down.",
+            "buttonTargetPageHint": "Where the button of this page's entrance leads.",
+            "toProducts": "Products",
+            "toOther": "Another destination",
+            "secondButton": "Second button"
+          },
+          "veil": {
+            "label": "Faded layer over the photo",
+            "hint": "How strong the wash of colour over the photo is, with the fade at its foot: 100% is the look of the template, 0% is the photo as it is."
+          },
+          "spacing": {
+            "label": "Space around the entrance",
+            "hint": "Room added on each side, in pixels, over what the template already leaves. Empty adds none.",
+            "top": "Top",
+            "right": "Right",
+            "bottom": "Bottom",
+            "left": "Left"
+          }
+        },
+        "fixedHeader": "Keep the header on screen",
+        "fixedHeaderHint": "While scrolling, the header stays at the top of the screen.",
+        "cart": {
+          "title": "Cart",
+          "show": "Show the cart",
+          "showHint": "Turn it off if the site sells nothing: the cart and the products' add buttons go away.",
+          "button": "Button at the top of the site",
+          "icon": "Icon",
+          "icons": {
+            "NONE": "None",
+            "BAG": "Bag",
+            "CART": "Cart"
+          },
+          "label": "Text",
+          "labelHint": "Empty uses the template's text.",
+          "onlyIcon": "Show only the icon",
+          "size": "Size",
+          "sizes": {
+            "SMALL": "Small",
+            "MEDIUM": "Medium",
+            "LARGE": "Large"
+          },
+          "fields": {
+            "title": "Order fields",
+            "hint": "What the bag asks before the order is sent. The name is always asked. Without an email, the customer gets no invite to follow the order and each order creates a new customer; without an address, the order comes in as pickup.",
+            "names": {
+              "EMAIL": "Email",
+              "PHONE": "Phone",
+              "ADDRESS": "Delivery address",
+              "NOTE": "Note to the store"
+            }
+          },
+          "window": {
+            "title": "Cart window",
+            "hint": "How the cart looks to visitors and what it shows of each product.",
+            "name": "Window title",
+            "width": "Width",
+            "side": "Opens from the",
+            "widths": {
+              "NARROW": "Narrow",
+              "NORMAL": "Normal",
+              "WIDE": "Wide"
+            },
+            "sides": {
+              "RIGHT": "Right",
+              "LEFT": "Left"
+            },
+            "isPhotoShown": "Show the product photo",
+            "isBrandShown": "Show the brand",
+            "isDescriptionShown": "Show the description",
+            "isTagsShown": "Show size and colors",
+            "isYearsShown": "Show the years",
+            "isProductOpened": "Open the details when a product is clicked",
+            "isShippingNoteShown": "Show the shipping note",
+            "isPromoCodeShown": "Accept a promo code",
+            "shippingNote": "Shipping note text",
+            "buttonLabel": "Continue button text",
+            "mode": "When the cart is clicked",
+            "modes": {
+              "DRAWER": "Open a window",
+              "PAGE": "Go to a page"
+            },
+            "modeHints": {
+              "DRAWER": "The cart opens in a side window, without leaving the page.",
+              "PAGE": "The cart opens on a page of its own, at /carrinho. None of your pages can use that address."
+            }
+          }
+        }
+      },
+      "sections": {
+        "block": "Block",
+        "add": "Add block",
+        "newTitle": "New block",
+        "title": "Title",
+        "description": "Text",
+        "image": "Image",
+        "show": "Show on the site"
+      },
+      "logo": {
+        "show": "Show the logo on the site",
+        "image": "Logo of the site",
+        "imageHint": "Without an image here, the site shows the logo of the store.",
+        "border": "Logo border",
+        "shadow": "Logo shadow",
+        "shadowHint": "0% is no shadow."
+      },
+      "cards": {
+        "heading": "Layout of the cards",
+        "layouts": {
+          "TEMPLATE": "Template's",
+          "CUSTOM": "My own"
+        },
+        "layoutHints": {
+          "TEMPLATE": "The cards are drawn the way this template draws them.",
+          "CUSTOM": "You set the line here and each card on its own, the same in any template."
+        },
+        "columns": "Places per line",
+        "columnsHint": "A line holds this many cards of one place; then the next card starts a new line. On a phone they always go one under the other.",
+        "gap": "Room between the cards",
+        "gaps": {
+          "SMALL": "Small",
+          "MEDIUM": "Medium",
+          "LARGE": "Large"
+        },
+        "eachHint": "The image, the text, the box and the width are set card by card: open a card below.",
+        "card": {
+          "heading": "How this card looks",
+          "imagePosition": "Where the image goes",
+          "imagePositions": {
+            "TOP": "Above the text",
+            "BOTTOM": "Below the text",
+            "LEFT": "To the left of the text",
+            "RIGHT": "To the right of the text"
+          },
+          "textAlign": "Text",
+          "aligns": {
+            "LEFT": "Left",
+            "CENTER": "Centre",
+            "RIGHT": "Right"
+          },
+          "look": "Around this card",
+          "looks": {
+            "PLAIN": "Nothing",
+            "BOXED": "A box"
+          },
+          "span": "Width of this card",
+          "spanHint": "How many places of the line it takes. One that does not fit in what is left of a line starts the next."
+        }
+      },
+      "marquee": {
+        "show": "Show the running strip",
+        "items": "Phrases",
+        "itemsHint": "Add up to 20 items. Each one is a short phrase and, if you want, an image, a description and a button. With any of those, the strip shows them side by side and stops under the pointer.",
+        "style": {
+          "title": "Strip style",
+          "speed": "Speed",
+          "speeds": {
+            "SLOW": "Slow",
+            "NORMAL": "Template's",
+            "FAST": "Fast"
+          },
+          "direction": "Direction",
+          "directions": {
+            "LEFT": "To the left",
+            "RIGHT": "To the right"
+          },
+          "separator": "Separator",
+          "separatorHint": "The symbol between the phrases.",
+          "templateSeparator": "Template's",
+          "ownSeparator": "Other",
+          "size": "Text size",
+          "sizes": {
+            "SMALL": "Small",
+            "MEDIUM": "Template's",
+            "LARGE": "Large"
+          },
+          "background": "Background colour",
+          "color": "Text colour",
+          "colorHint": "Empty uses the template's colour.",
+          "itemLayout": "Item layout",
+          "itemLayoutHint": "Used when an item has an image, a description or a button.",
+          "itemLayouts": {
+            "ROW": "Side by side",
+            "BUTTON_BELOW": "Button below",
+            "STACKED": "Image on top"
+          },
+          "pause": "Pause under the pointer"
+        }
+      },
+      "catalog": {
+        "heading": "What each product shows",
+        "isNameShown": "Name",
+        "isPriceShown": "Price",
+        "isDescriptionShown": "Description",
+        "isSearchShown": "Search on the products page",
+        "isTitleShown": "Products section title",
+        "isAddButtonShown": "Add-to-bag button",
+        "isDetailsOpened": "Open details when a product is clicked",
+        "title": "Title text",
+        "addLabel": "Button text",
+        "hint": "With the price hidden, it still shows in the cart. Without the add button, products are only for display. Empty texts use the site's own.",
+        "detailsMode": "When a product is clicked",
+        "detailsModes": {
+          "MODAL": "Open a window",
+          "PAGE": "Go to its page"
+        },
+        "detailsModeHints": {
+          "MODAL": "The details open in a window over the page.",
+          "PAGE": "Each product gets a page of its own, at /produto/…, that can be shared. None of your pages can use the address produto."
+        },
+        "filter": {
+          "title": "Floating filter",
+          "hint": "A tab on one side of the page of products that opens a panel of filters. Each filter only appears when the products have something to choose among.",
+          "side": "Side",
+          "sides": {
+            "LEFT": "Left",
+            "RIGHT": "Right"
+          },
+          "heading": "Title",
+          "fields": {
+            "title": "What visitors can filter by",
+            "TEXT": "Text search",
+            "SORT": "Order",
+            "PRICE": "Price range",
+            "AVAILABILITY": "Only available",
+            "BRAND": "Brand",
+            "COLOR": "Color",
+            "SIZE": "Size",
+            "DIMENSIONS": "Measures (height, width, weight…)",
+            "YEAR": "Years"
+          },
+          "colors": {
+            "title": "Colours of the filter",
+            "background": "Background",
+            "text": "Text",
+            "accent": "Highlight"
+          }
+        },
+        "isYearsShown": "Years"
+      },
+      "products": {
+        "empty": "No product chosen yet.",
+        "none": "This store has no active products yet.",
+        "unavailable": "No longer available in this store",
+        "pick": "Choose products",
+        "pickTitle": "Choose the site's products",
+        "count": "{count} of {max} products on the site",
+        "selected": "{count} of {max} selected",
+        "search": "Search by name",
+        "selectAll": "Select all",
+        "clearAll": "Clear all",
+        "apply": "Apply",
+        "cancel": "Cancel",
+        "full": "Limit of {max} products reached",
+        "noMatch": "No product with that name."
+      },
+      "publish": {
+        "slug": "Address of the site",
+        "slugInvalid": "Use 3 to 40 lowercase letters, numbers or hyphens.",
+        "slugTaken": "This address is already in use. Choose another.",
+        "slugAvailable": "Address available.",
+        "address": "Link of the site",
+        "copy": "Copy the link",
+        "copied": "Link copied.",
+        "open": "Open the site",
+        "saveFirst": "Save the site to get its link.",
+        "online": "Online",
+        "offline": "Offline",
+        "unsavedHint": "Save your changes before publishing.",
+        "publish": "Publish the site",
+        "unpublish": "Take the site offline"
+      },
+      "panel": {
+        "store": "Store",
+        "notCreated": "Not created yet",
+        "allSaved": "All saved",
+        "goThere": "Go there",
+        "saveBeforeSwitching": "Save your changes before switching stores.",
+        "groups": {
+          "design": "Design",
+          "page": "Site parts",
+          "sell": "Selling",
+          "site": "Publishing"
+        },
+        "minimize": "Minimize the panel",
+        "expand": "Open the panel",
+        "collapseAll": "Collapse all sections",
+        "expandAll": "Expand all sections"
+      },
+      "hints": {
+        "template": "Pick how the site looks. Your texts, images and products stay the same.",
+        "colors": "The five colors the template paints the site with.",
+        "hero": "The entrance of the home. Each page has its own entrance: pick it on the page, in Build.",
+        "products": "Which products the site sells, in the order they appear.",
+        "publish": "The address of the site, and whether it is online.",
+        "footer": "The foot of the site: a few words, your links and the button to sign in to the app.",
+        "pages": "The pages of the site besides its home, in the order of the menu. Add your own.",
+        "chat": "A chat window on the site: visitors write, you answer in Chats.",
+        "builder": "Build each page: drag pieces onto the preview, move the sections around and click one to edit it.",
+        "cart": "The bag button at the top of the site and what is asked before an order is sent.",
+        "mocks": "Keep the site as it is in the editor to have a ready example. Open the mock later to keep changing it: the live site only changes when you save.",
+        "header": "The header is the site's own, the same on every page: the name, the logo, the menu, the sign-in and the cart. Choose the side of the screen it stays at. The cart button is set in the Bag tab.",
+        "fonts": "The typefaces of the site: one for the titles, one for everything else."
+      },
+      "problems": {
+        "hero": "The entrance needs a title.",
+        "publish": "The address of the site is not valid yet.",
+        "pages": "A page has an address that cannot be used."
+      },
+      "displayName": {
+        "label": "Name shown at the top of the site",
+        "hint": "It starts as the name of the store. Leave it empty to show no name, only the logo."
+      },
+      "sizes": {
+        "auto": "automatic",
+        "blocksHeading": "Size of the blocks",
+        "productsHeading": "Size of the products",
+        "logoWidth": "Logo width",
+        "logoHeight": "Logo height",
+        "brandNameSize": "Name letter size",
+        "heroHeight": "Height of the entrance",
+        "heroTitleWidth": "Title width",
+        "heroTitleSize": "Title letter size",
+        "heroSubtitleWidth": "Text width",
+        "heroSubtitleSize": "Text letter size",
+        "featuredImageWidth": "Image width",
+        "featuredImageHeight": "Image height",
+        "sectionImageWidth": "Image width",
+        "sectionImageHeight": "Image height",
+        "sectionTitleSize": "Title letter size",
+        "sectionTextSize": "Text letter size",
+        "productWidth": "Product width",
+        "productImageHeight": "Photo height",
+        "productNameSize": "Name letter size",
+        "brandNameWidth": "Name width",
+        "brandNameHeight": "Name height",
+        "aboutTitleSize": "Title letter size",
+        "aboutTextSize": "Text letter size",
+        "aboutMediaWidth": "Width of the image or video",
+        "aboutMediaHeight": "Height of the image or video"
+      },
+      "footer": {
+        "show": "Show the footer",
+        "text": "Text",
+        "textHint": "A few words under the name of the store: address, opening hours, a phrase.",
+        "login": "Show the button to sign in to the app",
+        "loginHint": "Takes the customer into the app, to the same page as the button at the top.",
+        "linksHeading": "What the footer shows",
+        "add": "Add",
+        "empty": "Nothing yet. Add the name, a text, an image, your social networks or ways to get in touch.",
+        "type": "Kind",
+        "label": "Text of the link",
+        "labelHint": "Empty shows the name of the kind, or the address for free text.",
+        "url": "Address",
+        "invalidUrl": "This address is not valid.",
+        "placeholders": {
+          "INSTAGRAM": "instagram.com/yourstore",
+          "FACEBOOK": "facebook.com/yourstore",
+          "WHATSAPP": "Number with area code, or a wa.me link",
+          "TIKTOK": "tiktok.com/@yourstore",
+          "YOUTUBE": "youtube.com/@yourstore",
+          "X": "x.com/yourstore",
+          "LINKEDIN": "linkedin.com/company/yourstore",
+          "PINTEREST": "pinterest.com/yourstore",
+          "TELEGRAM": "t.me/yourstore",
+          "EMAIL": "hello@yourstore.com",
+          "PHONE": "Number with area code",
+          "WEBSITE": "yoursite.com",
+          "TEXT": "Any address: yoursite.com/page"
+        },
+        "sections": {
+          "heading": "Sections",
+          "hint": "The footer is divided in columns, side by side: from one to five. Below, choose in which one each thing goes.",
+          "section": "Section",
+          "titlePlaceholder": "Title (optional)",
+          "add": "Add section",
+          "textIn": "Name and text go in",
+          "loginIn": "Sign-in button goes in",
+          "linkIn": "Shown in",
+          "drag": "Drag to change the order"
+        },
+        "logo": "Show a logo in the footer",
+        "logoHint": "Shown beside the name, in the shape of the logo at the top of the site.",
+        "logoImage": "Logo image",
+        "logoImageHint": "Empty uses the logo of the site.",
+        "logoHeight": "Logo height",
+        "kinds": {
+          "content": "Content",
+          "links": "Links"
+        },
+        "itemsHint": "Add what you want, as many as you want: the name, the logo, texts, images, the sign-in button and links. Each goes in the section you choose, in this order. Drag to reorder; click to open.",
+        "expandAll": "Open all",
+        "collapseAll": "Close all",
+        "image": "Image",
+        "imageHeight": "Height",
+        "imageUrl": "Where the image leads (optional)",
+        "imageAlt": "What the image is (for who cannot see it)",
+        "name": "Words in place of the name",
+        "nameHint": "Empty shows the name of the site."
+      },
+      "reset": {
+        "button": "Reset the site to the defaults",
+        "title": "Reset the site to the defaults?",
+        "lost": "Colors, sizes, the name and logo at the top, the texts and images of the entrance, the blocks, the strip, the footer and the chosen products go back to how a new site starts.",
+        "kept": "The template, the address of the site and whether it is online stay as they are.",
+        "notSaved": "Nothing is saved yet: you still have to save. To give up, reload the page without saving.",
+        "confirm": "Reset to the defaults"
+      },
+      "signIn": {
+        "heading": "Sign-in button",
+        "hint": "At the top of the site, beside the cart. A customer who is not signed in signs in first and then goes to the page chosen below; one already signed in goes straight there. The button in the footer says and does the same.",
+        "show": "Show the sign-in button at the top",
+        "label": "Text of the button",
+        "labelHint": "Empty shows “Sign in”.",
+        "destination": "After signing in, the customer goes to",
+        "destinations": {
+          "STORE_CHAT": "The conversation with the store",
+          "ORDERS": "Their orders",
+          "HOME": "The home of their account"
+        }
+      },
+      "about": {
+        "show": "Show the about section",
+        "title": "Title",
+        "titleHint": "Empty shows the template's own title.",
+        "texts": "Texts",
+        "textsHint": "One paragraph per box. Add as many as you want, up to 6.",
+        "textsFromStore": "No text yet: the site shows the description of the store. Add a text to write your own.",
+        "textPlaceholder": "Tell the story of the store, how the pieces are made…",
+        "addText": "Add text",
+        "media": "Image or video",
+        "mediaNone": "None",
+        "mediaImage": "Image",
+        "mediaVideo": "Video file",
+        "mediaLink": "YouTube / Vimeo",
+        "videoHint": "MP4, WebM or MOV, up to 20MB.",
+        "videoTooLarge": "The video can be at most 20MB.",
+        "chooseVideo": "Choose video",
+        "changeVideo": "Change video",
+        "removeVideo": "Remove video",
+        "linkHint": "Paste the link of a YouTube or Vimeo video.",
+        "linkInvalid": "This is not a YouTube or Vimeo video link.",
+        "position": "Where the image or video goes",
+        "positions": {
+          "LEFT": "Left of the texts",
+          "RIGHT": "Right of the texts",
+          "TOP": "Above the texts"
+        }
+      },
+      "pages": {
+        "newPage": "New page",
+        "hero": {
+          "title": "Entrance of this page",
+          "show": "Show the entrance on this page",
+          "showHint": "Off, the page starts with the menu and its first section.",
+          "own": "Own entrance for this page",
+          "ownHint": "Off, the page follows the entrance of the home: same picture, button and colours. On, this page gets its own button, texts, pictures and colours.",
+          "tagline": "Line above the title",
+          "ctaLabel": "Text of the button",
+          "ctaLabelHint": "Empty uses the text of the home's button.",
+          "background": "Background image",
+          "backgroundHint": "Empty uses the background of the home.",
+          "featured": "Featured image",
+          "featuredHint": "Shown beside the texts. Empty shows none.",
+          "height": "Height of the entrance",
+          "sizes": "Sizes of this entrance",
+          "sizesHint": "Title, line under it and picture. One left empty follows the site."
+        },
+        "inMenu": "Show in the menu",
+        "icon": "Icon in the menu",
+        "iconNone": "None",
+        "iconHint": "Shown before the name of the page in the menu.",
+        "label": "Name in the menu",
+        "labelHint": "Empty shows the name of the kind of page.",
+        "slug": "Address of the page",
+        "slugInvalid": "Use 2 to 40 lowercase letters, numbers or hyphens, not used by another page.",
+        "title": "Title at the top of the page",
+        "titleHint": "Empty shows the name in the menu.",
+        "intro": "Line under the title",
+        "contentTitle": "Title above the texts",
+        "contentTitleHint": "Shown as a highlight, in the look of the template, like the title of the About section. Only shown when the page has a text, an image or a video. Empty shows no title.",
+        "productsHint": "This page shows the products chosen in the Products tab.",
+        "contactHint": "This page has a form (name, email, phone and message). What visitors send arrives in your Chats, on the Site channel. It also lists the WhatsApp, email, phone and Telegram links of the footer.",
+        "aboutHint": "This page starts with a text with media. Open it in Build to write it, or add anything else.",
+        "faq": "Questions and answers",
+        "supportHint": "Below them, the page shows the WhatsApp, email, phone and Telegram links of the footer.",
+        "question": "Question",
+        "answer": "Answer",
+        "addQuestion": "Add question",
+        "add": "Add page",
+        "colors": "Colours of this page",
+        "colorsHint": "A colour you leave alone follows the colours of the site.",
+        "colorOfSite": "Site",
+        "homeMenu": {
+          "title": "Home (first item of the menu)",
+          "hint": "Turn it off to hide it from the menu. Leave the name empty to use the site’s own word."
+        }
+      },
+      "chat": {
+        "show": "Let visitors chat with the store",
+        "showHint": "A button in a corner of every page opens a conversation.",
+        "where": "Messages arrive in Chats, in the panel, on the Site chat channel. You answer from there and the visitor reads it in the window.",
+        "position": "Corner of the button",
+        "positions": {
+          "LEFT": "Left",
+          "RIGHT": "Right"
+        },
+        "icon": "Icon of the button",
+        "icons": {
+          "MESSAGE": "Message",
+          "COMMENT": "Comment",
+          "CUSTOMER_SERVICE": "Support",
+          "QUESTION": "Question",
+          "SMILE": "Smile",
+          "HEART": "Heart",
+          "SHOP": "Shop",
+          "MAIL": "Email"
+        },
+        "buttonSize": "Button size",
+        "windowSize": "Window size",
+        "sizes": {
+          "SMALL": "Small",
+          "MEDIUM": "Medium",
+          "LARGE": "Large"
+        },
+        "buttonAnimation": "Button animation",
+        "buttonAnimationHint": "How the closed button calls the visitor's attention.",
+        "buttonAnimations": {
+          "NONE": "None",
+          "BOB": "Wiggle",
+          "PULSE": "Pulse",
+          "BOUNCE": "Bounce",
+          "SHAKE": "Shake",
+          "GLOW": "Glow"
+        },
+        "windowAnimation": "Window animation",
+        "windowAnimationHint": "How the conversation window opens.",
+        "windowAnimations": {
+          "POP": "Pop",
+          "SLIDE": "Slide up",
+          "FADE": "Fade",
+          "ZOOM": "Zoom",
+          "NONE": "None"
+        },
+        "buttonLabel": "Text of the button",
+        "buttonLabelHint": "Empty shows “Chat with us”.",
+        "title": "Title of the window",
+        "titleHint": "Empty shows the name of the site.",
+        "greeting": "First message",
+        "asked": "What is asked before the conversation",
+        "askedHint": "The name is always asked, first.",
+        "modes": {
+          "REQUIRED": "Required",
+          "OPTIONAL": "Optional",
+          "HIDDEN": "Not asked"
+        },
+        "sessionMinutes": "Chat time",
+        "sessionMinutesHint": "After this long without the visitor writing, the site window starts a new chat. The old one stays here in Chats.",
+        "minutes": "min",
+        "extra": {
+          "title": "Customer fields",
+          "hint": "Choose which details to ask before the chat, required or optional, in the order you want. The answers arrive as the first message in Chats.",
+          "add": "Add field"
+        },
+        "colors": {
+          "label": "Colours of the chat",
+          "hint": "One left alone follows the colours of the site.",
+          "primary": "Button and top",
+          "background": "Background",
+          "text": "Words"
+        }
+      },
+      "blocks": {
+        "hint": "Add ready-made blocks to the site: team, testimonials, logos, features, questions, numbers, steps and a final call to action. Each block shows at the end of the chosen page, before the footer, in the order of this list.",
+        "add": "Add block",
+        "empty": "No blocks yet. Start with \"Add block\".",
+        "home": "Home",
+        "removedPage": "Removed page",
+        "page": "Show on page",
+        "kicker": "Line above the title",
+        "title": "Title",
+        "subtitle": "Text under the title",
+        "item": "Item",
+        "addItem": "Add item",
+        "hide": "Hide from the site",
+        "show": "Show on the site",
+        "removeConfirm": "Remove this block?",
+        "button": {
+          "label": "Button text",
+          "target": "The button goes to",
+          "page": "Page",
+          "targets": {
+            "PAGE": "Page",
+            "WHATSAPP": "WhatsApp",
+            "PHONE": "Phone",
+            "EMAIL": "E-mail",
+            "URL": "Website"
+          },
+          "values": {
+            "WHATSAPP": "WhatsApp number",
+            "PHONE": "Phone",
+            "EMAIL": "E-mail",
+            "URL": "Website address"
+          },
+          "placeholders": {
+            "WHATSAPP": "+1 555 123 4567",
+            "PHONE": "+1 555 123 4567",
+            "EMAIL": "hello@yourcompany.com",
+            "URL": "yourcompany.com"
+          },
+          "icon": "Icon",
+          "iconHint": "Shown before the text. With no text, the button is only the icon.",
+          "iconNone": "No icon",
+          "color": "Color"
+        },
+        "types": {
+          "TEAM": {
+            "name": "Team",
+            "hint": "Photos, names and roles of your people"
+          },
+          "TESTIMONIALS": {
+            "name": "Testimonials",
+            "hint": "What customers say, with stars"
+          },
+          "LOGOS": {
+            "name": "Tools and brands",
+            "hint": "Logos of partners, brands or tools"
+          },
+          "FEATURES": {
+            "name": "Features",
+            "hint": "Cards with an icon, a title and text"
+          },
+          "FAQ": {
+            "name": "FAQ",
+            "hint": "Questions that open and close"
+          },
+          "STATS": {
+            "name": "Numbers",
+            "hint": "Big numbers that count up when seen"
+          },
+          "STEPS": {
+            "name": "Steps",
+            "hint": "How it works, in numbered steps"
+          },
+          "CTA": {
+            "name": "Call to action",
+            "hint": "A banner with an action button"
+          }
+        },
+        "fields": {
+          "TEAM": {
+            "imageUrl": "Photo",
+            "title": "Name",
+            "subtitle": "Role",
+            "text": "About the person (optional)"
+          },
+          "TESTIMONIALS": {
+            "text": "Testimonial",
+            "rating": "Stars",
+            "title": "Name",
+            "subtitle": "Company or city",
+            "imageUrl": "Photo (optional)"
+          },
+          "LOGOS": {
+            "imageUrl": "Logo",
+            "title": "Name (shown when there is no logo)"
+          },
+          "FEATURES": {
+            "icon": "Icon",
+            "title": "Title",
+            "text": "Description"
+          },
+          "FAQ": {
+            "title": "Question",
+            "text": "Answer",
+            "answer": "When opened, it shows",
+            "imageUrl": "Image"
+          },
+          "STATS": {
+            "title": "Number (e.g. 1,200, 4.9 or 700k+)",
+            "subtitle": "What it counts"
+          },
+          "STEPS": {
+            "title": "Step title",
+            "text": "Description"
+          },
+          "IMAGE": {
+            "imageUrl": "Image",
+            "text": "Caption (optional)"
+          },
+          "BOX": {
+            "imageUrl": "Image (optional)",
+            "title": "Title",
+            "text": "Text",
+            "button": "Show a button"
+          },
+          "SLIDER": {
+            "imageUrl": "Image (optional)",
+            "title": "Title",
+            "text": "Text",
+            "button": "Show a button"
+          },
+          "MARQUEE": {
+            "title": "Phrase",
+            "text": "Description (optional)",
+            "imageUrl": "Image (optional)",
+            "button": "Show a button"
+          },
+          "CARDS": {
+            "imageUrl": "Photo (optional)",
+            "title": "Title",
+            "text": "Text"
+          }
+        },
+        "icons": {
+          "STAR": "Star",
+          "HEART": "Heart",
+          "ROCKET": "Rocket",
+          "SHIELD": "Shield",
+          "BOLT": "Bolt",
+          "CHECK": "Check",
+          "CLOCK": "Clock",
+          "GIFT": "Gift",
+          "TRUCK": "Delivery",
+          "SMILE": "Smile",
+          "TROPHY": "Trophy",
+          "BULB": "Idea",
+          "TEAM": "Team",
+          "GLOBAL": "World",
+          "LOCK": "Lock",
+          "CUSTOMER_SERVICE": "Support",
+          "HOME": "Home",
+          "SHOP": "Shop",
+          "BAG": "Bag",
+          "TAG": "Tag",
+          "INFO": "Info",
+          "QUESTION": "Question",
+          "PHONE": "Phone",
+          "MAIL": "Mail",
+          "SEND": "Send",
+          "ARROW": "Arrow"
+        },
+        "samples": {
+          "TEAM": {
+            "kicker": "Our team",
+            "title": "The people behind it",
+            "subtitle": "People who love what they do.",
+            "items": [
+              {
+                "title": "Anna Smith",
+                "subtitle": "Founder"
+              },
+              {
+                "title": "Ben Lee",
+                "subtitle": "Customer care"
+              },
+              {
+                "title": "Carla Diaz",
+                "subtitle": "Production"
+              }
+            ]
+          },
+          "TESTIMONIALS": {
+            "kicker": "Testimonials",
+            "title": "What our customers say",
+            "subtitle": "Real stories from people who bought from us.",
+            "items": [
+              {
+                "title": "Maria R.",
+                "subtitle": "New York",
+                "text": "Flawless service and delivery ahead of time. Highly recommended!"
+              },
+              {
+                "title": "Peter A.",
+                "subtitle": "Chicago",
+                "text": "Excellent quality, beyond what I expected."
+              },
+              {
+                "title": "Julia M.",
+                "subtitle": "Austin",
+                "text": "Third time buying here. Always perfect."
+              }
+            ]
+          },
+          "LOGOS": {
+            "kicker": "Partners",
+            "title": "Brands and tools we use",
+            "subtitle": "",
+            "items": [
+              {
+                "title": "Partner 1"
+              },
+              {
+                "title": "Partner 2"
+              },
+              {
+                "title": "Partner 3"
+              },
+              {
+                "title": "Partner 4"
+              },
+              {
+                "title": "Partner 5"
+              }
+            ]
+          },
+          "FEATURES": {
+            "kicker": "Why us",
+            "title": "Why choose us",
+            "subtitle": "What makes our company different.",
+            "items": [
+              {
+                "title": "Fast",
+                "text": "We deliver on time, hassle free."
+              },
+              {
+                "title": "Safe",
+                "text": "Your data and your purchase always protected."
+              },
+              {
+                "title": "Made with care",
+                "text": "Every detail thought out for you."
+              }
+            ]
+          },
+          "FAQ": {
+            "kicker": "Questions",
+            "title": "Frequently asked questions",
+            "subtitle": "",
+            "items": [
+              {
+                "title": "How long does delivery take?",
+                "text": "It depends on your region and is shown before you place the order."
+              },
+              {
+                "title": "Can I exchange a product?",
+                "text": "Yes, you have 7 days after delivery to ask for an exchange."
+              },
+              {
+                "title": "How do I reach you?",
+                "text": "Through the site chat, WhatsApp or e-mail."
+              }
+            ]
+          },
+          "STATS": {
+            "kicker": "In numbers",
+            "title": "Our story in numbers",
+            "subtitle": "",
+            "items": [
+              {
+                "title": "1,200+",
+                "subtitle": "Happy customers"
+              },
+              {
+                "title": "4.9",
+                "subtitle": "Average rating"
+              },
+              {
+                "title": "10 years",
+                "subtitle": "Of experience"
+              }
+            ]
+          },
+          "STEPS": {
+            "kicker": "How it works",
+            "title": "Simple, in 3 steps",
+            "subtitle": "",
+            "items": [
+              {
+                "title": "Choose",
+                "text": "Browse the products and pick yours."
+              },
+              {
+                "title": "Order",
+                "text": "Place the order in a few clicks."
+              },
+              {
+                "title": "Receive",
+                "text": "We prepare it and deliver it to you."
+              }
+            ]
+          },
+          "CTA": {
+            "kicker": "Let's talk?",
+            "title": "Ready to start?",
+            "subtitle": "Get in touch and ask us anything.",
+            "button": "See products"
+          }
+        },
+        "faqAnswers": {
+          "TEXT": "Description",
+          "IMAGE": "Image",
+          "BUTTON": "Button"
+        }
+      },
+      "builder": {
+        "page": "Page",
+        "hint": "Drag a piece onto the preview or click to add it. On the preview, hover a section to move, duplicate, hide or remove it.",
+        "groups": {
+          "pieces": "Pieces",
+          "blocks": "Blocks",
+          "parts": "Site parts"
+        },
+        "onThisPage": "On this page",
+        "emptyPage": "Empty page. Drag pieces onto the preview.",
+        "pickHint": "Click a section on the preview or in the list to edit it.",
+        "alreadyOnPage": "This part is already on this page",
+        "removeConfirm": "Remove this section?",
+        "editPart": "Edit its content",
+        "partNotes": {
+          "PRODUCTS": "Shows the products chosen in the Products tab.",
+          "PAGE_BODY": "Shows this page’s content, edited in the Pages tab."
+        },
+        "frame": {
+          "hidden": "hidden",
+          "drag": "Drag",
+          "up": "Move up",
+          "down": "Move down",
+          "duplicate": "Duplicate",
+          "hide": "Hide",
+          "show": "Show",
+          "remove": "Remove",
+          "removeConfirm": "Remove?",
+          "dropHere": "Drop here",
+          "dragHere": "Drag pieces here",
+          "empty": "Still empty: fill it in the panel",
+          "tabsNote": "On the site, the menu shows the sections its items point to: one at a time, or all of them with the menu scrolling to each.",
+          "resize": "Drag to change the height · double-click for automatic"
+        },
+        "fields": {
+          "variant": "Style",
+          "videoSource": "Video from",
+          "videoLink": "YouTube or Vimeo link",
+          "videoLinkHint": "Paste the video address.",
+          "videoFile": "Video file",
+          "button": "Button",
+          "addButton": "Add button"
+        },
+        "variants": {
+          "PRIMARY": "Main",
+          "OUTLINE": "Outline"
+        },
+        "videoSources": {
+          "VIDEO": "File",
+          "EMBED": "YouTube/Vimeo"
+        },
+        "options": {
+          "align": "Alignment",
+          "width": "Width",
+          "tone": "Background",
+          "height": "Height",
+          "divider": "Style",
+          "menuStyle": "Menu layout",
+          "menuMode": "How it shows the sections",
+          "menuSide": "Side of the side menu",
+          "menuLook": "Look of the items",
+          "menuEffect": "Animation of the sections",
+          "menuPlace": "Place while scrolling"
+        },
+        "values": {
+          "align": {
+            "LEFT": "Left",
+            "CENTER": "Center"
+          },
+          "width": {
+            "NARROW": "Narrow",
+            "WIDE": "Wide",
+            "FULL": "Full width"
+          },
+          "tone": {
+            "NONE": "None",
+            "SOFT": "Soft",
+            "STRONG": "Strong"
+          },
+          "divider": {
+            "LINE": "Line",
+            "DOTS": "Dots",
+            "WAVE": "Wave"
+          },
+          "menuStyle": {
+            "TABS": "Tabs on top",
+            "SIDE": "Side menu"
+          },
+          "menuMode": {
+            "SWITCH": "One at a time",
+            "SCROLL": "All, scrolling"
+          },
+          "menuSide": {
+            "LEFT": "Left",
+            "RIGHT": "Right"
+          },
+          "menuLook": {
+            "PILL": "Pill",
+            "UNDERLINE": "Underline",
+            "BOX": "Box"
+          },
+          "menuEffect": {
+            "SLIDE": "Slide",
+            "FADE": "Fade",
+            "ZOOM": "Zoom",
+            "NONE": "None"
+          },
+          "menuPlace": {
+            "INLINE": "In place",
+            "FIXED": "Fixed",
+            "FLOATING": "Floating"
+          }
+        },
+        "samples": {
+          "TEXT": {
+            "kicker": "About us",
+            "title": "A title for this part",
+            "text": "Write here whatever you want to tell. Each line becomes a paragraph."
+          },
+          "BUTTONS": {
+            "first": "See products",
+            "second": "Talk to us"
+          },
+          "BOX": {
+            "title": "Why choose us",
+            "items": [
+              {
+                "title": "Quality",
+                "text": "Carefully chosen materials."
+              },
+              {
+                "title": "Service",
+                "text": "We answer fast."
+              },
+              {
+                "title": "Delivery",
+                "text": "On the agreed date."
+              }
+            ]
+          },
+          "SLIDER": {
+            "title": "Get to know it",
+            "items": [
+              {
+                "title": "Design",
+                "text": "A look made to last."
+              },
+              {
+                "title": "Performance",
+                "text": "Fast when it matters."
+              },
+              {
+                "title": "Details",
+                "text": "Every part thought through."
+              }
+            ]
+          },
+          "TABS": {
+            "items": [
+              "First item",
+              "Second item"
+            ]
+          },
+          "MARQUEE": {
+            "items": {
+              "0": "Handmade",
+              "1": "Made for you",
+              "2": "Unique pieces"
+            }
+          },
+          "CARDS": {
+            "items": {
+              "0": {
+                "title": "A title for this card",
+                "text": "A few words about it."
+              },
+              "1": {
+                "title": "Another card",
+                "text": "A few words about it."
+              }
+            }
+          },
+          "ABOUT": {
+            "title": "A title",
+            "text": "Write here what you want to tell."
+          },
+          "CANVAS": {
+            "title": "Drag me anywhere",
+            "button": "A button"
+          },
+          "MAP": {
+            "title": "Where to find us",
+            "pin": "Our store"
+          },
+          "FORM": {
+            "title": "Ask for a quote",
+            "text": "Tell us what you need and we will get back to you."
+          }
+        },
+        "types": {
+          "HERO": "Entrance",
+          "MARQUEE": "Strip",
+          "CARDS": "Cards",
+          "PRODUCTS": "Products",
+          "ABOUT": "Text with media",
+          "PAGE_BODY": "Page content",
+          "TEXT": "Text",
+          "BUTTONS": "Buttons",
+          "IMAGE": "Image",
+          "VIDEO": "Video",
+          "BOX": "Box",
+          "SLIDER": "Slider",
+          "SPACER": "Spacer",
+          "DIVIDER": "Divider",
+          "FEATURES": "Features",
+          "TESTIMONIALS": "Testimonials",
+          "TEAM": "Team",
+          "LOGOS": "Logos",
+          "STATS": "Numbers",
+          "STEPS": "Steps",
+          "FAQ": "FAQ",
+          "CTA": "Call to action",
+          "TABS": "Tabs menu",
+          "CANVAS": "Free canvas",
+          "MAP": "Map",
+          "FORM": "Form",
+          "SEARCH": "Search",
+          "VIEWER": "3D showcase"
+        },
+        "hints": {
+          "HERO": "The entrance of this page: its own words, pictures, buttons, colours and sizes.",
+          "MARQUEE": "A running strip of phrases. Add as many as you want: each has its own phrases and look.",
+          "CARDS": "Cards with a photo, a title and a few words. Add as many sets as you want: each has its own cards.",
+          "PRODUCTS": "The products for sale (Products tab)",
+          "ABOUT": "A title, paragraphs and an image or a video beside them. Use it for an About, a story, anything: each one has its own content.",
+          "PAGE_BODY": "This page’s own content (Pages tab)",
+          "TEXT": "A title and a text",
+          "BUTTONS": "Up to 20 buttons side by side",
+          "IMAGE": "One image with a caption",
+          "VIDEO": "An uploaded or YouTube/Vimeo video",
+          "BOX": "1 to 20 boxes with image, text and button",
+          "SLIDER": "Slides with image, text and button to drag sideways",
+          "SPACER": "Empty space between sections",
+          "DIVIDER": "A line, dots or a wave",
+          "FEATURES": "Cards with icon, title and text",
+          "TESTIMONIALS": "What customers say, with stars",
+          "TEAM": "Photos, names and roles",
+          "LOGOS": "Logos of brands or tools",
+          "STATS": "Big numbers that count up",
+          "STEPS": "How it works, in steps",
+          "FAQ": "Questions that open and close",
+          "CTA": "A banner with an action button",
+          "TABS": "Items that show, one at a time, other sections of this page",
+          "CANVAS": "Place text, buttons, boxes, images, video and lines anywhere, one over the other, and resize them",
+          "MAP": "A map with as many pins as you want, each with a name and a few words",
+          "FORM": "A form of your own: its fields, its button and where the answers go",
+          "SEARCH": "A search over the whole site: products, pages and texts",
+          "VIEWER": "A product or an image the visitor can turn: a card that tilts, a spin of photos or a 3D model"
+        },
+        "tabs": {
+          "title": "Title above the menu",
+          "items": "Menu items",
+          "hint": "Each item has a name and what it shows: content made here (a text, an image, blocks, anything) and sections already on this page. Mix as many as you want. What an item shows comes in the order it has on the page.",
+          "namePlaceholder": "Name of the item",
+          "sectionPlaceholder": "Link a section of this page",
+          "noSections": "No free section on this page.",
+          "add": "Add item",
+          "empty": "This item shows nothing yet. Create content or link a section of the page.",
+          "create": "Create content",
+          "editSection": "Edit this content",
+          "unlink": "Take out of this item (it stays on the page)",
+          "back": "Back to the menu: {item}"
+        },
+        "background": {
+          "title": "Background of this section",
+          "types": {
+            "NONE": "None",
+            "COLOR": "Color",
+            "GRADIENT": "Gradient",
+            "IMAGE": "Image"
+          },
+          "color": {
+            "COLOR": "Color",
+            "GRADIENT": "From"
+          },
+          "color2": {
+            "GRADIENT": "To"
+          },
+          "angle": "Direction",
+          "isAnimated": "Keep the gradient moving",
+          "image": "Image",
+          "blur": "Blur",
+          "opacity": "Opacity",
+          "fade": "Faded edges",
+          "fadeHint": "How much of the top and the bottom fade away into the page.",
+          "isWide": "Across the whole screen",
+          "space": "Space",
+          "spaceHint": "Room above and below what the section holds, in pixels.",
+          "spaceTop": "Top",
+          "spaceBottom": "Bottom"
+        },
+        "canvas": {
+          "hint": "In the preview, click an element to pick it, drag it to move it and pull its blue dots to resize it. Everything scales with the width of the screen.",
+          "height": "Height of the canvas",
+          "add": "Add",
+          "layers": "Elements (front first)",
+          "properties": "properties",
+          "kinds": {
+            "TEXT": "Text",
+            "BUTTON": "Button",
+            "BOX": "Box",
+            "IMAGE": "Image",
+            "VIDEO": "Video",
+            "DIVIDER": "Divider",
+            "MAP": "Map",
+            "FORM": "Form",
+            "SEARCH": "Search",
+            "FAQ": "Questions",
+            "VIEWER": "3D showcase"
+          },
+          "samples": {
+            "TEXT": "Your text",
+            "BUTTON": "Button"
+          },
+          "forward": "Bring forward",
+          "backward": "Send backward",
+          "duplicate": "Duplicate",
+          "remove": "Remove",
+          "place": "Place and size",
+          "placeHint": "In pixels of a canvas 1200 wide.",
+          "box": {
+            "x": "X",
+            "y": "Y",
+            "width": "Width",
+            "height": "Height"
+          },
+          "text": "Text",
+          "fontSize": "Text size",
+          "bold": "Bold",
+          "align": "Align",
+          "image": "Image",
+          "video": "Or a video address",
+          "videoHint": "A YouTube or Vimeo link.",
+          "color": "Color",
+          "background": "Background",
+          "borderColor": "Border color",
+          "borderWidth": "Border",
+          "radius": "Rounded corners",
+          "opacity": "Opacity",
+          "videoFile": "Video file"
+        },
+        "map": {
+          "height": "Height",
+          "isAutoFit": "Show every pin at once",
+          "zoom": "Zoom",
+          "center": "Centre of the map",
+          "addPin": "Add a pin",
+          "addPlaceholder": "An address, or a latitude and longitude",
+          "add": "Add",
+          "addHint": "Type an address to look it up on OpenStreetMap, or paste the coordinates a map gives you, like -23.5505, -46.6333.",
+          "notFound": "No place found for that address. Try it more complete, or paste the coordinates.",
+          "searchFailed": "The address could not be looked up now. Try again, or paste the coordinates.",
+          "pin": "Pin",
+          "removePin": "Remove the pin",
+          "label": "Name",
+          "description": "Description",
+          "color": "Colour"
+        },
+        "form": {
+          "heading": "Form"
+        },
+        "viewer": {
+          "mode": "How it is shown",
+          "modes": {
+            "TILT": "3D card",
+            "SPIN": "360° spin",
+            "MODEL": "3D model"
+          },
+          "hints": {
+            "TILT": "One image on a card with depth: dragged, it turns all the way round and leans.",
+            "SPIN": "Photos taken around the product, in order: dragged, it turns from one to the next.",
+            "MODEL": "A real 3D model, turned any way and zoomed."
+          },
+          "product": "Use the images of a product",
+          "productHint": "Fills the card and the spin with the images the product already has.",
+          "productPlaceholder": "Choose a product",
+          "front": "Front image",
+          "back": "Back image",
+          "backHint": "Empty, the back shows the front again.",
+          "frames": "Photos of the spin",
+          "framesHint": "Take them around the product, turning it a little each time, and add them in that order. 12 to 36 photos make a smooth turn.",
+          "addFrames": "Add photos",
+          "model": "3D model",
+          "modelHint": "A .glb file, up to 20MB.",
+          "chooseModel": "Choose model",
+          "changeModel": "Change",
+          "modelSet": "Model added",
+          "modelInvalid": "The model must be a .glb file.",
+          "modelTooLarge": "The model can be at most 20MB.",
+          "autoRotate": "Turns by itself",
+          "height": "Height",
+          "background": "Background",
+          "noBackground": "None"
+        }
+      },
+      "mocks": {
+        "usage": "Saved mocks",
+        "defaultName": "Mock {number}",
+        "name": "Mock name",
+        "save": "Keep",
+        "created": "Mock saved.",
+        "empty": "No mock saved yet.",
+        "full": "You already keep {limit} mocks, your account's limit. Delete one or ask support to raise it.",
+        "open": "Open in the editor",
+        "opened": "Mock opened in the editor. Save to put it on the site, or go back.",
+        "openConfirm": "Open the mock in the editor?",
+        "openConfirmHint": "Changes not saved in the editor will be replaced by the mock.",
+        "overwrite": "Update",
+        "overwriteHint": "Replaces the mock's content with what is in the editor now.",
+        "overwriteConfirm": "Replace the mock's content with what is in the editor?",
+        "updated": "Mock updated.",
+        "rename": "Rename",
+        "remove": "Delete",
+        "removeConfirm": "Delete this mock?",
+        "cancel": "Cancel",
+        "updatedAt": "Updated {date}",
+        "openedBanner": "The mock “{name}” is open in the editor.",
+        "undo": "Go back",
+        "keep": "Keep mock"
+      },
+      "header": {
+        "position": "Where the header stays",
+        "positions": {
+          "TOP": {
+            "label": "Top",
+            "hint": "A bar across the top of the page."
+          },
+          "BOTTOM": {
+            "label": "Bottom",
+            "hint": "A bar always at the foot of the screen."
+          },
+          "LEFT": {
+            "label": "Left",
+            "hint": "A column down the left side; on a phone it goes to the top."
+          },
+          "RIGHT": {
+            "label": "Right",
+            "hint": "A column down the right side; on a phone it goes to the top."
+          }
+        },
+        "order": "Where each part goes",
+        "orderHint": "Drag a part onto another to change its place, or use the arrows. Each part can sit to the left, the centre or the right of its place: the menu in the middle aligned right goes next to the buttons.",
+        "slots": {
+          "0": "Start",
+          "1": "Middle",
+          "2": "End"
+        },
+        "parts": {
+          "BRAND": "Name and logo",
+          "MENU": "Menu",
+          "ACTIONS": "Buttons (sign in and cart)"
+        },
+        "clean": "How clean the background is",
+        "cleanHint": "0% is a solid background; 100% is no background at all. With any, at the top the header lies over the entrance, without taking room.",
+        "color": "Colour of the words",
+        "colorHint": "Empty, the colour of the site. Useful over a dark photo or a dark background.",
+        "background": "Background colour",
+        "backgroundHint": "Empty, the background colour of the site.",
+        "height": "Height of the header",
+        "width": "Width of the header",
+        "sizeHint": "In pixels. Empty, the usual size.",
+        "buttons": "More buttons",
+        "buttonsHint": "Buttons of your own in the header, beside the sign-in and the cart: to a page, WhatsApp, phone, e-mail or a link.",
+        "addButton": "Add a button",
+        "newButton": "Button",
+        "menuOrder": "Order of the menu",
+        "submenus": {
+          "title": "Submenus",
+          "hint": "Open an item of the menu to add links and buttons under it. On the site they open when the visitor points at the item; on a phone they show under it.",
+          "item": "Entry",
+          "kind": "Shown as",
+          "kinds": {
+            "LINK": "Link",
+            "BUTTON": "Button"
+          },
+          "add": "Add to the submenu",
+          "newItem": "New link"
+        },
+        "menuOrderHint": "Drag an item, or use the arrows. Moving a page changes the order of the pages too.",
+        "menuOrderEmpty": "No page is in the menu. Turn one on in Pages.",
+        "actionsOrder": "Order of the buttons",
+        "actionsOrderHint": "Drag to change the order, or use the arrows: each of your buttons, the sign-in and the cart, one by one.",
+        "actions": {
+          "BUTTONS": "Your buttons",
+          "SIGN_IN": "Sign in",
+          "CART": "Cart",
+          "SEARCH": "Search"
+        },
+        "buttonSize": "Size of the buttons",
+        "buttonSizeHint": "For your buttons and the sign-in. The size of the cart button is set in the Bag tab.",
+        "aligns": {
+          "LEFT": "Align left",
+          "CENTER": "Align centre",
+          "RIGHT": "Align right"
+        },
+        "shadow": "Shadow",
+        "shadowHint": "0% is no shadow; 100% is the strongest. It falls under a header at the top, over one at the bottom and beside one down a side.",
+        "border": {
+          "label": "Border",
+          "hint": "On the edge of the header that faces the page: below it at the top, above it at the bottom, beside it down a side.",
+          "width": "Thickness",
+          "color": "Color",
+          "styles": {
+            "USUAL": "Usual thin line",
+            "NONE": "None",
+            "SOLID": "Solid",
+            "DASHED": "Dashed",
+            "DOTTED": "Dotted",
+            "DOUBLE": "Double"
+          }
+        },
+        "style": {
+          "label": "Style",
+          "hint": "A ready look. The colours, transparency, shadow and border below still apply over it.",
+          "names": {
+            "CLASSIC": "Classic — a soft bar",
+            "FLOATING": "Floating — a pill away from the edges",
+            "GLASS": "Glass — frosted and see-through",
+            "BOLD": "Bold — a band of the main colour",
+            "MINIMAL": "Minimal — only the words",
+            "LINE": "Line — closed by a line of the main colour",
+            "BOXED": "Boxed — a squared frame with a hard shadow",
+            "ATELIER": "Atelier — pastel band with a dotted hem",
+            "GARDEN": "Garden — a calm framed pill",
+            "STUDIO": "Studio — thick frame, offset shadow",
+            "AURORA": "Aurora — glass with a moving gradient ring",
+            "IMPACT": "Impact — loud capitals over a bold line",
+            "RIVIERA": "Riviera — thin capitals over a hairline",
+            "MARE": "Maré — warm bar with a double line",
+            "SWELL": "Swell — slanted, cut on a diagonal",
+            "BUDDY": "Buddy — a round sticker with stitches",
+            "ARCADE": "Arcade — neon glow and scanlines",
+            "ATLAS": "Atlas — sober, squared, a thin line",
+            "NEBULA": "Nebula — deep glass with a halo",
+            "LUMEN": "Lumen — frosted white, soft shadow"
+          }
+        }
+      },
+      "search": {
+        "header": "Search",
+        "headerShow": "Show a search in the header",
+        "off": "off",
+        "mode": "How it shows",
+        "modes": {
+          "FIELD": "Open field",
+          "ICON": "Icon only"
+        },
+        "placeholder": "Empty field text",
+        "scope": "Looks in",
+        "scopeHint": "What a visitor can find by typing.",
+        "scopes": {
+          "products": "Products",
+          "pages": "Pages",
+          "sections": "Section texts"
+        },
+        "look": "Look",
+        "size": "Size",
+        "sizes": {
+          "SMALL": "Small",
+          "MEDIUM": "Medium",
+          "LARGE": "Large"
+        },
+        "width": "Width",
+        "auto": "Automatic",
+        "radius": "Corners",
+        "pill": "Rounded (pill)",
+        "showIcon": "Show the icon",
+        "icon": "Icon",
+        "magnifier": "Magnifier",
+        "iconPosition": "Icon side",
+        "iconPositions": {
+          "START": "Start",
+          "END": "End"
+        },
+        "background": "Background",
+        "textColor": "Text",
+        "iconColor": "Icon",
+        "borderColor": "Border",
+        "resultsBackground": "Results background",
+        "borderWidth": "Border width",
+        "shadow": "Shadow",
+        "shadows": {
+          "NONE": "None",
+          "SOFT": "Soft",
+          "STRONG": "Strong"
+        },
+        "hint": "Looks through the whole site: products, pages and texts. In the editor results do not open."
+      },
+      "groups": {
+        "headerLayout": "Position and order",
+        "headerMenu": "Menu",
+        "headerLook": "Look",
+        "headerBrand": "Name and logo",
+        "heroOptions": "Entrance options",
+        "heroTexts": "Texts",
+        "heroBackground": "Background",
+        "heroFeatured": "Featured image",
+        "chatButton": "Chat button",
+        "chatWindow": "Chat window",
+        "chatSession": "Session",
+        "productsSizes": "Sizes and images",
+        "productsList": "Products on the site",
+        "publishAddress": "Site address",
+        "publishStatus": "Publishing",
+        "builderAdd": "Add to the page",
+        "builderEditing": "Editing",
+        "colors": "Site colors",
+        "fonts": "Site fonts",
+        "mocksKeep": "Keep a mock",
+        "mocksList": "Your mocks"
+      }
+    },
+    "footer": {
+      "login": "Sign in",
+      "loginHint": "Follow your orders in your account.",
+      "links": "Links of the store",
+      "types": {
+        "INSTAGRAM": "Instagram",
+        "FACEBOOK": "Facebook",
+        "WHATSAPP": "WhatsApp",
+        "TIKTOK": "TikTok",
+        "YOUTUBE": "YouTube",
+        "X": "X (Twitter)",
+        "LINKEDIN": "LinkedIn",
+        "PINTEREST": "Pinterest",
+        "TELEGRAM": "Telegram",
+        "EMAIL": "Email",
+        "PHONE": "Phone",
+        "WEBSITE": "Website",
+        "TEXT": "Text link (no icon)",
+        "NAME": "Name of the site",
+        "LOGO": "Logo",
+        "NOTE": "Text",
+        "IMAGE": "Image",
+        "SIGN_IN": "Sign-in button"
+      }
+    },
+    "signIn": {
+      "default": "Sign in"
+    },
+    "pages": {
+      "types": {
+        "PRODUCTS": "Products",
+        "ABOUT": "About",
+        "SUPPORT": "Support",
+        "CONTACT": "Contact",
+        "CUSTOM": "Page"
+      },
+      "menu": "Menu",
+      "openMenu": "Open the menu",
+      "closeMenu": "Close the menu",
+      "home": "Home"
+    },
+    "contact": {
+      "formTitle": "Send us a message",
+      "others": "Other ways to reach us",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "optional": "(optional)",
+      "message": "Message",
+      "send": "Send the message",
+      "sending": "Sending…",
+      "required": "Fill in your name, your email and the message.",
+      "invalidEmail": "Enter a valid email.",
+      "invalid": "Check the fields and try again.",
+      "tooMany": "Too many messages in a short time. Wait a moment and try again.",
+      "failed": "The message could not be sent. Try again.",
+      "sent": "Message sent",
+      "sentChat": "The answer will show up in the chat of this site, in the corner of the page.",
+      "sentEmail": "The store will answer you by the email you gave.",
+      "text": "Text",
+      "choice": "Choice",
+      "choose": "Choose…",
+      "requiredField": "Fill in: {field}.",
+      "openedWhatsapp": "WhatsApp opened",
+      "sentWhatsapp": "Your message is written there: send it to finish.",
+      "sentOther": "The store received your message.",
+      "again": "Send another message"
+    },
+    "support": {
+      "faq": "Frequently asked questions",
+      "contact": "Talk to us"
+    },
+    "chat": {
+      "button": "Chat with us",
+      "subtitle": "We answer right here",
+      "greeting": "Hi! How can we help?",
+      "intro": "Tell us who you are to start.",
+      "name": "Your name",
+      "email": "Email",
+      "phone": "Phone",
+      "optional": "(optional)",
+      "start": "Start the conversation",
+      "placeholder": "Write your message…",
+      "send": "Send",
+      "close": "Close the chat",
+      "who": "You are talking as",
+      "new": "Start a new conversation",
+      "newConfirm": "Start a new conversation? The store keeps this one, but it will no longer show here.",
+      "newStart": "Start new",
+      "newCancel": "Keep this one",
+      "required": "Fill in the required fields.",
+      "invalidEmail": "Enter a valid email.",
+      "tooMany": "Too many messages. Wait a moment and try again.",
+      "previewOnly": "This is the preview: conversations start on the published site.",
+      "failed": "It could not be sent. Try again.",
+      "attach": "Send a file",
+      "emoji": "Emojis",
+      "record": "Record audio",
+      "recording": "Recording",
+      "preparing": "Preparing the audio…",
+      "cancelRecording": "Discard the recording",
+      "sendRecording": "Send the recording",
+      "microphoneDenied": "Allow the microphone to record audio.",
+      "tooLarge": "The file is too big. The limit is 16 MB.",
+      "download": "Download",
+      "editMessage": "Edit",
+      "removeMessage": "Remove",
+      "removeConfirm": "Remove this message?",
+      "yesRemove": "Yes, remove",
+      "no": "No",
+      "saveEdit": "Save",
+      "cancelEdit": "Cancel",
+      "edited": "edited",
+      "storeTyping": "The store is typing",
+      "requiredField": "Fill in the field \"{field}\".",
+      "invalidField": "Check the field \"{field}\".",
+      "fields": {
+        "EMAIL": "Email",
+        "PHONE": "Phone",
+        "BIRTH_DATE": "Birth date",
+        "GENDER": "Gender",
+        "CPF": "CPF",
+        "ID_NUMBER": "ID number",
+        "ADDRESS": "Address"
+      },
+      "genders": {
+        "FEMALE": "Female",
+        "MALE": "Male",
+        "OTHER": "Other"
+      }
+    },
+    "blocks": {
+      "rating": "{count} out of 5 stars",
+      "previous": "Previous",
+      "next": "Next",
+      "ctaButton": "Contact us",
+      "tabsLabel": "Choose what to see",
+      "tabsOpen": "Open the menu",
+      "tabsClose": "Close the menu",
+      "viewerHint": "Drag to turn"
+    }
+  },
+  "imageEditor": {
+    "title": "Edit image",
+    "free": "Free",
+    "square": "Square",
+    "rotateLeft": "Rotate left",
+    "rotateRight": "Rotate right",
+    "flip": "Mirror",
+    "reset": "Undo all",
+    "cancel": "Cancel",
+    "save": "Apply",
+    "edit": "Edit image",
+    "useOriginal": "Use without editing",
+    "hint": "Drag the clear area to move the crop and the corners to resize it.",
+    "loadFailed": "The image could not be opened for editing."
+  },
+  "filePreview": {
+    "open": "Preview",
+    "download": "Download",
+    "close": "Close",
+    "noPreview": "This kind of file has no preview. Download it to open."
+  },
+  "richText": {
+    "toolbar": "Text formatting",
+    "undo": "Undo",
+    "redo": "Redo",
+    "block": "Paragraph type",
+    "paragraph": "Normal text",
+    "heading2": "Heading",
+    "heading3": "Subheading",
+    "heading4": "Small heading",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "strike": "Strikethrough",
+    "highlight": "Highlight",
+    "code": "Code",
+    "bulletList": "Bulleted list",
+    "orderedList": "Numbered list",
+    "quote": "Quote",
+    "divider": "Divider line",
+    "alignLeft": "Align left",
+    "alignCenter": "Center",
+    "alignRight": "Align right",
+    "alignJustify": "Justify",
+    "link": "Link",
+    "linkPlaceholder": "https://…",
+    "apply": "Apply",
+    "removeLink": "Remove link",
+    "emoji": "Emojis",
+    "clear": "Clear formatting"
+  }
+}

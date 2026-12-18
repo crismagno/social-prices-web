@@ -6,9 +6,9 @@ namespace UsersEnum {
   }
 
   export const ProviderLabels = {
-    [Provider.GOOGLE]: "Google",
-    [Provider.SOCIAL_PRICES]: "Social Prices",
-    [Provider.OTHER]: "Other",
+    [Provider.GOOGLE]: "common.google",
+    [Provider.SOCIAL_PRICES]: "common.socialPrices",
+    [Provider.OTHER]: "common.other",
   };
 
   export const ProviderColors = {
@@ -21,65 +21,58 @@ namespace UsersEnum {
     PENDING = "PENDING",
     ACTIVE = "ACTIVE",
     STOPPED = "STOPPED",
+    INACTIVE = "INACTIVE",
   }
 
   export const StatusLabels = {
-    [Status.PENDING]: "Pending",
-    [Status.ACTIVE]: "Active",
-    [Status.STOPPED]: "Stopped",
+    [Status.PENDING]: "common.pending",
+    [Status.ACTIVE]: "common.active",
+    [Status.STOPPED]: "common.stopped",
+    [Status.INACTIVE]: "common.inactive",
   };
 
   export const StatusColors = {
     [Status.PENDING]: "warning",
     [Status.ACTIVE]: "success",
     [Status.STOPPED]: "red",
-  };
-
-  export enum Gender {
-    OTHER = "OTHER",
-    FEMALE = "FEMALE",
-    MALE = "MALE",
-  }
-
-  export const GenderLabels = {
-    [Gender.OTHER]: "Other",
-    [Gender.FEMALE]: "Female",
-    [Gender.MALE]: "Male",
-  };
-
-  export const GenderColors = {
-    [Gender.OTHER]: "gray",
-    [Gender.FEMALE]: "pink",
-    [Gender.MALE]: "blue",
+    [Status.INACTIVE]: "gray",
   };
 
   export enum Type {
-    MOBILE = "MOBILE",
-    HOME = "HOME",
-    BUSINESS = "BUSINESS",
-    OTHER = "OTHER",
+    COMPANY = "COMPANY",
+    // Someone who buys from stores: sees only the sales made for them.
+    CUSTOMER = "CUSTOMER",
   }
 
   export const TypeLabels = {
-    [Type.MOBILE]: "Mobile",
-    [Type.HOME]: "Home",
-    [Type.BUSINESS]: "Business",
-    [Type.OTHER]: "Other",
+    [Type.COMPANY]: "users.typeCompany",
+    [Type.CUSTOMER]: "users.typeCustomer",
   };
 
-  export enum PhoneNumberMessenger {
-    WHATSAPP = "WHATSAPP",
-    TELEGRAM = "TELEGRAM",
-    MESSENGER = "MESSENGER",
-    OTHER = "OTHER",
+  // The date range the sales chart opens with.
+  export enum SalesChartDateRange {
+    LAST_7_DAYS = "LAST_7_DAYS",
+    LAST_30_DAYS = "LAST_30_DAYS",
+    LAST_3_MONTHS = "LAST_3_MONTHS",
+    LAST_6_MONTHS = "LAST_6_MONTHS",
+    LAST_12_MONTHS = "LAST_12_MONTHS",
+    THIS_MONTH = "THIS_MONTH",
+    THIS_YEAR = "THIS_YEAR",
   }
 
-  export const PhoneNumberMessengerLabels = {
-    [PhoneNumberMessenger.WHATSAPP]: "Whatsapp",
-    [PhoneNumberMessenger.TELEGRAM]: "Telegram",
-    [PhoneNumberMessenger.MESSENGER]: "Messenger",
-    [PhoneNumberMessenger.OTHER]: "Other",
+  export const SalesChartDateRangeLabels = {
+    [SalesChartDateRange.LAST_7_DAYS]: "settings.last7Days",
+    [SalesChartDateRange.LAST_30_DAYS]: "settings.last30Days",
+    [SalesChartDateRange.LAST_3_MONTHS]: "settings.last3Months",
+    [SalesChartDateRange.LAST_6_MONTHS]: "settings.last6Months",
+    [SalesChartDateRange.LAST_12_MONTHS]: "settings.last12Months",
+    [SalesChartDateRange.THIS_MONTH]: "settings.thisMonth",
+    [SalesChartDateRange.THIS_YEAR]: "settings.thisYear",
   };
+
+  // Used while the account has not chosen one.
+  export const DEFAULT_SALES_CHART_DATE_RANGE: SalesChartDateRange =
+    SalesChartDateRange.LAST_6_MONTHS;
 }
 
 export default UsersEnum;

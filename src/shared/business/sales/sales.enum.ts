@@ -1,3 +1,5 @@
+import moment from "moment";
+
 namespace SalesEnum {
   export enum Type {
     MANUAL = "MANUAL",
@@ -5,8 +7,8 @@ namespace SalesEnum {
   }
 
   export const TypeLabels = {
-    [Type.MANUAL]: "Manual",
-    [Type.SHOPPING]: "Shopping",
+    [Type.MANUAL]: "sales.typeManual",
+    [Type.SHOPPING]: "sales.typeShopping",
   };
 
   export const TypeColors = {
@@ -20,8 +22,8 @@ namespace SalesEnum {
   }
 
   export const DeliveryTypeLabels = {
-    [DeliveryType.PICKUP]: "Pickup",
-    [DeliveryType.DELIVERY]: "Delivery",
+    [DeliveryType.PICKUP]: "sales.deliveryPickup",
+    [DeliveryType.DELIVERY]: "sales.deliveryDelivery",
   };
 
   export enum PaymentType {
@@ -32,10 +34,10 @@ namespace SalesEnum {
   }
 
   export const PaymentTypeLabels = {
-    [PaymentType.PIX]: "PIX",
-    [PaymentType.CASH]: "Cash",
-    [PaymentType.CARD]: "Card",
-    [PaymentType.OTHER]: "Other",
+    [PaymentType.PIX]: "sales.paymentPix",
+    [PaymentType.CASH]: "sales.paymentCash",
+    [PaymentType.CARD]: "sales.paymentCard",
+    [PaymentType.OTHER]: "sales.paymentOther",
   };
 
   export const PaymentTypeColors = {
@@ -54,11 +56,11 @@ namespace SalesEnum {
   }
 
   export const PaymentStatusLabels = {
-    [PaymentStatus.COMPLETED]: "Completed",
-    [PaymentStatus.PENDING]: "Pending",
-    [PaymentStatus.PARTIALLY]: "Partially",
-    [PaymentStatus.CANCELLED]: "Cancelled",
-    [PaymentStatus.REFUNDED]: "Refunded",
+    [PaymentStatus.COMPLETED]: "sales.paymentCompleted",
+    [PaymentStatus.PENDING]: "sales.paymentPending",
+    [PaymentStatus.PARTIALLY]: "sales.paymentPartially",
+    [PaymentStatus.CANCELLED]: "sales.paymentCancelled",
+    [PaymentStatus.REFUNDED]: "sales.paymentRefunded",
   };
 
   export const PaymentStatusColors = {
@@ -78,17 +80,19 @@ namespace SalesEnum {
     PROCESSING = "PROCESSING",
     PENDING = "PENDING",
     REFUNDED = "REFUNDED",
+    DELIVERY = "DELIVERY",
   }
 
   export const StatusLabels = {
-    [Status.STARTED]: "Started",
-    [Status.CANCELLED]: "Cancelled",
-    [Status.STOPPED]: "Stopped",
-    [Status.ERROR]: "Error",
-    [Status.COMPLETED]: "Completed",
-    [Status.PROCESSING]: "Processing",
-    [Status.PENDING]: "Pending",
-    [Status.REFUNDED]: "Refunded",
+    [Status.STARTED]: "sales.statusStarted",
+    [Status.CANCELLED]: "sales.statusCancelled",
+    [Status.STOPPED]: "sales.statusStopped",
+    [Status.ERROR]: "sales.statusError",
+    [Status.COMPLETED]: "sales.statusCompleted",
+    [Status.PROCESSING]: "sales.statusProcessing",
+    [Status.PENDING]: "sales.statusPending",
+    [Status.REFUNDED]: "sales.statusRefunded",
+    [Status.DELIVERY]: "sales.statusDelivery",
   };
 
   export const StatusColors = {
@@ -100,7 +104,85 @@ namespace SalesEnum {
     [Status.PROCESSING]: "blue",
     [Status.PENDING]: "blue",
     [Status.REFUNDED]: "orange",
+    [Status.DELIVERY]: "purple",
   };
+
+  export const getDeliveryAtColor = (deliveryAt: Date | null): string => {
+    if (!deliveryAt) {
+      return "gray";
+    }
+
+    const differenceDays: number = getDeliveryAtDifferenceDays(deliveryAt);
+
+    if (differenceDays < 1) {
+      return "red";
+    }
+
+    if (differenceDays === 1) {
+      return "orange";
+    }
+
+    if (differenceDays >= 2 && differenceDays <= 4) {
+      return "blue";
+    }
+
+    if (differenceDays > 4) {
+      return "green";
+    }
+
+    return "gray";
+  };
+
+  export const getDeliveryAtDifferenceDays = (
+    deliveryAt: Date | null,
+  ): number => {
+    if (!deliveryAt) {
+      return 0;
+    }
+
+    const todayStartDay: Date = moment().startOf("day").toDate();
+
+    return moment(deliveryAt).diff(todayStartDay, "days");
+  };
+
+  export const StatusToShowDeliveryAt = [
+    Status.PENDING,
+    Status.PROCESSING,
+    Status.STARTED,
+    Status.STOPPED,
+  ];
+
+  export enum SortField {
+    deliveryAt = "deliveryAt",
+    createdAt = "createdAt",
+    createdDate = "createdDate",
+    completedAt = "completedAt",
+    updatedAt = "updatedAt",
+  }
+
+  export const SortFieldLabels = {
+    [SortField.deliveryAt]: "sales.deliveryAt",
+    [SortField.createdAt]: "sales.createdAt",
+    [SortField.createdDate]: "sales.createdDate",
+    [SortField.completedAt]: "sales.completedAt",
+    [SortField.updatedAt]: "sales.updatedAt",
+  };
+
+  export const StatusToFilterCharts: Status[] = [
+    Status.STARTED,
+    Status.PROCESSING,
+    Status.COMPLETED,
+    Status.STOPPED,
+    Status.DELIVERY,
+  ];
+
+  export const StatusRed: Status[] = [Status.ERROR, Status.STOPPED];
+
+  export const SelectOptionsRangeDatePicker = (t: (key: string) => string) =>
+    Object.values(SortField).map((value) => ({
+      label: t(SalesEnum.SortFieldLabels[value]),
+      value,
+    }));
 }
 
 export default SalesEnum;

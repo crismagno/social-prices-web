@@ -1,0 +1,1056 @@
+/*
+ * The header of the site, the same on every page: at the top, at the bottom
+ * or down one side of the screen, as the owner chose. Frosted, in the site's
+ * own colours.
+ */
+.header {
+  position: relative;
+  z-index: 60;
+}
+
+/* At the top: it goes with the page, or stays on screen when fixed. */
+.header[data-site-header="TOP"][data-fixed] {
+  position: sticky;
+  top: 0;
+}
+
+/* At the bottom: always on screen, the page ends above it. */
+.header[data-site-header="BOTTOM"] {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.header[data-site-header="BOTTOM"] .inner {
+  border-bottom: 0;
+  border-top: 1px solid color-mix(in srgb, var(--site-text) 8%, transparent);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.08);
+}
+
+:global([data-site-root]):has(> .header[data-site-header="BOTTOM"]) {
+  padding-bottom: var(--site-bottom-bar, 64px);
+}
+
+.inner {
+  display: grid;
+  /* Start, middle and end: the middle one sits in the centre of the header. */
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  /* Its own height, when the owner gave it one. */
+  min-height: var(--site-header-h, auto);
+  gap: clamp(14px, 3vw, 36px);
+  padding: 12px clamp(16px, 4vw, 48px);
+  background: color-mix(
+    in srgb,
+    var(--site-header-bg, var(--site-bg-solid, var(--site-bg)))
+      var(--site-header-alpha, 88%),
+    transparent
+  );
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid color-mix(in srgb, var(--site-text) 8%, transparent);
+  transition: background-color 0.2s ease;
+}
+
+/*
+ * With a height of its own the bar is exactly that tall: the padding above and
+ * below gives way, or a height under the usual one would change nothing.
+ * Down a side the bar has a width instead, and keeps its padding.
+ */
+.header[data-height][data-site-header="TOP"] .inner,
+.header[data-height][data-site-header="BOTTOM"] .inner {
+  padding-block: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-weight: 700;
+  /* The sizes the owner set for the name; empty, the header's own. */
+  font-size: var(--sz-brand, 17px);
+  max-width: min(100%, var(--sz-brand-w, 100%));
+  width: var(--sz-brand-w, auto);
+  height: var(--sz-brand-h, auto);
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand img {
+  flex-shrink: 0;
+  /* A border the owner gives the logo stays inside its size. */
+  box-sizing: border-box;
+  width: var(--sz-logo-w, 32px);
+  height: var(--sz-logo-h, 32px);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.brand span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 26px);
+  font-size: 14px;
+}
+
+.end {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.signIn {
+  padding: 7px 14px;
+  border-radius: 99px;
+  border: 1px solid color-mix(in srgb, var(--site-text) 18%, transparent);
+  font-size: 14px;
+}
+
+.cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 7px 7px 14px;
+  border: 0;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--site-primary) 12%, transparent);
+  color: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cart b {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: var(--site-primary);
+  color: var(--site-on-primary, #fff);
+  font-size: 12px;
+}
+
+/* The three places of the header; the owner chose what goes in each. */
+.slot {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.slot[data-align="CENTER"] {
+  justify-content: center;
+}
+
+.slot[data-align="RIGHT"] {
+  justify-content: flex-end;
+}
+
+/* The middle part to one side: it gets the room between the other two. */
+.inner[data-middle="wide"] {
+  grid-template-columns: auto 1fr auto;
+}
+
+/* Words in the header's own colour, when the owner gave it one. */
+.header {
+  color: var(--site-text);
+}
+
+.inner {
+  color: inherit;
+}
+
+.header .signIn {
+  border-color: color-mix(in srgb, currentColor 30%, transparent);
+  color: inherit;
+}
+
+/*
+ * A clean header: its background is see-through, as much as the owner chose.
+ * At the top it takes no room and lies over what the page starts with (the
+ * entrance, usually).
+ */
+.header[data-clean] .inner {
+  backdrop-filter: none;
+  box-shadow: none;
+  border-color: transparent;
+}
+
+/*
+ * With the page rolling under it, the header closes: nearly solid and frosted
+ * again, however see-through the owner made it, so its words stay readable.
+ */
+.header[data-scrolled] .inner {
+  background: color-mix(
+    in srgb,
+    var(--site-header-bg, var(--site-bg-solid, var(--site-bg)))
+      var(--site-header-alpha-scrolled, 96%),
+    transparent
+  );
+  backdrop-filter: blur(14px);
+}
+
+.header[data-clean][data-site-header="TOP"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.header[data-clean][data-site-header="TOP"][data-fixed] {
+  position: fixed;
+}
+
+:global([data-site-root]):has(> .header[data-clean][data-site-header="TOP"]) {
+  position: relative;
+}
+
+/*
+ * Down one side: a column the height of the screen, the page beside it. On a
+ * narrow screen there is no room for it, and it is a fixed top header.
+ */
+@media (min-width: 900px) {
+  .header[data-site-header="LEFT"],
+  .header[data-site-header="RIGHT"] {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: var(--site-header-side, 240px);
+  }
+
+  .header[data-site-header="LEFT"] {
+    left: 0;
+  }
+
+  .header[data-site-header="RIGHT"] {
+    right: 0;
+  }
+
+  .header[data-site-header="LEFT"] .inner,
+  .header[data-site-header="RIGHT"] .inner {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 28px;
+    height: 100%;
+    /* Room at the foot for the chat button, which floats over a corner. */
+    padding: 28px 20px 96px;
+    overflow-y: auto;
+    border-bottom: 0;
+    box-shadow: none;
+  }
+
+  .header[data-site-header="LEFT"] .inner {
+    border-right: 1px solid color-mix(in srgb, var(--site-text) 8%, transparent);
+  }
+
+  .header[data-site-header="RIGHT"] .inner {
+    border-left: 1px solid color-mix(in srgb, var(--site-text) 8%, transparent);
+  }
+
+  .header[data-site-header="LEFT"] .brand,
+  .header[data-site-header="RIGHT"] .brand {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: var(--sz-brand, 20px);
+  }
+
+  .header[data-site-header="LEFT"] .brand img,
+  .header[data-site-header="RIGHT"] .brand img {
+    width: var(--sz-logo-w, 56px);
+    height: var(--sz-logo-h, 56px);
+  }
+
+  .header[data-site-header="LEFT"] .brand span,
+  .header[data-site-header="RIGHT"] .brand span {
+    white-space: normal;
+  }
+
+  .header[data-site-header="LEFT"] .links,
+  .header[data-site-header="RIGHT"] .links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 15px;
+  }
+
+  .header[data-site-header="LEFT"] .slot,
+  .header[data-site-header="RIGHT"] .slot {
+    justify-content: flex-start;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  /* Down a side, a part sits to the left, the centre or the right of the column. */
+  .header[data-site-header="LEFT"] .slot[data-align="CENTER"],
+  .header[data-site-header="RIGHT"] .slot[data-align="CENTER"] {
+    justify-content: center;
+  }
+
+  .header[data-site-header="LEFT"] .slot[data-align="RIGHT"],
+  .header[data-site-header="RIGHT"] .slot[data-align="RIGHT"] {
+    justify-content: flex-end;
+  }
+
+  /* The last place goes to the foot of the column. */
+  .header[data-site-header="LEFT"] .slot[data-slot="2"],
+  .header[data-site-header="RIGHT"] .slot[data-slot="2"] {
+    margin-top: auto;
+  }
+
+  .header[data-site-header="LEFT"] .end,
+  .header[data-site-header="RIGHT"] .end {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header[data-site-header="LEFT"] .signIn,
+  .header[data-site-header="RIGHT"] .signIn {
+    text-align: center;
+  }
+
+  /* A thin scrollbar when the column is taller than the screen. */
+  .header[data-site-header="LEFT"] .inner,
+  .header[data-site-header="RIGHT"] .inner {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, currentColor 20%, transparent)
+      transparent;
+  }
+
+  /* The name sits apart from the menu under it, as the head of the column. */
+  .header[data-site-header="LEFT"] .slot:has(> .brand),
+  .header[data-site-header="RIGHT"] .slot:has(> .brand) {
+    padding-bottom: 22px;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+  }
+
+  .header[data-site-header="LEFT"] .slot[data-align="CENTER"] .brand,
+  .header[data-site-header="RIGHT"] .slot[data-align="CENTER"] .brand {
+    align-items: center;
+    text-align: center;
+  }
+
+  .header[data-site-header="LEFT"] .slot[data-align="RIGHT"] .brand,
+  .header[data-site-header="RIGHT"] .slot[data-align="RIGHT"] .brand {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  /* The menu as a list of rows: each one a place to click, the page you are on marked. */
+  .header[data-site-header="LEFT"] .links,
+  .header[data-site-header="RIGHT"] .links {
+    align-items: stretch;
+    gap: 2px;
+    margin-inline: -12px;
+    width: calc(100% + 24px);
+  }
+
+  .header[data-site-header="LEFT"] .links > a,
+  .header[data-site-header="RIGHT"] .links > a {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: inherit;
+    text-decoration: none;
+    opacity: 0.8;
+    transition:
+      background-color 0.2s ease,
+      opacity 0.2s ease,
+      translate 0.2s ease;
+  }
+
+  .header[data-site-header="LEFT"] .links > a::after,
+  .header[data-site-header="RIGHT"] .links > a::after {
+    display: none;
+  }
+
+  .header[data-site-header="LEFT"] .links > a:hover,
+  .header[data-site-header="RIGHT"] .links > a:hover {
+    opacity: 1;
+    background: color-mix(in srgb, currentColor 7%, transparent);
+  }
+
+  .header[data-site-header="LEFT"] .links > a:hover {
+    translate: 3px 0;
+  }
+
+  .header[data-site-header="RIGHT"] .links > a:hover {
+    translate: -3px 0;
+  }
+
+  .header[data-site-header="LEFT"] .links > a[aria-current="page"],
+  .header[data-site-header="RIGHT"] .links > a[aria-current="page"] {
+    opacity: 1;
+    background: color-mix(in srgb, var(--site-primary) 14%, transparent);
+    box-shadow: inset 3px 0 0 var(--site-primary);
+  }
+
+  .header[data-site-header="RIGHT"] .links > a[aria-current="page"] {
+    box-shadow: inset -3px 0 0 var(--site-primary);
+  }
+
+  /*
+   * Down the right side, the logo and the name sit against the right edge,
+   * whatever side they had in a top bar.
+   */
+  .header[data-site-header="RIGHT"] .slot:has(> .brand) {
+    justify-content: flex-end;
+  }
+
+  .header[data-site-header="RIGHT"] .slot .brand {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  /*
+   * The rows of a side menu read from the edge the header sits on: a menu
+   * set to the centre or a side of a top bar keeps that only there.
+   */
+  .header[data-site-header="LEFT"] .slot:has(> .links) {
+    justify-content: flex-start;
+  }
+
+  .header[data-site-header="RIGHT"] .slot:has(> .links) {
+    justify-content: flex-end;
+  }
+
+  .header[data-site-header="LEFT"] .links > a {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  /* Down the right side they read from the right, a mirror of the left. */
+  .header[data-site-header="RIGHT"] .links > a {
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  /* The buttons at the foot, apart from the menu above them. */
+  .header[data-site-header="LEFT"] .slot:has(> .end),
+  .header[data-site-header="RIGHT"] .slot:has(> .end) {
+    padding-top: 20px;
+    border-top: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+  }
+
+  .header[data-site-header="LEFT"] .end > *,
+  .header[data-site-header="RIGHT"] .end > * {
+    width: 100%;
+  }
+
+  .header[data-site-header="LEFT"] .signIn,
+  .header[data-site-header="RIGHT"] .signIn,
+  .header[data-site-header="LEFT"] .button,
+  .header[data-site-header="RIGHT"] .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-block: 10px;
+  }
+
+  /* The cart: its icon and name together, the count at the far end. */
+  .header[data-site-header="LEFT"] .cart,
+  .header[data-site-header="RIGHT"] .cart {
+    justify-content: flex-start;
+    padding: 8px 8px 8px 16px;
+  }
+
+  .header[data-site-header="LEFT"] .cart b,
+  .header[data-site-header="RIGHT"] .cart b {
+    margin-left: auto;
+  }
+
+  :global([data-site-root]):has(> .header[data-site-header="LEFT"]) {
+    padding-left: var(--site-header-side, 240px);
+  }
+
+  :global([data-site-root]):has(> .header[data-site-header="RIGHT"]) {
+    padding-right: var(--site-header-side, 240px);
+  }
+}
+
+@media (max-width: 899px) {
+  .header[data-site-header="LEFT"],
+  .header[data-site-header="RIGHT"] {
+    position: sticky;
+    top: 0;
+  }
+}
+
+/*
+ * On a phone the bar has no room for the menu: its links fold into the menu
+ * button (SiteMenu shows it at this same width), the name gives way before
+ * anything else does, and the cart keeps its icon and its count.
+ */
+@media (max-width: 767px) {
+  .inner,
+  .inner[data-middle="wide"] {
+    display: flex;
+    gap: 8px;
+    padding-inline: 12px;
+  }
+
+  .slot {
+    flex: 0 0 auto;
+  }
+
+  /* Wherever the owner put it, the name takes the room that is left. */
+  .slot:has(> .brand) {
+    flex: 1 1 0;
+  }
+
+  .brand {
+    gap: 8px;
+    font-size: var(--sz-brand, 15px);
+  }
+
+  .links > a[data-navlink] {
+    display: none;
+  }
+
+  .end {
+    gap: 6px;
+  }
+
+  .cart {
+    gap: 6px;
+    padding: 7px;
+  }
+
+  .cart [data-cart-label] {
+    display: none;
+  }
+}
+
+/*
+ * The owner's own buttons: the site's buttons, at the very size of the
+ * sign-in beside them (the same padding, letters and border).
+ */
+.header .button {
+  min-height: 0;
+  margin: 0;
+  padding: 7px 14px;
+  border-width: 1px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: inherit;
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+.header .button:hover {
+  translate: none;
+  box-shadow: none;
+}
+
+/* The size the owner chose for their own buttons and the sign-in. */
+.header[data-button-size="SMALL"] .button,
+.header[data-button-size="SMALL"] .signIn {
+  padding: 4px 11px;
+  font-size: 12px;
+}
+
+.header[data-button-size="LARGE"] .button,
+.header[data-button-size="LARGE"] .signIn {
+  padding: 11px 22px;
+  font-size: 16px;
+}
+
+/*
+ * The shadow the owner chose, 0 to 100%: under a header at the top, over one
+ * at the bottom, beside one down a side. 20% is the usual one. It wins over a
+ * clean header having none.
+ */
+.header[data-shadow] .inner {
+  box-shadow: 0 calc(6px + 10px * var(--site-header-shadow))
+    calc(18px + 36px * var(--site-header-shadow))
+    rgba(0, 0, 0, calc(var(--site-header-shadow) * 0.4));
+}
+
+.header[data-shadow][data-site-header="BOTTOM"] .inner {
+  box-shadow: 0 calc(-6px - 10px * var(--site-header-shadow))
+    calc(18px + 36px * var(--site-header-shadow))
+    rgba(0, 0, 0, calc(var(--site-header-shadow) * 0.4));
+}
+
+@media (min-width: 900px) {
+  .header[data-shadow][data-site-header="LEFT"] .inner {
+    box-shadow: calc(6px + 10px * var(--site-header-shadow)) 0
+      calc(18px + 36px * var(--site-header-shadow))
+      rgba(0, 0, 0, calc(var(--site-header-shadow) * 0.4));
+  }
+
+  .header[data-shadow][data-site-header="RIGHT"] .inner {
+    box-shadow: calc(-6px - 10px * var(--site-header-shadow)) 0
+      calc(18px + 36px * var(--site-header-shadow))
+      rgba(0, 0, 0, calc(var(--site-header-shadow) * 0.4));
+  }
+}
+
+/* A button of the header that is only an icon: as wide as it is tall. */
+.header .button[data-icon-only] {
+  padding-inline: 9px;
+  font-size: 1.15em;
+}
+
+/*
+ * The border the owner chose, on the edge that faces the page: its line, its
+ * width and its colour. It takes the place of the usual thin line, on a clean
+ * header too.
+ */
+.header[data-border] .inner {
+  border-bottom: var(--site-header-border);
+}
+
+.header[data-border][data-site-header="BOTTOM"] .inner {
+  border-bottom: 0;
+  border-top: var(--site-header-border);
+}
+
+@media (min-width: 900px) {
+  .header[data-border][data-site-header="LEFT"] .inner {
+    border-bottom: 0;
+    border-right: var(--site-header-border);
+  }
+
+  .header[data-border][data-site-header="RIGHT"] .inner {
+    border-bottom: 0;
+    border-left: var(--site-header-border);
+  }
+}
+
+/*
+ * The ready looks of the header. Each changes its shape and its surface; the
+ * colour, the see-through, the shadow and the border the owner chose still
+ * apply over it, because they are set on the header itself.
+ */
+
+/* Floating: a pill away from the edges, with a soft shadow. */
+.header[data-style="FLOATING"] {
+  padding: 10px clamp(10px, 3vw, 28px);
+}
+
+.header[data-style="FLOATING"] .inner {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-block: 9px;
+  border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  border-radius: 99px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.14);
+}
+
+/* Glass: see-through and frosted, a light edge all round. */
+.header[data-style="GLASS"] .inner {
+  background: color-mix(
+    in srgb,
+    var(--site-header-bg, var(--site-bg-solid, var(--site-bg)))
+      min(var(--site-header-alpha, 46%), 46%),
+    transparent
+  );
+  backdrop-filter: blur(22px) saturate(1.7);
+  border-bottom: 1px solid color-mix(in srgb, #fff 34%, transparent);
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 color-mix(in srgb, #fff 30%, transparent);
+}
+
+/* Bold: a band of the site's main colour, its words readable over it. */
+.header[data-style="BOLD"] {
+  --site-header-bg: var(--site-primary);
+  color: var(--site-on-primary, #fff);
+}
+
+.header[data-style="BOLD"] .inner {
+  border-bottom-color: transparent;
+}
+
+/* Minimal: only the words, no surface of its own, wide apart. */
+.header[data-style="MINIMAL"] .inner {
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.header[data-style="MINIMAL"] .links {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Rolling under it, even the minimal one needs something behind its words. */
+.header[data-style="MINIMAL"][data-scrolled] .inner {
+  background: color-mix(
+    in srgb,
+    var(--site-header-bg, var(--site-bg-solid, var(--site-bg))) 92%,
+    transparent
+  );
+  backdrop-filter: blur(14px);
+}
+
+/* Line: a solid bar closed by a thick line of the site's main colour. */
+.header[data-style="LINE"] .inner {
+  box-shadow: none;
+  border-bottom: 3px solid var(--site-primary);
+}
+
+.header[data-style="LINE"][data-site-header="BOTTOM"] .inner {
+  border-bottom: 0;
+  border-top: 3px solid var(--site-primary);
+}
+
+/* Boxed: a squared frame set in from the edges, a hard shadow under it. */
+.header[data-style="BOXED"] {
+  padding: 12px clamp(10px, 3vw, 28px);
+}
+
+.header[data-style="BOXED"] .inner {
+  max-width: 1240px;
+  margin-inline: auto;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  box-shadow: 6px 6px 0 color-mix(in srgb, currentColor 85%, transparent);
+  backdrop-filter: none;
+}
+
+@media (min-width: 900px) {
+  /* Down a side, a floating or boxed header keeps its room all round. */
+  .header:is([data-style="FLOATING"], [data-style="BOXED"]):is(
+      [data-site-header="LEFT"],
+      [data-site-header="RIGHT"]
+    ) {
+    padding: 12px;
+  }
+
+  .header[data-style="FLOATING"]:is(
+      [data-site-header="LEFT"],
+      [data-site-header="RIGHT"]
+    )
+    .inner {
+    border-radius: 28px;
+  }
+
+  .header[data-style="LINE"][data-site-header="LEFT"] .inner {
+    border-bottom: 0;
+    border-right: 3px solid var(--site-primary);
+  }
+
+  .header[data-style="LINE"][data-site-header="RIGHT"] .inner {
+    border-bottom: 0;
+    border-left: 3px solid var(--site-primary);
+  }
+}
+
+/*
+ * Looks in the character of each template, for any template: they take the
+ * site's own colours, so they follow whatever the owner chose.
+ */
+
+/* Atelier: soft and pastel, a rounded band with a dotted hem. */
+.header[data-style="ATELIER"] .inner {
+  background: color-mix(
+    in srgb,
+    var(--site-header-bg, var(--site-secondary)) var(--site-header-alpha, 78%),
+    transparent
+  );
+  border-bottom: 2px dotted
+    color-mix(in srgb, var(--site-primary) 55%, transparent);
+  border-radius: 0 0 26px 26px;
+  box-shadow: 0 10px 26px
+    color-mix(in srgb, var(--site-primary) 16%, transparent);
+}
+
+/* Garden: calm and centred, a sage pill with a thin frame. */
+.header[data-style="GARDEN"] {
+  padding: 12px clamp(10px, 3vw, 28px);
+}
+
+.header[data-style="GARDEN"] .inner {
+  max-width: 1180px;
+  margin-inline: auto;
+  background: color-mix(
+    in srgb,
+    var(--site-header-bg, var(--site-accent)) var(--site-header-alpha, 86%),
+    transparent
+  );
+  border: 1px solid color-mix(in srgb, var(--site-primary) 40%, transparent);
+  border-radius: 99px;
+  box-shadow: none;
+  outline: 1px solid color-mix(in srgb, var(--site-primary) 18%, transparent);
+  outline-offset: 4px;
+}
+
+/* Studio: playful blocks, a thick frame and a shadow set off to one side. */
+.header[data-style="STUDIO"] {
+  padding: 12px clamp(10px, 3vw, 28px) 16px;
+}
+
+.header[data-style="STUDIO"] .inner {
+  max-width: 1240px;
+  margin-inline: auto;
+  border: 2.5px solid var(--site-text);
+  border-radius: 20px;
+  box-shadow: 6px 6px 0 var(--site-secondary);
+  backdrop-filter: none;
+}
+
+/* Aurora: glass with a border of the three colours, always moving. */
+.header[data-style="AURORA"] {
+  padding: 12px clamp(10px, 3vw, 28px);
+}
+
+.header[data-style="AURORA"] .inner {
+  position: relative;
+  max-width: 1240px;
+  margin-inline: auto;
+  border: 0;
+  border-radius: 99px;
+  backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: 0 16px 50px
+    color-mix(in srgb, var(--site-primary) 30%, transparent);
+}
+
+.header[data-style="AURORA"] .inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--site-primary),
+    var(--site-secondary),
+    var(--site-accent),
+    var(--site-primary)
+  );
+  background-size: 300% 100%;
+  animation: headerSweep 6s linear infinite;
+  /* Only the ring of it shows: the middle is cut out. */
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+}
+
+/* Impact: a hard dark bar, loud capitals, a line of the main colour. */
+.header[data-style="IMPACT"] .inner {
+  backdrop-filter: none;
+  box-shadow: none;
+  border-bottom: 4px solid var(--site-primary);
+}
+
+.header[data-style="IMPACT"] .links,
+.header[data-style="IMPACT"] .brand {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Riviera: editorial and airy, thin capitals over a hairline. */
+.header[data-style="RIVIERA"] .inner {
+  padding-block: 18px;
+  backdrop-filter: none;
+  box-shadow: none;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+
+.header[data-style="RIVIERA"] .links {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.header[data-style="RIVIERA"] .brand {
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Mare: sand and clay, a warm bar with a double line. */
+.header[data-style="MARE"] .inner {
+  background: color-mix(
+    in srgb,
+    var(--site-header-bg, var(--site-accent)) var(--site-header-alpha, 92%),
+    transparent
+  );
+  box-shadow: none;
+  border-bottom: 4px double var(--site-primary);
+}
+
+/* Swell: fast and sporty, slanted, cut on a diagonal. */
+.header[data-style="SWELL"] .inner {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), 0 100%);
+  padding-bottom: 24px;
+  box-shadow: none;
+  border-bottom: 0;
+  backdrop-filter: none;
+}
+
+.header[data-style="SWELL"] .links,
+.header[data-style="SWELL"] .brand {
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Buddy: round and friendly, a sticker with a stitched edge. */
+.header[data-style="BUDDY"] {
+  padding: 12px clamp(10px, 3vw, 28px);
+}
+
+.header[data-style="BUDDY"] .inner {
+  max-width: 1240px;
+  margin-inline: auto;
+  border: 3px solid #fff;
+  border-radius: 30px;
+  outline: 2px dashed color-mix(in srgb, var(--site-primary) 70%, transparent);
+  outline-offset: -8px;
+  box-shadow: 0 10px 0 color-mix(in srgb, var(--site-primary) 26%, transparent);
+  backdrop-filter: none;
+}
+
+/* Arcade: neon on the dark, squared, the glow of an old screen. */
+.header[data-style="ARCADE"] .inner {
+  backdrop-filter: none;
+  border-bottom: 2px solid var(--site-primary);
+  box-shadow:
+    0 0 18px color-mix(in srgb, var(--site-primary) 70%, transparent),
+    0 0 44px color-mix(in srgb, var(--site-secondary) 40%, transparent);
+  background-image: repeating-linear-gradient(
+    0deg,
+    color-mix(in srgb, currentColor 6%, transparent) 0 1px,
+    transparent 1px 4px
+  );
+}
+
+.header[data-style="ARCADE"] .links,
+.header[data-style="ARCADE"] .brand {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--site-primary) 80%, transparent);
+}
+
+/* Atlas: sober and solid, squared, a thin line and nothing else. */
+.header[data-style="ATLAS"] .inner {
+  background: var(--site-header-bg, var(--site-bg-solid, var(--site-bg)));
+  backdrop-filter: none;
+  box-shadow: none;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.header[data-style="ATLAS"] .links {
+  font-weight: 500;
+}
+
+/* Nebula: deep glass, a halo of the main colour under it. */
+.header[data-style="NEBULA"] {
+  padding: 12px clamp(10px, 3vw, 28px);
+}
+
+.header[data-style="NEBULA"] .inner {
+  max-width: 1240px;
+  margin-inline: auto;
+  background: color-mix(
+    in srgb,
+    var(--site-header-bg, var(--site-bg-solid, var(--site-bg)))
+      min(var(--site-header-alpha, 46%), 46%),
+    transparent
+  );
+  backdrop-filter: blur(20px) saturate(1.5);
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 22px;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.3),
+    0 0 50px color-mix(in srgb, var(--site-primary) 34%, transparent);
+}
+
+/* Lumen: light and afloat, frosted white, a soft wide shadow. */
+.header[data-style="LUMEN"] {
+  padding: 12px clamp(10px, 3vw, 28px);
+}
+
+.header[data-style="LUMEN"] .inner {
+  max-width: 1240px;
+  margin-inline: auto;
+  background: color-mix(
+    in srgb,
+    var(--site-header-bg, var(--site-bg-solid, var(--site-bg)))
+      min(var(--site-header-alpha, 62%), 62%),
+    transparent
+  );
+  backdrop-filter: blur(20px) saturate(1.6);
+  border: 1px solid color-mix(in srgb, #fff 55%, transparent);
+  border-radius: 28px;
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--site-text) 14%, transparent);
+}
+
+@keyframes headerSweep {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header[data-style="AURORA"] .inner::before {
+    animation: none;
+  }
+}
+
+@media (min-width: 900px) {
+  /* Down a side, the framed ones keep their room; a diagonal cut has none. */
+  .header:is(
+      [data-style="GARDEN"],
+      [data-style="STUDIO"],
+      [data-style="AURORA"],
+      [data-style="BUDDY"],
+      [data-style="NEBULA"],
+      [data-style="LUMEN"]
+    ):is([data-site-header="LEFT"], [data-site-header="RIGHT"]) {
+    padding: 12px;
+  }
+
+  .header:is([data-style="GARDEN"], [data-style="AURORA"]):is(
+      [data-site-header="LEFT"],
+      [data-site-header="RIGHT"]
+    )
+    .inner {
+    border-radius: 28px;
+  }
+
+  .header[data-style="SWELL"]:is(
+      [data-site-header="LEFT"],
+      [data-site-header="RIGHT"]
+    )
+    .inner {
+    clip-path: none;
+  }
+}
+
+/*
+ * Down a side, whatever the look: the foot of the column keeps room for the
+ * chat button floating over that corner. Doubled class so no look's own
+ * padding undoes it.
+ */
+@media (min-width: 900px) {
+  .header.header:is([data-site-header="LEFT"], [data-site-header="RIGHT"])
+    .inner {
+    padding-bottom: 96px;
+  }
+}

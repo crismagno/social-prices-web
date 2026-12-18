@@ -1,8 +1,17 @@
-import { useCallback, useEffect, useState } from "react";
+"use client";
 
-import handleClientError from "../../../../../components/common/handleClientError/handleClientError";
-import { serviceMethodsInstance } from "../../../../../services/social-prices-api/ServiceMethods";
-import useAuthData from "../../../auth/useAuthData";
+import {
+  useCallback,
+  useEffect,
+  useState,
+} from 'react';
+
+import handleClientError
+  from '../../../../../components/common/HandleClientError/HandleClientError';
+import {
+  serviceMethodsInstance,
+} from '../../../../../services/social-prices-api/service-methods';
+import useAuthData from '../../../auth/useAuthData';
 
 export interface IAppContextNotifications {
   countNotificationNotSeen: number;

@@ -1,13 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useState } from 'react';
 
-import { Button, message } from "antd";
-import { SubmitHandler, useForm } from "react-hook-form";
-import { z } from "zod";
+import {
+  App,
+  Button,
+} from 'antd';
+import {
+  SubmitHandler,
+  useForm,
+} from 'react-hook-form';
+import { z } from 'zod';
 
-import { SaveOutlined } from "@ant-design/icons";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { SaveOutlined } from '@ant-design/icons';
+import { zodResolver } from '@hookform/resolvers/zod';
 
 import {
   Addresses,
@@ -15,13 +21,21 @@ import {
   countries,
   generateNewAddress,
   states,
-} from "../../../../../components/common/Addresses/Addresses";
-import handleClientError from "../../../../../components/common/handleClientError/handleClientError";
-import useAuthData from "../../../../../data/context/auth/useAuthData";
-import { serviceMethodsInstance } from "../../../../../services/social-prices-api/ServiceMethods";
-import AddressEnum from "../../../../../shared/business/enums/address.enum";
-import { IAddress } from "../../../../../shared/business/interfaces/address.interface";
-import IUser from "../../../../../shared/business/users/user.interface";
+} from '../../../../../components/common/Addresses/Addresses';
+import handleClientError
+  from '../../../../../components/common/HandleClientError/HandleClientError';
+import useAuthData from '../../../../../data/context/auth/useAuthData';
+import useLanguageData
+  from '../../../../../data/context/language/useLanguageData';
+import {
+  serviceMethodsInstance,
+} from '../../../../../services/social-prices-api/service-methods';
+import AddressEnum
+  from '../../../../../shared/business/shared/address/address.enum';
+import {
+  IAddress,
+} from '../../../../../shared/business/shared/address/address.interface';
+import IUser from '../../../../../shared/business/users/user.interface';
 
 const formSchema = z.object({
   addresses: z.array(addressFormSchema),
@@ -34,7 +48,9 @@ interface Props {
 }
 
 const ProfileAddressesEdit: React.FC<Props> = ({ className = "" }) => {
+  const { message } = App.useApp();
   const { user, updateUserSession } = useAuthData();
+  const { t } = useLanguageData()!;
 
   const defaultValues: TFormSchema = {
     addresses: user?.addresses?.length
@@ -48,7 +64,6 @@ const ProfileAddressesEdit: React.FC<Props> = ({ className = "" }) => {
   };
 
   const {
-    register,
     handleSubmit,
     watch,
     control,
@@ -58,11 +73,11 @@ const ProfileAddressesEdit: React.FC<Props> = ({ className = "" }) => {
     resolver: zodResolver(formSchema),
   });
 
-  const [isSubmitting, setIsSUbmitting] = useState<boolean>(false);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
   const onSubmit: SubmitHandler<TFormSchema> = async (data) => {
     try {
-      setIsSUbmitting(true);
+      setIsSubmitting(true);
 
       const addresses: IAddress[] = data.addresses.map(
         (address): IAddress => ({
@@ -88,13 +103,13 @@ const ProfileAddressesEdit: React.FC<Props> = ({ className = "" }) => {
           addresses,
         });
 
-      message.success("Your addresses information was updated!");
+      message.success(t("profile.addressesInfoUpdated"));
 
       updateUserSession(response);
     } catch (error) {
       handleClientError(error);
     } finally {
-      setIsSUbmitting(false);
+      setIsSubmitting(false);
     }
   };
 
@@ -103,7 +118,6 @@ const ProfileAddressesEdit: React.FC<Props> = ({ className = "" }) => {
       <Addresses
         control={control}
         errors={errors}
-        register={register}
         watch={watch}
         containerExtraHeader={
           <Button
@@ -112,7 +126,7 @@ const ProfileAddressesEdit: React.FC<Props> = ({ className = "" }) => {
             onClick={handleSubmit(onSubmit)}
             icon={<SaveOutlined />}
           >
-            Save Addresses
+            {t("profile.saveAddresses")}
           </Button>
         }
       />

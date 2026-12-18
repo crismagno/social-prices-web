@@ -1,16 +1,30 @@
-import { IAddress } from "../interfaces/address.interface";
-import { ICreatedAtEntity } from "../interfaces/created-at.interface";
-import { IPhoneNumber } from "../interfaces/phone-number";
-import { IUpdatedAtEntity } from "../interfaces/updated-at.interface";
-import UsersEnum from "../users/users.enum";
+import { ICustomer } from "../customers/customer.interface";
+import { IEmployee } from "../employees/employee.interface";
+import { IProductItem } from "../product-items/product-items.interface";
+import { IProduct } from "../products/products.interface";
+import { IAddress } from "../shared/address/address.interface";
+import { ICreatedAtEntity } from "../shared/global/created-at.interface";
+import { ISoftDeleteEntity } from "../shared/global/soft-delete.interface";
+import { IUpdatedAtEntity } from "../shared/global/updated-at.interface";
+import PersonEnum from "../shared/person/person.enum";
+import { IPhoneNumber } from "../shared/phone/phone-number.interface";
+import { IStore } from "../stores/stores.interface";
+import IUser from "../users/user.interface";
 import SalesEnum from "./sales.enum";
 
-export interface ISale extends ICreatedAtEntity, IUpdatedAtEntity {
+export interface ISale
+  extends ICreatedAtEntity,
+    IUpdatedAtEntity,
+    ISoftDeleteEntity {
   readonly _id: string;
-  description: string | null;
   createdByUserId: string | null;
+  updatedByUserId: string | null;
+  createdByEmployeeId: string | null;
+  updatedByEmployeeId: string | null;
+  createdByEmployee?: IEmployee;
+  updatedByEmployee?: IEmployee;
   buyer: ISaleBuyer | null;
-  number: string;
+  number: number;
   type: SalesEnum.Type;
   totals: ISaleTotals;
   header: ISaleHeader;
@@ -19,26 +33,52 @@ export interface ISale extends ICreatedAtEntity, IUpdatedAtEntity {
   payments: ISalePayment[];
   stores: ISaleStore[];
   paymentStatus: SalesEnum.PaymentStatus;
-}
-
-export interface ISaleStore {
-  storeId: string;
-  number: string;
-  products: ISaleStoreProduct[];
-  totals: ISaleTotals;
-  customerId: string | null;
+  tagsIds: string[];
+  categoriesIds: string[];
+  deliveryAt: Date | null;
+  createdDate: Date;
+  numberManual: string | null;
+  uploadFilename: string | null;
+  filesUrl: string[];
+  noteToCustomer: string | null;
+  previousCustomerIds: string[];
+  isSendCustomerNotifications: boolean;
+  user?: IUser;
+  completedAt: Date | null;
 }
 
 export interface ISaleTotals {
   subtotalAmount: number;
   discount: ISaleTotalsDiscount | null;
-  taxAmount: number | null;
-  shippingAmount: number | null;
+  tax: ISaleAmountNote | null;
+  shipping: ISaleAmountNote | null;
   totalFinalAmount: number;
 }
 
+export interface ISaleStore {
+  storeId: string;
+  store?: IStore;
+  number: number;
+  products: ISaleStoreProduct[];
+  totals: ISaleStoreTotals;
+  customerId: string | null;
+  customer?: ICustomer;
+}
+
+export interface ISaleStoreTotals {
+  subtotalAmount: number;
+  discount: ISaleStoreTotalsDiscount | null;
+  tax: ISaleAmountNote | null;
+  shipping: ISaleAmountNote | null;
+  totalFinalAmount: number;
+}
+
+export interface ISaleStoreTotalsDiscount {
+  distributedAmount: number | null;
+}
+
 export interface ISaleTotalsDiscount {
-  normal: number;
+  distributed: ISaleAmountNote;
 }
 
 export interface ISalePayment {
@@ -46,14 +86,22 @@ export interface ISalePayment {
   status: SalesEnum.PaymentStatus;
   amount: number;
   provider: any | null;
+  note: string | null;
 }
 
 export interface ISaleStoreProduct {
+  product?: IProduct;
   productId: string;
   price: number;
   quantity: number;
-  barCode: string;
+  barcode: string;
   note: string | null;
+  discount: ISaleStoreProductDiscount | null;
+  isValid: boolean;
+  isCompleted: boolean;
+  sku: string;
+  productItemId: string;
+  productItem?: IProductItem;
 }
 
 export interface ISaleHeader {
@@ -68,14 +116,28 @@ export interface ISaleHeaderBilling {
 
 export interface ISaleHeaderShipping {
   address: IAddress | null;
+  trackingNumber: string | null;
 }
 
 export interface ISaleBuyer {
   userId: string | null;
-  email: string;
+  // A customer may have no email: the sale is still recorded.
+  email: string | null;
   name: string;
   birthDate: Date | null;
-  gender: UsersEnum.Gender | null;
+  gender: PersonEnum.Gender | null;
   phoneNumber: IPhoneNumber | null;
   address: IAddress | null;
+  idNumber: string | null;
+  cpf: string | null;
+  cnpj: string | null;
+}
+
+export interface ISaleAmountNote {
+  amount: number;
+  note: string | null;
+}
+
+export interface ISaleStoreProductDiscount {
+  distributedAmount: number | null;
 }

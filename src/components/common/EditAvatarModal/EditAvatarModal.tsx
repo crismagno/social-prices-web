@@ -2,7 +2,8 @@ import "./styles.scss";
 
 import React, { useEffect, useState } from "react";
 
-import { Button, message, Modal, Upload } from "antd";
+import { App, Button, Modal, Upload } from "antd";
+import ImageEditUpload from "../ImageEditor/ImageEditUpload";
 import type { RcFile, UploadProps } from "antd/es/upload";
 import type { UploadFile } from "antd/es/upload/interface";
 
@@ -13,11 +14,12 @@ import {
 } from "@ant-design/icons";
 
 import useAuthData from "../../../data/context/auth/useAuthData";
-import { serviceMethodsInstance } from "../../../services/social-prices-api/ServiceMethods";
+import useLanguageData from "../../../data/context/language/useLanguageData";
+import { serviceMethodsInstance } from "../../../services/social-prices-api/service-methods";
 import IUser from "../../../shared/business/users/user.interface";
-import { getBase64 } from "../../../shared/utils/images/helper";
-import { getImageUrl } from "../../../shared/utils/images/url-images";
-import handleClientError from "../handleClientError/handleClientError";
+import { getBase64 } from "../../../shared/utils/images/images-helper";
+import { getImageUrl } from "../../../shared/utils/images/images-url";
+import handleClientError from "../HandleClientError/HandleClientError";
 
 interface Props {
   isVisible: boolean;
@@ -26,7 +28,9 @@ interface Props {
 }
 
 const EditAvatarModal: React.FC<Props> = ({ isVisible, onCancel, onOk }) => {
+  const { message } = App.useApp();
   const { updateUserSession, user } = useAuthData();
+  const { t } = useLanguageData();
 
   const getDefaultFile = (): UploadFile => {
     const defaultAvatarUrl: string = getImageUrl(user?.avatar!);
@@ -48,7 +52,7 @@ const EditAvatarModal: React.FC<Props> = ({ isVisible, onCancel, onOk }) => {
   const [previewTitle, setPreviewTitle] = useState<string>("");
 
   const [fileList, setFileList] = useState<UploadFile[]>(
-    user?.avatar ? [getDefaultFile()] : []
+    user?.avatar ? [getDefaultFile()] : [],
   );
 
   useEffect(() => {
@@ -69,7 +73,7 @@ const EditAvatarModal: React.FC<Props> = ({ isVisible, onCancel, onOk }) => {
     setPreviewImage(file.url || (file.preview as string));
     setPreviewOpen(true);
     setPreviewTitle(
-      file.name || file.url!.substring(file.url!.lastIndexOf("/") + 1)
+      file.name || file.url!.substring(file.url!.lastIndexOf("/") + 1),
     );
   };
 
@@ -79,7 +83,7 @@ const EditAvatarModal: React.FC<Props> = ({ isVisible, onCancel, onOk }) => {
 
   const handleSubmit = async (e: any) => {
     if (fileList.length === 0) {
-      message.error("Please select a image to avatar.");
+      message.error(t("profile.pleaseSelectImage"));
       return;
     }
 
@@ -122,7 +126,7 @@ const EditAvatarModal: React.FC<Props> = ({ isVisible, onCancel, onOk }) => {
   const uploadButton = (
     <div>
       <PlusOutlined />
-      <div style={{ marginTop: 8 }}>Upload</div>
+      <div style={{ marginTop: 8 }}>{t("common.upload")}</div>
     </div>
   );
 
@@ -138,21 +142,23 @@ const EditAvatarModal: React.FC<Props> = ({ isVisible, onCancel, onOk }) => {
       okButtonProps={{ hidden: true }}
       cancelButtonProps={{ hidden: true }}
       closable={!isSubmitting}
-      destroyOnClose
+      destroyOnHidden
     >
       <div className="content-edit-avatar-modal">
-        <Upload
-          action="https://run.mocky.io/v3/435e224c-44fb-4773-9faf-380c5e6a2188"
-          listType="picture-circle"
-          fileList={fileList}
-          onPreview={handlePreview}
-          onChange={handleChange}
-          className="avatar-uploader"
-          style={{ width: 100 }}
-          disabled={isSubmitting}
-        >
-          {fileList.length === 1 ? null : uploadButton}
-        </Upload>
+        <ImageEditUpload isRound>
+          <Upload
+            action="https://run.mocky.io/v3/435e224c-44fb-4773-9faf-380c5e6a2188"
+            listType="picture-circle"
+            fileList={fileList}
+            onPreview={handlePreview}
+            onChange={handleChange}
+            className="avatar-uploader"
+            style={{ width: 200 }}
+            disabled={isSubmitting}
+          >
+            {fileList.length === 1 ? null : uploadButton}
+          </Upload>
+        </ImageEditUpload>
 
         <div className="flex mt-8">
           <Button
@@ -161,7 +167,7 @@ const EditAvatarModal: React.FC<Props> = ({ isVisible, onCancel, onOk }) => {
             loading={isSubmitting}
           >
             <UploadOutlined />
-            Upload
+            {t("common.upload")}
           </Button>
 
           {user?.avatar && (
@@ -171,7 +177,7 @@ const EditAvatarModal: React.FC<Props> = ({ isVisible, onCancel, onOk }) => {
               loading={isSubmitting}
             >
               <DeleteOutlined />
-              Remove
+              {t("common.remove")}
             </Button>
           )}
         </div>

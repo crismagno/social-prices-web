@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
-import { Button, Col, message, Row } from "antd";
+import { App, Button, Col, Row, Select } from "antd";
 import moment from "moment";
 import { SubmitHandler, useForm } from "react-hook-form";
 import z from "zod";
@@ -11,44 +11,65 @@ import { SaveOutlined } from "@ant-design/icons";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import ContainerTitle from "../../../../../components/common/ContainerTitle/ContainerTitle";
-import FormInput from "../../../../../components/common/FormInput/FormInput";
-import { FormSelectOption } from "../../../../../components/common/FormSelect/FormSelect";
-import FormTextarea from "../../../../../components/common/FormTextarea/FormTextarea";
-import handleClientError from "../../../../../components/common/handleClientError/handleClientError";
+import handleClientError from "../../../../../components/common/HandleClientError/HandleClientError";
+import { InputCustomAntd } from "../../../../../components/custom/antd/InputCustomAntd/InputCustomAntd";
 import { SelectCustomAntd } from "../../../../../components/custom/antd/SelectCustomAntd/SelectCustomAntd";
+import { TextareaCustomAntd } from "../../../../../components/custom/antd/TextareaCustomAntd/TextareaCustomAntd";
 import useAuthData from "../../../../../data/context/auth/useAuthData";
-import { serviceMethodsInstance } from "../../../../../services/social-prices-api/ServiceMethods";
+import useLanguageData from "../../../../../data/context/language/useLanguageData";
+import { serviceMethodsInstance } from "../../../../../services/social-prices-api/service-methods";
+import PersonEnum from "../../../../../shared/business/shared/person/person.enum";
 import IUser from "../../../../../shared/business/users/user.interface";
-import UsersEnum from "../../../../../shared/business/users/users.enum";
 import DatesEnum from "../../../../../shared/utils/dates/dates.enum";
 
 interface Props {
   className?: string;
 }
 
-const formSchema = z.object({
-  name: z.string().nonempty("Name is required"),
-  birthDate: z.string().nonempty("Birth date is required"),
+const _baseFormSchema = z.object({
+  name: z.string().trim(),
+  birthDate: z.string(),
   gender: z.string().nullable(),
-  about: z.string().nullable(),
+  about: z.string().trim().nullable(),
+  idNumber: z.string().trim(),
+  cpf: z.string().trim(),
+  cnpj: z.string().trim(),
 });
 
-type TFormSchema = z.infer<typeof formSchema>;
+type TFormSchema = z.infer<typeof _baseFormSchema>;
 
 const ProfileEdit: React.FC<Props> = ({ className = "" }) => {
+  const { message } = App.useApp();
   const { user, updateUserSession } = useAuthData();
+  const { t } = useLanguageData()!;
+
+  const formSchema = useMemo(
+    () =>
+      z.object({
+        name: z.string().trim().nonempty(t("errors.nameRequired")),
+        birthDate: z.string().nonempty(t("errors.birthDateRequired")),
+        gender: z.string().nullable(),
+        about: z.string().trim().nullable(),
+        idNumber: z.string().trim(),
+        cpf: z.string().trim(),
+        cnpj: z.string().trim(),
+      }),
+    [t],
+  );
 
   const defaultValues: TFormSchema = {
     name: user?.name ?? "",
     birthDate: moment(user?.birthDate)
       .utc()
       .format(DatesEnum.Format.YYYYMMDD_DASHED),
-    gender: user?.gender ?? UsersEnum.Gender.OTHER,
+    gender: user?.gender ?? PersonEnum.Gender.OTHER,
     about: user?.about ?? null,
+    idNumber: user?.idNumber ?? "",
+    cpf: user?.cpf ?? "",
+    cnpj: user?.cnpj ?? "",
   };
 
   const {
-    register,
     handleSubmit,
     formState: { errors },
     control,
@@ -57,34 +78,37 @@ const ProfileEdit: React.FC<Props> = ({ className = "" }) => {
     resolver: zodResolver(formSchema),
   });
 
-  const [isSubmitting, setIsSUbmitting] = useState<boolean>(false);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
   const onSubmit: SubmitHandler<TFormSchema> = async (data: TFormSchema) => {
     try {
-      setIsSUbmitting(true);
+      setIsSubmitting(true);
 
       const response: IUser =
         await serviceMethodsInstance.usersServiceMethods.updateUser({
           birthDate: moment(data.birthDate).toDate(),
           name: data.name,
-          gender: data.gender as UsersEnum.Gender,
+          gender: data.gender as PersonEnum.Gender,
           about: data.about,
+          idNumber: data.idNumber || null,
+          cpf: data.cpf || null,
+          cnpj: data.cnpj || null,
         });
 
-      message.success("Your basic information was updated!");
+      message.success(t("profile.basicInfoUpdated"));
 
       updateUserSession(response);
     } catch (error) {
       handleClientError(error);
     } finally {
-      setIsSUbmitting(false);
+      setIsSubmitting(false);
     }
   };
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className={`w-full ${className}`}>
       <ContainerTitle
-        title="Profile"
+        title={t("navigation.profile")}
         className="mt-10"
         extraHeader={
           <Button
@@ -93,35 +117,27 @@ const ProfileEdit: React.FC<Props> = ({ className = "" }) => {
             onClick={handleSubmit(onSubmit)}
             icon={<SaveOutlined />}
           >
-            Save Profile
+            {t("profile.saveProfile")}
           </Button>
         }
       >
         <Row>
           <Col xs={24} md={8}>
-            <FormInput
-              label="Name"
-              placeholder={"Enter name"}
-              defaultValue={user?.name ?? ""}
-              register={register}
-              registerName="name"
-              registerOptions={{ required: true }}
+            <InputCustomAntd
+              controller={{ control, name: "name" }}
+              label={t("common.name")}
               errorMessage={errors.name?.message}
               maxLength={100}
+              placeholder={t("placeholders.enterName")}
             />
           </Col>
 
           <Col xs={24} md={8}>
-            <FormInput
-              label="Birth date"
+            <InputCustomAntd
+              controller={{ control, name: "birthDate" }}
+              label={t("customers.birthDate")}
               type="date"
-              placeholder={"Enter birth date"}
-              defaultValue={moment(user?.birthDate)
-                .utc()
-                .format(DatesEnum.Format.YYYYMMDD_DASHED)}
-              register={register}
-              registerName="birthDate"
-              registerOptions={{ required: true }}
+              placeholder={t("placeholders.enterBirthDate")}
               errorMessage={errors.birthDate?.message}
             />
           </Col>
@@ -129,27 +145,57 @@ const ProfileEdit: React.FC<Props> = ({ className = "" }) => {
           <Col xs={24} md={8}>
             <SelectCustomAntd<IUser>
               controller={{ control, name: "gender" }}
-              label="Gender"
+              label={t("customers.gender")}
               errorMessage={errors.gender?.message}
-              placeholder={"Select gender"}
+              placeholder={t("placeholders.selectGender")}
             >
-              {Object.keys(UsersEnum.Gender).map((gender: string) => (
-                <FormSelectOption key={gender} value={gender}>
-                  {UsersEnum.GenderLabels[gender as UsersEnum.Gender]}
-                </FormSelectOption>
+              {Object.keys(PersonEnum.Gender).map((gender: string) => (
+                <Select.Option key={gender} value={gender}>
+                  {t(PersonEnum.GenderLabels[gender as PersonEnum.Gender])}
+                </Select.Option>
               ))}
             </SelectCustomAntd>
           </Col>
         </Row>
 
         <Row>
+          <Col xs={24} md={8}>
+            <InputCustomAntd
+              controller={{ control, name: "idNumber" }}
+              label={t("common.idNumber")}
+              errorMessage={errors.idNumber?.message}
+              maxLength={50}
+              placeholder={t("placeholders.enterIdNumber")}
+            />
+          </Col>
+
+          <Col xs={24} md={8}>
+            <InputCustomAntd
+              controller={{ control, name: "cpf" }}
+              label={t("common.cpf")}
+              errorMessage={errors.cpf?.message}
+              maxLength={20}
+              placeholder={t("placeholders.enterCpf")}
+            />
+          </Col>
+
+          <Col xs={24} md={8}>
+            <InputCustomAntd
+              controller={{ control, name: "cnpj" }}
+              label={t("common.cnpj")}
+              errorMessage={errors.cnpj?.message}
+              maxLength={20}
+              placeholder={t("placeholders.enterCnpj")}
+            />
+          </Col>
+        </Row>
+
+        <Row>
           <Col xs={24}>
-            <FormTextarea
-              label="About"
-              placeholder={"Enter about"}
-              defaultValue={user?.about ?? ""}
-              register={register}
-              registerName="about"
+            <TextareaCustomAntd
+              controller={{ control, name: "about" }}
+              label={t("customers.about")}
+              placeholder={t("placeholders.enterAbout")}
               rows={2}
             />
           </Col>

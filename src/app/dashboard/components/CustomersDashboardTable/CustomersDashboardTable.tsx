@@ -1,21 +1,41 @@
-import { useState } from "react";
+import { useState } from 'react';
 
-import { Card, Image, Tag } from "antd";
-import moment from "moment";
+import {
+  Card,
+  Tag,
+} from 'antd';
+import moment from 'moment';
 
-import { PhoneNumbersTag } from "../../../../components/common/PhoneNumbersTag/PhoneNumbersTag";
-import TableCustomAntd2 from "../../../../components/custom/antd/TableCustomAntd2/TableCustomAntd2";
-import { ICustomer } from "../../../../shared/business/customers/customer.interface";
-import { IPhoneNumber } from "../../../../shared/business/interfaces/phone-number";
-import UsersEnum from "../../../../shared/business/users/users.enum";
-import DatesEnum from "../../../../shared/utils/dates/dates.enum";
-import { defaultAvatarImage } from "../../../../shared/utils/images/files-names";
-import { getImageUrl } from "../../../../shared/utils/images/url-images";
-import { createTableState } from "../../../../shared/utils/table/table-state";
-import { ITableStateRequest } from "../../../../shared/utils/table/table-state.interface";
-import { useFindCustomersByOwnerOfUserTableState } from "../../../customers/useFindCustomersByOwnerOfUserTableState";
+import {
+  ButtonCreateSale,
+} from '../../../../components/common/ButtonCreateSale/ButtonCreateSale';
+import {
+  ImageOrDefault,
+} from '../../../../components/common/ImageOrDefault/ImageOrDefault';
+import {
+  PhoneNumbersTag,
+} from '../../../../components/common/PhoneNumbersTag/PhoneNumbersTag';
+import TableCustomAntd2
+  from '../../../../components/custom/antd/TableCustomAntd2/TableCustomAntd2';
+import useLanguageData from '../../../../data/context/language/useLanguageData';
+import {
+  ICustomer,
+} from '../../../../shared/business/customers/customer.interface';
+import PersonEnum from '../../../../shared/business/shared/person/person.enum';
+import {
+  IPhoneNumber,
+} from '../../../../shared/business/shared/phone/phone-number.interface';
+import DatesEnum from '../../../../shared/utils/dates/dates.enum';
+import { createTableState } from '../../../../shared/utils/table/table-state';
+import {
+  ITableStateRequest,
+} from '../../../../shared/utils/table/table-state.interface';
+import {
+  useFindCustomersByOwnerOfUserTableState,
+} from '../../../customers/useFindCustomersByOwnerOfUserTableState';
 
 export const CustomersDashboardTable: React.FC = () => {
+  const { t } = useLanguageData();
   const [tableStateRequest, setTableStateRequest] = useState<
     ITableStateRequest<ICustomer> | undefined
   >(createTableState({ sort: { field: "createdAt", order: "ascend" } }));
@@ -24,7 +44,7 @@ export const CustomersDashboardTable: React.FC = () => {
     useFindCustomersByOwnerOfUserTableState(tableStateRequest);
 
   return (
-    <Card className="h-min-80 mt-5">
+    <Card className="h-min-80 mt-3" extra={<ButtonCreateSale />}>
       <TableCustomAntd2<ICustomer>
         rowKey={"_id"}
         dataSource={customers}
@@ -34,38 +54,22 @@ export const CustomersDashboardTable: React.FC = () => {
             dataIndex: "avatar",
             key: "avatar",
             align: "center",
-            render: (avatar: string | null) => {
-              if (!avatar) {
-                return (
-                  <Image
-                    width={50}
-                    height={50}
-                    src={defaultAvatarImage}
-                    alt="mainUrl"
-                    className="rounded-full"
-                  />
-                );
-              }
-
-              return (
-                <Image
-                  width={50}
-                  height={50}
-                  src={getImageUrl(avatar)}
-                  alt="mainUrl"
-                  className="rounded-full"
-                />
-              );
-            },
+            render: (avatar: string | null) => (
+              <ImageOrDefault
+                className="rounded-full"
+                width={50}
+                src={avatar}
+              />
+            ),
           },
           {
-            title: "Name",
+            title: t("common.name"),
             dataIndex: "name",
             key: "name",
             align: "center",
           },
           {
-            title: "Email",
+            title: t("common.email"),
             dataIndex: "email",
             key: "email",
             align: "center",
@@ -76,7 +80,7 @@ export const CustomersDashboardTable: React.FC = () => {
             ),
           },
           {
-            title: "Phone Numbers",
+            title: t("profile.phoneNumbers"),
             dataIndex: "phoneNumbers",
             key: "phoneNumbers",
             align: "center",
@@ -85,24 +89,26 @@ export const CustomersDashboardTable: React.FC = () => {
             ),
           },
           {
-            title: "Gender",
+            title: t("customers.gender"),
             dataIndex: "gender",
             key: "gender",
             align: "center",
-            filters: Object.keys(UsersEnum.Gender).map((gender: string) => ({
-              text: UsersEnum.GenderLabels[gender as UsersEnum.Gender],
+            filters: Object.keys(PersonEnum.Gender).map((gender: string) => ({
+              text: t(PersonEnum.GenderLabels[gender as PersonEnum.Gender]),
               value: gender,
             })),
-            render: (gender: UsersEnum.Gender | null) => (
+            render: (gender: PersonEnum.Gender | null) => (
               <Tag
-                color={UsersEnum.GenderColors[gender ?? UsersEnum.Gender.OTHER]}
+                color={
+                  PersonEnum.GenderColors[gender ?? PersonEnum.Gender.OTHER]
+                }
               >
-                {UsersEnum.GenderLabels[gender ?? UsersEnum.Gender.OTHER]}
+                {t(PersonEnum.GenderLabels[gender ?? PersonEnum.Gender.OTHER])}
               </Tag>
             ),
           },
           {
-            title: "Birth Date",
+            title: t("customers.birthDate"),
             dataIndex: "birthDate",
             key: "birthDate",
             align: "center",
@@ -111,13 +117,11 @@ export const CustomersDashboardTable: React.FC = () => {
               moment(birthDate).format(DatesEnum.Format.DDMMYYY),
           },
         ]}
-        search={{ placeholder: "Search customers.." }}
+        search={{ placeholder: t("customers.searchCustomers") }}
         loading={isLoading}
         tableStateRequest={tableStateRequest}
         setTableStateRequest={setTableStateRequest}
-        pagination={{
-          total,
-        }}
+        total={total}
       />
     </Card>
   );

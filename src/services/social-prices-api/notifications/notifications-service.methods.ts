@@ -5,31 +5,31 @@ import {
   ITableStateRequest,
   ITableStateResponse,
 } from "../../../shared/utils/table/table-state.interface";
-import ServiceMethodsBase from "../ServiceMethods.base";
+import ServiceMethodsBase from "../service-methods.base";
 import NotificationServiceEnum from "./notifications-service.enum";
 
 export default class NotificationsServiceMethods extends ServiceMethodsBase {
-  public async findById(notificationId: string): Promise<INotification> {
-    const response = await this._fetchAxios.get<INotification>(
+  public async findById(notificationId: string): Promise<INotification | null> {
+    const response = await this._fetchAxios.get<INotification | null>(
       `${
         this._socialPricesApiV1
       }${NotificationServiceEnum.Methods.FIND_BY_ID.replace(
         ":notificationId",
-        notificationId
+        notificationId,
       )}`,
       {
         headers: {
           "Content-Type": "application/json",
           Authorization: this.formatAuthorizationWithToken(),
         },
-      }
+      },
     );
 
     return response.data;
   }
 
   public async findByUserTableState(
-    tableState?: ITableStateRequest<INotification>
+    tableState?: ITableStateRequest<INotification>,
   ): Promise<ITableStateResponse<INotification[]>> {
     const response = await this._fetchAxios.post<
       ITableStateResponse<INotification[]>
@@ -41,7 +41,7 @@ export default class NotificationsServiceMethods extends ServiceMethodsBase {
           "Content-Type": "application/json",
           Authorization: this.formatAuthorizationWithToken(),
         },
-      }
+      },
     );
 
     return response.data;
@@ -55,7 +55,7 @@ export default class NotificationsServiceMethods extends ServiceMethodsBase {
           "Content-Type": "application/json",
           Authorization: this.formatAuthorizationWithToken(),
         },
-      }
+      },
     );
 
     return response.data;
@@ -72,7 +72,20 @@ export default class NotificationsServiceMethods extends ServiceMethodsBase {
           "Content-Type": "application/json",
           Authorization: this.formatAuthorizationWithToken(),
         },
-      }
+      },
+    );
+  }
+
+  public async updateAllToSeen(): Promise<void> {
+    await this._fetchAxios.post<void>(
+      `${this._socialPricesApiV1}${NotificationServiceEnum.Methods.UPDATE_ALL_TO_SEEN}`,
+      {},
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: this.formatAuthorizationWithToken(),
+        },
+      },
     );
   }
 }

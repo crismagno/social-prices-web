@@ -1,0 +1,285 @@
+/* The support page below its own words: questions and ways to talk. */
+.support {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 20px clamp(18px, 5vw, 56px) 80px;
+}
+
+.heading {
+  font-size: clamp(22px, 3vw, 30px);
+  margin: 40px 0 18px;
+}
+
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.question {
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--site-text) 6%, var(--site-bg));
+  border: 1px solid color-mix(in srgb, var(--site-text) 12%, transparent);
+  transition:
+    background 0.3s,
+    border-color 0.3s;
+}
+
+.question[open] {
+  border-color: var(--site-primary);
+  background: color-mix(in srgb, var(--site-primary) 8%, var(--site-bg));
+}
+
+.question summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  font-weight: 700;
+}
+
+.question summary::-webkit-details-marker {
+  display: none;
+}
+
+.question summary::after {
+  content: "+";
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--site-primary);
+  color: var(--site-on-primary, #fff);
+  font-weight: 700;
+  transition: rotate 0.3s;
+}
+
+.question[open] summary::after {
+  rotate: 45deg;
+}
+
+.answer {
+  margin: 0;
+  padding: 0 20px 20px;
+  opacity: 0.85;
+  white-space: pre-line;
+  animation: answerIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.contacts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@keyframes answerIn {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+  to {
+    translate: none;
+  }
+}
+
+/* The contact page: a form that writes to the store, and the ways to reach it. */
+/* Each --cf-* is what the owner chose for the box; unset, the usual look. */
+.contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: var(--cf-width, none);
+  padding: var(--cf-padding, clamp(18px, 3vw, 28px));
+  border-radius: var(--cf-radius, 22px);
+  background: var(
+    --cf-bg,
+    color-mix(in srgb, var(--site-text) 5%, var(--site-bg))
+  );
+  color: var(--cf-text, inherit);
+  border: 1px solid
+    var(--cf-border, color-mix(in srgb, var(--site-text) 12%, transparent));
+}
+
+.contactBoxBorderless {
+  border-color: transparent;
+}
+
+.contactBoxSoft {
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--site-text) 10%, transparent);
+}
+
+.contactBoxStrong {
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--site-text) 22%, transparent);
+}
+
+.contactRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.contactField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.contactField small {
+  font-weight: 400;
+  opacity: 0.65;
+}
+
+.contactField input,
+.contactField select,
+.contactField textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid
+    var(--cf-border, color-mix(in srgb, var(--site-text) 18%, transparent));
+  /* Rounder boxes get rounder fields, never rounder than the box. */
+  border-radius: min(12px, var(--cf-radius, 12px));
+  background: var(--cf-field-bg, var(--site-bg));
+  color: var(--cf-text, var(--site-text));
+  font: inherit;
+  font-weight: 400;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.contactField textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.contactField input:focus,
+.contactField select:focus,
+.contactField textarea:focus {
+  outline: none;
+  border-color: var(--site-primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--site-primary) 18%, transparent);
+}
+
+.contactError {
+  margin: 0;
+  font-size: 13px;
+  color: #d4380d;
+}
+
+.contactSend {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 13px 28px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--cf-btn-bg, var(--site-primary));
+  color: var(--cf-btn-text, var(--site-on-primary, #fff));
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 1.6, 0.4, 1),
+    box-shadow 0.25s;
+}
+
+.contactSend:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px
+    color-mix(in srgb, var(--cf-btn-bg, var(--site-primary)) 35%, transparent);
+}
+
+.contactSendIcon {
+  display: inline-flex;
+  font-size: 1.1em;
+}
+
+.contactSendSmall {
+  padding: 9px 18px;
+  font-size: 13px;
+}
+
+.contactSendLarge {
+  padding: 17px 38px;
+  font-size: 18px;
+}
+
+.contactSendRounded {
+  border-radius: 10px;
+}
+
+.contactSendSquare {
+  border-radius: 0;
+}
+
+.contactSendCenter {
+  align-self: center;
+}
+
+.contactSendEnd {
+  align-self: flex-end;
+}
+
+.contactSendFull {
+  align-self: stretch;
+}
+
+.contactSend:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.contactDone {
+  padding: clamp(24px, 4vw, 40px);
+  border-radius: 22px;
+  text-align: center;
+  background: color-mix(in srgb, var(--site-primary) 8%, var(--site-bg));
+  border: 1px solid color-mix(in srgb, var(--site-primary) 30%, transparent);
+}
+
+.contactDone p {
+  margin: 0 0 10px;
+}
+
+.contactDoneMark {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: var(--site-primary);
+  color: var(--site-on-primary, #fff);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.contactDoneTitle {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.contactGhost {
+  margin-top: 8px;
+  padding: 10px 20px;
+  border: 1px solid color-mix(in srgb, var(--site-text) 20%, transparent);
+  border-radius: 99px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}

@@ -1,0 +1,695 @@
+/* What every template shares: the reset of the page and the reveal on scroll. */
+.root {
+  background: var(--site-bg);
+  color: var(--site-text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* Clipped, not scrolled: a scrolling box here would stop anything inside
+     the page from sticking to the screen (a fixed or floating menu of tabs). */
+  overflow-x: clip;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(.root) *,
+:where(.root) *::before,
+:where(.root) *::after {
+  box-sizing: border-box;
+}
+
+:where(.root) img {
+  max-width: 100%;
+  display: block;
+}
+
+:where(.root) button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+:where(.root) button:disabled {
+  cursor: not-allowed;
+}
+
+:where(.root) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--site-primary);
+  outline-offset: 3px;
+}
+
+/* In the editor the page is a picture of itself: nothing is clickable. */
+.preview a,
+.preview button {
+  pointer-events: none;
+}
+
+/* A link to another page of the site works in the preview: it shows that page. */
+.preview a[href^="/site/"] {
+  pointer-events: auto;
+}
+
+/* A search works in the preview too: what it finds leads nowhere there. */
+.preview [data-site-search] button {
+  pointer-events: auto;
+}
+
+/* The short description of a product, the same letters in every template. */
+.productDescription {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  opacity: 0.75;
+}
+
+/* The years a product is for, the same small label in every template. */
+.productYearsRow {
+  display: block;
+  margin-top: 8px;
+  line-height: 1;
+}
+
+.productYears {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 99px;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.productYearsWord {
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.waiting {
+  opacity: 0;
+}
+
+/* A block coming into view, each template choosing how. */
+.shown {
+  animation: revealUp 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.shown[data-effect="left"] {
+  animation-name: revealLeft;
+}
+
+.shown[data-effect="right"] {
+  animation-name: revealRight;
+}
+
+.shown[data-effect="zoom"] {
+  animation-name: revealZoom;
+}
+
+.shown[data-effect="blur"] {
+  animation-name: revealBlur;
+  animation-duration: 1.1s;
+}
+
+/*
+ * Inside a block, its parts (photo, name, price, button…) come in one after
+ * the other, so the block assembles itself. Only position, scale and opacity
+ * move — never "transform" — so the hovers of each template keep working.
+ */
+.root [data-part="0"],
+.root [data-intro="0"] {
+  --part: 0;
+}
+.root [data-part="1"],
+.root [data-intro="1"] {
+  --part: 1;
+}
+.root [data-part="2"],
+.root [data-intro="2"] {
+  --part: 2;
+}
+.root [data-part="3"],
+.root [data-intro="3"] {
+  --part: 3;
+}
+.root [data-part="4"],
+.root [data-intro="4"] {
+  --part: 4;
+}
+
+.waiting [data-part] {
+  opacity: 0;
+}
+
+.shown [data-part] {
+  animation: partIn 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--reveal-delay, 0s) + 0.18s + var(--part) * 0.11s);
+}
+
+/* The entrance assembles itself as the page opens. */
+.root [data-intro] {
+  animation: introIn 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(0.15s + var(--part) * 0.13s);
+}
+
+/* A picture or a name that opens the details of its product. */
+.root [data-product-open] {
+  cursor: pointer;
+}
+
+.root [data-product-open]:focus-visible {
+  outline: 2px solid var(--site-primary);
+  outline-offset: 3px;
+}
+
+/* A light that crosses a picture or a button under the pointer. */
+.root [data-shine] {
+  position: relative;
+  overflow: hidden;
+}
+
+.root [data-shine]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 70%
+  );
+  translate: -120% 0;
+  transition: translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.root [data-shine]:hover::after,
+.root [data-card]:hover [data-shine]::after {
+  translate: 120% 0;
+}
+
+/* The links of the top menu: a line grows under the one pointed at. */
+.root [data-navlink] {
+  position: relative;
+}
+
+.root [data-navlink]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  scale: 0 1;
+  transform-origin: left center;
+  transition: scale 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.root [data-navlink]:hover::after,
+.root [data-navlink]:focus-visible::after {
+  scale: 1 1;
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    translate: 0 34px;
+  }
+  to {
+    translate: none;
+  }
+}
+
+@keyframes revealLeft {
+  from {
+    opacity: 0;
+    translate: -60px 0;
+  }
+  to {
+    translate: none;
+  }
+}
+
+@keyframes revealRight {
+  from {
+    opacity: 0;
+    translate: 60px 0;
+  }
+  to {
+    translate: none;
+  }
+}
+
+@keyframes revealZoom {
+  from {
+    opacity: 0;
+    scale: 0.88;
+  }
+  to {
+    scale: none;
+  }
+}
+
+@keyframes revealBlur {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    translate: 0 16px;
+  }
+  to {
+    filter: none;
+    translate: none;
+  }
+}
+
+@keyframes partIn {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+    scale: 0.96;
+  }
+  to {
+    translate: none;
+    scale: none;
+  }
+}
+
+@keyframes introIn {
+  from {
+    opacity: 0;
+    translate: 0 26px;
+    filter: blur(6px);
+  }
+  to {
+    translate: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .waiting,
+  .waiting [data-part] {
+    opacity: 1;
+  }
+}
+
+/* A site that sells nothing: no "add" buttons anywhere (the cart is off too). */
+.salesOff [data-cart-add] {
+  display: none !important;
+}
+
+/* The images the owner reshaped, by place: see siteImageStyleProps. */
+.imgProductShape [data-photo="product"],
+.imgProductShape [data-photo-card="product"] {
+  border-radius: var(--img-product-radius) !important;
+}
+
+/* The whole product card takes the shape: what is inside it is cut to it. */
+.imgProductShape [data-photo-card="product"] {
+  overflow: hidden !important;
+}
+
+/* What draws the picture inside takes the same outline, frame and all. */
+.imgProductShape [data-photo="product"] > img,
+.imgProductShape [data-photo="product"] > [style*="background-image"] {
+  border-radius: inherit !important;
+}
+
+.imgProductRatio [data-photo="product"] {
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: var(--img-product-ratio) !important;
+}
+
+.imgProductRatio [data-photo="product"] > img,
+.imgProductRatio [data-photo="product"] > [style*="background-image"] {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+.imgSectionShape [data-photo="section"],
+.imgSectionShape [data-photo-card="section"] {
+  border-radius: var(--img-section-radius) !important;
+}
+
+/* What draws the picture inside takes the same outline, frame and all. */
+.imgSectionShape [data-photo="section"] > img,
+.imgSectionShape [data-photo="section"] > [style*="background-image"] {
+  border-radius: inherit !important;
+}
+
+.imgSectionRatio [data-photo="section"] {
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: var(--img-section-ratio) !important;
+}
+
+.imgSectionRatio [data-photo="section"] > img,
+.imgSectionRatio [data-photo="section"] > [style*="background-image"] {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+.imgBlockShape [data-photo="block"],
+.imgBlockShape [data-photo-card="block"] {
+  border-radius: var(--img-block-radius) !important;
+}
+
+/* What draws the picture inside takes the same outline, frame and all. */
+.imgBlockShape [data-photo="block"] > img,
+.imgBlockShape [data-photo="block"] > [style*="background-image"] {
+  border-radius: inherit !important;
+}
+
+.imgBlockRatio [data-photo="block"] {
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: var(--img-block-ratio) !important;
+}
+
+.imgBlockRatio [data-photo="block"] > img,
+.imgBlockRatio [data-photo="block"] > [style*="background-image"] {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+/* The owner hid the heading of the products section. */
+.productsTitleOff [data-products-title] {
+  display: none !important;
+}
+
+/* The wrapper that says so takes no room of its own. */
+.salesWrap {
+  display: contents;
+}
+
+/*
+ * The entrance, wherever the page puts it. The owner's own colours for it
+ * win over the template's, whichever template draws it: each rule applies
+ * only when that colour was set.
+ */
+.heroPart[data-hero-colors~="bg"] {
+  background: var(--hero-bg) !important;
+}
+
+.heroPart[data-hero-colors~="bg"] [data-hero="veil"] {
+  background: color-mix(in srgb, var(--hero-bg) 68%, transparent) !important;
+}
+
+.heroPart[data-hero-colors~="text"] {
+  color: var(--hero-text) !important;
+}
+
+.heroPart[data-hero-colors~="text"]
+  :is(h1, h1 *, p, div[data-intro], span[data-intro]) {
+  color: var(--hero-text) !important;
+  -webkit-text-fill-color: var(--hero-text) !important;
+  background-image: none !important;
+}
+
+.heroPart[data-hero-colors~="btn"] [data-hero="cta"] {
+  background: var(--hero-btn) !important;
+  border-color: var(--hero-btn) !important;
+  color: var(--hero-btn-text) !important;
+  -webkit-text-fill-color: var(--hero-btn-text) !important;
+}
+
+.heroPart[data-hero-colors~="btn"] [data-hero="cta-outline"] {
+  border-color: var(--hero-btn) !important;
+  color: var(--hero-btn) !important;
+  -webkit-text-fill-color: var(--hero-btn) !important;
+}
+
+/*
+ * The title the owner hid: out of sight in whichever template draws it, and
+ * still read by a screen reader or a search engine.
+ */
+.heroPart[data-hero-title="off"] h1 {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* The title the owner left empty: no room is kept for it. */
+.heroPart[data-hero-title="none"] h1 {
+  display: none !important;
+}
+
+/*
+ * How much of the template's wash of colour lies over the photo, with its
+ * fading foot, whichever template draws them: the owner's own measure. At
+ * none, the photo is as it is.
+ */
+.heroPart[data-hero-veil] :is([data-hero="veil"], [data-hero="fade"]) {
+  opacity: var(--hero-veil) !important;
+}
+
+/*
+ * Under a clean header, which lies over the top of the page, the entrance
+ * keeps its words clear of it: the header's height is added above them. A
+ * template whose entrance has a top padding of its own says so in
+ * `--hero-pad-top`.
+ */
+.root .heroPart {
+  padding-top: calc(
+    var(--hero-pad-top, 0px) + var(--site-header-over, 0px) +
+      var(--hero-space-top, 0px)
+  );
+  /* The room the owner added on the other sides, over the template's own. */
+  padding-right: calc(var(--hero-pad-x, 0px) + var(--hero-space-right, 0px));
+  padding-bottom: calc(
+    var(--hero-pad-bottom, 0px) + var(--hero-space-bottom, 0px)
+  );
+  padding-left: calc(var(--hero-pad-x, 0px) + var(--hero-space-left, 0px));
+}
+
+/* The paragraph the owner added: a little apart from the subtitle. */
+.heroExtraText {
+  margin-top: 12px;
+  white-space: pre-line;
+}
+
+/* The second button of the entrance, beside the main one. */
+/* The two buttons of the entrance: one row, a small gap, as many lines as
+   the width needs. Inline, so it follows the template's own alignment. */
+.heroButtons {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+/* The template's own spacing around its button now belongs to the row:
+   a template that spaces its button spaces the row instead. */
+.heroButtons > a {
+  margin: 0 !important;
+}
+
+.heroSecond {
+  margin-left: 0;
+}
+
+.heroSecondOutline {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 1.5px solid currentColor !important;
+  color: inherit !important;
+}
+
+@media (max-width: 520px) {
+  .heroButtons {
+    gap: 10px;
+  }
+}
+
+/*
+ * The typeface the owner chose for the titles: the headings, and what a
+ * template marks as written in its display face. See SiteFonts.
+ */
+.fontHeading.fontHeading :is(h1, h2, h3, h4),
+.fontHeading.fontHeading :global(.site-display) {
+  font-family: var(--site-font-heading);
+}
+
+/*
+ * A colour and a typeface for each kind of text, when the owner set one: see
+ * SiteFonts. The root lists the kinds that have one, so a kind left alone gets
+ * no rule. Every rule weighs the same (the class three times, `:where` for the
+ * rest), enough to pass the templates' own, and the order below decides
+ * between two kinds on one element: the general ones first, a button last.
+ * A title often writes its words inside a span with a colour of its own (a
+ * marker, a highlight), so those follow the title. A colour set on one text
+ * in particular (inline) still wins.
+ */
+.textStyles.textStyles[data-text-color~="paragraph"] :where(p) {
+  color: var(--site-tc-paragraph);
+}
+
+.textStyles.textStyles[data-text-font~="paragraph"] :where(p) {
+  font-family: var(--site-tf-paragraph);
+}
+
+.textStyles.textStyles[data-text-color~="heading"]
+  :where(
+    h1,
+    h2,
+    h3,
+    h4,
+    :global(.site-display),
+    :is(h1, h2, h3, h4) :is(span, em, strong, mark)
+  ) {
+  color: var(--site-tc-heading);
+}
+
+.textStyles.textStyles[data-text-font~="heading"]
+  :where(
+    h1,
+    h2,
+    h3,
+    h4,
+    :global(.site-display),
+    :is(h1, h2, h3, h4) :is(span, em, strong, mark)
+  ) {
+  font-family: var(--site-tf-heading);
+}
+
+.textStyles.textStyles[data-text-color~="link"]
+  :where(a:not([data-site-text], [data-navlink])) {
+  color: var(--site-tc-link);
+}
+
+.textStyles.textStyles[data-text-font~="link"]
+  :where(a:not([data-site-text], [data-navlink])) {
+  font-family: var(--site-tf-link);
+}
+
+.textStyles.textStyles[data-text-color~="header"]
+  :where(
+    [data-site-text="header"],
+    [data-site-text="header"] :is(a, button, span, strong)
+  ) {
+  color: var(--site-tc-header);
+}
+
+.textStyles.textStyles[data-text-font~="header"]
+  :where(
+    [data-site-text="header"],
+    [data-site-text="header"] :is(a, button, span, strong)
+  ) {
+  font-family: var(--site-tf-header);
+}
+
+.textStyles.textStyles[data-text-color~="footer"]
+  :where(
+    [data-site-text="footer"],
+    [data-site-text="footer"] :is(a, p, span, strong, li, h2, h3, h4)
+  ) {
+  color: var(--site-tc-footer);
+}
+
+.textStyles.textStyles[data-text-font~="footer"]
+  :where(
+    [data-site-text="footer"],
+    [data-site-text="footer"] :is(a, p, span, strong, li, h2, h3, h4)
+  ) {
+  font-family: var(--site-tf-footer);
+}
+
+.textStyles.textStyles[data-text-color~="price"]
+  :where([data-site-text="price"], [data-site-text="price"] *) {
+  color: var(--site-tc-price);
+}
+
+.textStyles.textStyles[data-text-font~="price"]
+  :where([data-site-text="price"], [data-site-text="price"] *) {
+  font-family: var(--site-tf-price);
+}
+
+.textStyles.textStyles[data-text-color~="button"]
+  :where([data-site-text="button"], [data-site-text="button"] *) {
+  color: var(--site-tc-button);
+}
+
+.textStyles.textStyles[data-text-font~="button"]
+  :where([data-site-text="button"], [data-site-text="button"] *) {
+  font-family: var(--site-tf-button);
+}
+
+/*
+ * A backdrop behind the whole site (see SiteBackdrop): the page lets it
+ * show. Its own colour goes see-through, and so does everything the templates
+ * build from that colour, which become panes of it over the backdrop; what
+ * must stay whole reads `--site-bg-solid`.
+ */
+.backdropOn > .root {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  --site-bg: color-mix(
+    in srgb,
+    var(--site-bg-solid) var(--backdrop-pane, 62%),
+    transparent
+  ) !important;
+}
+
+/*
+ * An entrance with no image of its own shows the backdrop too, and nothing
+ * else over it: its veil, and whatever a template lays behind the words as
+ * decoration (washes of colour, a fade into the page), which are its empty
+ * layers. With them the entrance would look like a band of its own.
+ */
+.backdropOn .heroPart[data-hero-bare]:not([data-hero-colors~="bg"]),
+.backdropOn
+  .heroPart[data-hero-bare]:not([data-hero-colors~="bg"])
+  [data-hero="veil"] {
+  background: transparent !important;
+}
+
+.backdropOn .heroPart[data-hero-bare]:not([data-hero-colors~="bg"]) > :empty {
+  display: none !important;
+}
+
+.backdropOn .heroPart[data-hero-bare]:not([data-hero-colors~="bg"])::before,
+.backdropOn .heroPart[data-hero-bare]:not([data-hero-colors~="bg"])::after {
+  content: none !important;
+}

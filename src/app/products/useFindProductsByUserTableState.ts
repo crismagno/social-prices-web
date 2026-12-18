@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 
-import handleClientError from "../../components/common/handleClientError/handleClientError";
-import { serviceMethodsInstance } from "../../services/social-prices-api/ServiceMethods";
+import handleClientError from "../../components/common/HandleClientError/HandleClientError";
+import { serviceMethodsInstance } from "../../services/social-prices-api/service-methods";
 import { IProduct } from "../../shared/business/products/products.interface";
 import {
   ITableStateRequest,
@@ -31,7 +31,12 @@ export const useFindProductsByUserTableState = (
           tableState
         );
 
-      setProducts(response.data);
+      if (tableState?.useConcat) {
+        setProducts((value) => [...value, ...response.data]);
+      } else {
+        setProducts(response.data);
+      }
+
       setTotal(response.total);
     } catch (error: any) {
       handleClientError(error);

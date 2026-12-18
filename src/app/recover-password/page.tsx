@@ -2,16 +2,25 @@
 
 import { useState } from "react";
 
-import { message } from "antd";
+import { App } from "antd";
 import { useRouter } from "next/navigation";
 
 import AuthInput from "../../components/common/AuthInput/AuthInput";
+import Avatar from "../../components/common/Avatar/Avatar";
 import ButtonCommon from "../../components/common/ButtonCommon/ButtonCommon";
 import HrCustom from "../../components/common/HrCustom/HrCustom";
 import Loading from "../../components/common/Loading/Loading";
-import { serviceMethodsInstance } from "../../services/social-prices-api/ServiceMethods";
+import { Logo1 } from "../../components/common/Logo/Logo1";
+import useAuthData from "../../data/context/auth/useAuthData";
+import useLanguageData from "../../data/context/language/useLanguageData";
+import { serviceMethodsInstance } from "../../services/social-prices-api/service-methods";
 
 export default function RecoverPasswordPage() {
+  const { user } = useAuthData();
+
+  const { t } = useLanguageData();
+
+  const { message } = App.useApp();
   const router = useRouter();
 
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
@@ -33,7 +42,7 @@ export default function RecoverPasswordPage() {
 
       if (!email.trim()) {
         setCodeValue("");
-        message.warning("Please fill email.");
+        message.warning(t("auth.pleaseFillEmail"));
         return;
       }
 
@@ -43,9 +52,9 @@ export default function RecoverPasswordPage() {
 
       setIsSentRecoverPassword(true);
 
-      message.success("Code to recover password was sent to your email.");
+      message.success(t("auth.codeToRecoverPasswordSent"));
     } catch (error: any) {
-      message.error("Error when attempt send recover password code.");
+      message.error(t("auth.errorSendRecoverPasswordCode"));
     } finally {
       setIsSubmitting(false);
     }
@@ -58,7 +67,7 @@ export default function RecoverPasswordPage() {
       setIsSubmitting(true);
 
       if (!email.trim() || !codeValue.trim() || !newPassword.trim()) {
-        message.warning("Please fill input values.");
+        message.warning(t("auth.pleaseFillInputValues"));
         return;
       }
 
@@ -68,11 +77,11 @@ export default function RecoverPasswordPage() {
         newPassword,
       });
 
-      message.success("Your password has been reset.");
+      message.success(t("auth.passwordHasBeenReset"));
 
       router.back();
     } catch (error: any) {
-      message.error("Error when attempt recover password.");
+      message.error(t("auth.errorRecoverPassword"));
     } finally {
       setIsSubmitting(false);
     }
@@ -80,23 +89,29 @@ export default function RecoverPasswordPage() {
 
   return (
     <div
-      className="h-screen w-screen flex flex-col justify-center items-center 
-        bg-gradient-to-r from-blue-100 to-slate-200"
+      className="h-screen w-screen flex flex-col justify-between items-center 
+        bg-gradient-to-r from-blue-100 to-slate-200 dark:from-ink-925 dark:to-ink-850"
     >
+      <div />
+
       <div className="flex flex-col justify-center items-center lg:w-1/4 md:w-1/2">
         <div
           className="flex flex-col justify-center items-center 
           w-full h-full p-3 shadow-2xl bg-white rounded-lg"
         >
-          <span className="text-lg text-center mt-6">Recover Password</span>
+          <span className="text-lg text-center mt-6 mb-4">
+            {t("auth.recoverPassword")}
+          </span>
+
+          <Avatar src={user?.avatar} alt="Image logo" width={100} />
 
           <form onSubmit={handleSendRecoverPasswordCode} className="w-full">
             <AuthInput
               value={email}
               onChange={setEmail}
-              placeholder="Type your email"
+              placeholder={t("auth.typeYourEmail")}
               disabled={isSubmitting}
-              label="Email"
+              label={t("common.email")}
               divClassName="w-full"
             />
 
@@ -108,7 +123,7 @@ export default function RecoverPasswordPage() {
               {isSubmitting ? (
                 <Loading height={30} width={30} />
               ) : (
-                "Send recover password code"
+                t("auth.sendRecoverPasswordCode")
               )}
             </button>
           </form>
@@ -120,18 +135,18 @@ export default function RecoverPasswordPage() {
               <AuthInput
                 value={codeValue}
                 onChange={setCodeValue}
-                placeholder="Type code value"
+                placeholder={t("auth.typeCodeValue")}
                 disabled={isSubmitting}
-                label="Code"
+                label={t("auth.code")}
                 divClassName="w-full"
               />
 
               <AuthInput
                 value={newPassword}
                 onChange={setNewPassword}
-                placeholder="Type your new password"
+                placeholder={t("auth.typeYourNewPassword")}
                 disabled={isSubmitting}
-                label="New Password"
+                label={t("auth.newPassword")}
                 divClassName="w-full"
                 type="password"
                 useShowPassword
@@ -148,7 +163,7 @@ export default function RecoverPasswordPage() {
                   width: 30,
                 }}
               >
-                Recover
+                {t("auth.recover")}
               </ButtonCommon>
             </form>
           )}
@@ -162,9 +177,13 @@ export default function RecoverPasswordPage() {
           disabled={isSubmitting}
           color="primary"
         >
-          Go Back
+          {t("common.goBack")}
         </ButtonCommon>
       </div>
+
+      <footer>
+        <Logo1 size={50} />
+      </footer>
     </div>
   );
 }
