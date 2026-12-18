@@ -19,6 +19,7 @@ export const useGetSalesSummaryByUserTableState = (
       shipping: 0,
       subtotal: 0,
       tax: 0,
+      additionalCharges: 0,
       totalFinal: 0,
       statusCounts: {},
       typeCounts: {},

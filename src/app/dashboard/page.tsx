@@ -20,13 +20,13 @@ export default function DashboardPage() {
     <Layout subtitle={t("dashboard.subtitle")} title={t("dashboard.title")}>
       <DashboardOverview />
 
-      <DashboardEarnings />
-
-      <SalesBalance />
+      <SalesBalance showSalesInProgress />
 
       <SalesChartsStatistics />
 
       <SalesChart cardClassName="mt-2" />
+
+      <DashboardEarnings />
     </Layout>
   );
 }

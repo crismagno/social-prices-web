@@ -19,6 +19,8 @@ import {
 import ServiceMethodsBase from "../service-methods.base";
 import CompleteMultipleSalesManualDto from "./dto/completeMultipleSalesManual.dto";
 import CreateSaleDto from "./dto/createSale.dto";
+import UpdateMultipleSalesPaymentStatusManualDto from "./dto/updateMultipleSalesPaymentStatusManual.dto";
+import UpdateMultipleSalesStatusManualDto from "./dto/updateMultipleSalesStatusManual.dto";
 import UpdateSaleDto from "./dto/updateSale.dto";
 import UpdateSaleCustomerManualDto from "./dto/updateSaleCustomerManual.dto";
 import UpdateSalePaymentStatusManualDto from "./dto/updateSalePaymentStatusManual.dto";
@@ -321,6 +323,36 @@ export default class SalesServiceMethods extends ServiceMethodsBase {
     );
 
     return response.data;
+  }
+
+  public async updateMultipleSalesStatusManual(
+    updateMultipleSalesStatusManualDto: UpdateMultipleSalesStatusManualDto,
+  ): Promise<void> {
+    await this._fetchAxios.put<void>(
+      `${this._socialPricesApiV1}${SalesServiceEnum.Methods.UPDATE_MULTIPLE_SALES_STATUS_MANUAL}`,
+      updateMultipleSalesStatusManualDto,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: this.formatAuthorizationWithToken(),
+        },
+      },
+    );
+  }
+
+  public async updateMultipleSalesPaymentStatusManual(
+    updateMultipleSalesPaymentStatusManualDto: UpdateMultipleSalesPaymentStatusManualDto,
+  ): Promise<void> {
+    await this._fetchAxios.put<void>(
+      `${this._socialPricesApiV1}${SalesServiceEnum.Methods.UPDATE_MULTIPLE_SALES_PAYMENT_STATUS_MANUAL}`,
+      updateMultipleSalesPaymentStatusManualDto,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: this.formatAuthorizationWithToken(),
+        },
+      },
+    );
   }
 
   public async updatePaymentStatusManual(

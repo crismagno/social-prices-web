@@ -149,7 +149,7 @@ export interface IStoreSiteBlock {
 }
 
 /** Sections of the whole site, every page together. */
-export const MAX_BLOCKS: number = 60;
+export const MAX_BLOCKS: number = 200;
 export const MAX_SECTION_BUTTONS: number = 20;
 /** The most sections one item of a menu of tabs shows. */
 export const MAX_TAB_SECTIONS: number = 12;
