@@ -40,6 +40,15 @@ import Urls from "../../../shared/common/routes-app/routes-app";
 import brazilStates from "../../../shared/utils/mock-data/brazil-states.json";
 import { serviceMethodsInstance } from "../../../services/social-prices-api/service-methods";
 import handleClientError from "../../common/HandleClientError/HandleClientError";
+import ChargeRulesEnum from "../../../shared/business/charge-rules/charge-rules.enum";
+import {
+  IChargeLine,
+  IShippingResult,
+  IShippingRule,
+  ITaxRule,
+} from "../../../shared/business/charge-rules/charge-rules.interface";
+import { calculateShipping } from "../../../shared/business/charge-rules/shipping-calculator";
+import { calculateTax } from "../../../shared/business/charge-rules/tax-calculator";
 import { cssUrl, formatSiteMoney } from "./site-format";
 import styles from "./SiteCart.module.css";
 import SiteThemeVars from "./SiteThemeVars";
@@ -48,6 +57,11 @@ import useSiteT from "./useSiteT";
 import { richTextToPlain } from "../../../shared/utils/rich-text/rich-text";
 
 interface Props {
+  /** The store the site sells for: the rules of one store are read by it. */
+  storeId?: string;
+  /** The rules an order pays by; none when the site charges none. */
+  shippingRules?: IShippingRule[];
+  taxRules?: ITaxRule[];
   slug: string;
   theme: IStoreSiteTheme;
   products: IPublicSiteProduct[];
@@ -134,6 +148,9 @@ const SiteCart = ({
   variant = "drawer",
   homeUrl,
   brandName,
+  storeId,
+  shippingRules,
+  taxRules,
 }: Props) => {
   const t = useSiteT();
 
@@ -143,13 +160,25 @@ const SiteCart = ({
 
   const [form] = Form.useForm<ICheckoutValues>();
 
-  const { fields: modes, look } = siteCheckoutOf(checkout);
+  const {
+    fields: modes,
+    look,
+    isShippingCharged,
+    isTaxCharged,
+  } = siteCheckoutOf(checkout);
 
   // The owner may keep the cart to a list: then a product does not open.
   const openProduct = look.isProductOpened ? onProductOpen : undefined;
 
+  // A site that charges shipping does not arrange it later: its default words
+  // say where the amount comes from. The owner's own words are kept.
   const shippingNote: string | null = look.isShippingNoteShown
-    ? (look.shippingNote ?? t("storeSite.cart.shippingNote"))
+    ? (look.shippingNote ??
+      t(
+        isShippingCharged
+          ? "storeSite.cart.shippingAtCheckout"
+          : "storeSite.cart.shippingNote",
+      ))
     : null;
 
   const typed: Partial<ICheckoutValues> | undefined = Form.useWatch([], form);
@@ -257,8 +286,59 @@ const SiteCart = ({
   // What the discounts of the products and the promo code take off, and what
   // is left to pay. The
   // order works it out again on the server: this is what the visitor is told.
+  // What the order pays besides its products, by the rules of the store. The
+  // order works it out again on the server: this is what the visitor is told.
+  const chargeLines: IChargeLine[] = cart.lines.map(
+    (line: ISiteCartLine): IChargeLine => ({
+      productId: line.product._id,
+      storeId: storeId ?? null,
+      price: line.quantity > 0 ? line.lineTotal / line.quantity : 0,
+      quantity: line.quantity,
+      discount: line.discount,
+    }),
+  );
+
+  const taxAmount: number = isTaxCharged
+    ? calculateTax({
+        rules: taxRules ?? [],
+        lines: chargeLines,
+        channel: ChargeRulesEnum.Channel.SITE,
+      }).amount
+    : 0;
+
+  // Shipping is known once there is somewhere to deliver to; an order with no
+  // address is handed over by the store and pays none.
+  const isAddressTyped: boolean =
+    isAddressNeeded && !!typed?.city?.trim() && !!typed?.stateCode;
+
+  const shipping: IShippingResult | null =
+    isShippingCharged && step === "checkout" && isAddressTyped
+      ? calculateShipping({
+          rules: shippingRules ?? [],
+          lines: chargeLines,
+          address: {
+            stateCode: typed?.stateCode ?? null,
+            city: typed?.city ?? null,
+            zip: typed?.zip ?? null,
+            street: typed?.address1 ?? null,
+          },
+          channel: ChargeRulesEnum.Channel.SITE,
+          isDelivery: true,
+        })
+      : null;
+
+  const isNotDeliverable: boolean = !!shipping && !shipping.isDeliverable;
+
+  const shippingAmount: number = shipping?.isDeliverable ? shipping.amount : 0;
+
+  const totalToPay: number =
+    Math.round((cart.total + taxAmount + shippingAmount) * 100) / 100;
+
   const renderDiscount = () =>
-    cart.discount > 0 || cart.promoCodeDiscount > 0 ? (
+    cart.discount > 0 ||
+    cart.promoCodeDiscount > 0 ||
+    taxAmount > 0 ||
+    !!shipping ? (
       <>
         {cart.discount > 0 && (
           <div className={styles.summaryRow}>
@@ -272,9 +352,33 @@ const SiteCart = ({
             <span>- {formatSiteMoney(cart.promoCodeDiscount)}</span>
           </div>
         )}
+        {taxAmount > 0 && (
+          <div className={styles.summaryRow}>
+            <span>{t("storeSite.cart.tax")}</span>
+            <span>+ {formatSiteMoney(taxAmount)}</span>
+          </div>
+        )}
+        {shipping?.isDeliverable && (
+          <div className={styles.summaryRow}>
+            <span>{t("storeSite.cart.shipping")}</span>
+            <span>
+              {shipping.amount > 0
+                ? `+ ${formatSiteMoney(shipping.amount)}`
+                : t("storeSite.cart.shippingFree")}
+            </span>
+          </div>
+        )}
+        {isNotDeliverable && (
+          <Alert
+            style={{ margin: "8px 0" }}
+            type="warning"
+            showIcon
+            message={t("storeSite.cart.notDeliverable")}
+          />
+        )}
         <div className={styles.summary}>
           <span>{t("storeSite.cart.totalToPay")}</span>
-          <span>{formatSiteMoney(cart.total)}</span>
+          <span>{formatSiteMoney(totalToPay)}</span>
         </div>
       </>
     ) : null;
@@ -365,6 +469,9 @@ const SiteCart = ({
       if (body?.code === StoreSitesEnum.ErrorCodes.ORDER_ITEMS_UNAVAILABLE) {
         setRefusedIds(Array.isArray(body.productIds) ? body.productIds : []);
         setStep("cart");
+      } else if (body?.code === "SITE_ORDER_NOT_DELIVERABLE") {
+        // The store changed where it delivers while this page was open.
+        handleClientError(t("storeSite.cart.notDeliverable"), 6);
       } else if (body?.code === "SITE_ORDER_PROMO_CODE_INVALID") {
         // The store turned the code off while this page was open: the cart
         // goes back to its price without it before anything is sent.
@@ -957,6 +1064,7 @@ const SiteCart = ({
               block
               htmlType="submit"
               loading={isSending}
+              disabled={isNotDeliverable}
             >
               {t("storeSite.checkout.send")}
             </Button>

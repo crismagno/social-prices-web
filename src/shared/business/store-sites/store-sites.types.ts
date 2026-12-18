@@ -1,3 +1,7 @@
+import {
+  IShippingRule,
+  ITaxRule,
+} from "../charge-rules/charge-rules.interface";
 import { IPriceRule } from "../price-rules/price-rules.interface";
 import { IProductYearRange } from "../products/products.interface";
 import { IStoreSite } from "./store-site.interface";
@@ -68,6 +72,10 @@ export interface IPublicStoreSite {
    * server, so what is shown here is only what the visitor will be charged.
    */
   discounts?: IPriceRule[];
+  /** The shipping rules the cart applies; empty when the site charges none. */
+  shippingRules?: IShippingRule[];
+  /** The tax rules the cart applies; empty when the site charges none. */
+  taxRules?: ITaxRule[];
 }
 
 export interface ISiteOrderAddress {

@@ -150,6 +150,8 @@
     "employees": "Employees",
     "promoCodes": "Promo Codes",
     "discounts": "Discounts",
+    "shippingRules": "Shipping rules",
+    "taxRules": "Tax rules",
     "tags": "Tags",
     "productItems": "Product Items",
     "support": "Support",
@@ -303,6 +305,8 @@
     "codeInvalid": "Code invalid"
   },
   "sales": {
+    "chargesRecalculate": "Recalculate by the rules",
+    "shippingRuleMissing": "No shipping rule covers this address. Enter the shipping by hand.",
     "salesTable": "Sales Table",
     "salesChart": "Sales Chart",
     "salesBalance": "Sales Balance",
@@ -2642,6 +2646,11 @@
       "subtotal": "Subtotal",
       "discount": "Discount",
       "totalToPay": "Total",
+      "shipping": "Shipping",
+      "shippingFree": "Free",
+      "shippingAtCheckout": "Shipping is calculated from your address at checkout.",
+      "tax": "Taxes",
+      "notDeliverable": "This store does not deliver to this address.",
       "promoCode": "Promo code",
       "promoCodeApply": "Apply",
       "promoCodeRemove": "Remove",
@@ -3095,6 +3104,14 @@
             "SMALL": "Small",
             "MEDIUM": "Medium",
             "LARGE": "Large"
+          },
+          "charges": {
+            "title": "Shipping and tax",
+            "hint": "Whether an order of the site pays the shipping and the tax of your rules. Off, the cart shows only the products.",
+            "shipping": "Charge shipping",
+            "shippingHint": "Charged by your shipping rules from the visitor's address. An address no rule covers cannot order. Manage them in",
+            "tax": "Charge tax",
+            "taxHint": "Charged by your tax rules. Manage them in"
           },
           "fields": {
             "title": "Order fields",
@@ -4763,5 +4780,77 @@
     "removeLink": "Remove link",
     "emoji": "Emojis",
     "clear": "Clear formatting"
+  },
+  "chargeRules": {
+    "products": "Products",
+    "productsHint": "Leave empty for the rule to be of every product.",
+    "anyProduct": "Every product",
+    "stores": "Stores",
+    "storesHint": "Leave empty for the rule to be valid in every store.",
+    "everyStore": "Every store",
+    "channels": {
+      "label": "Where it applies",
+      "hint": "Leave empty to apply in manual sales and on the site.",
+      "every": "Everywhere",
+      "manual": "Manual sales",
+      "site": "Site"
+    },
+    "chargeModes": {
+      "label": "How it is charged",
+      "hint": "Per unit multiplies the amount by the quantity of each product.",
+      "perSale": "Once per sale",
+      "perUnit": "Per unit"
+    },
+    "valueTypes": {
+      "amount": "Fixed amount",
+      "percentage": "Percentage",
+      "free": "Free",
+      "exempt": "Exempt"
+    },
+    "valueType": "Type",
+    "value": "Value",
+    "amount": "Amount",
+    "percentage": "Percentage",
+    "isActive": "Active",
+    "updatedAt": "Updated at",
+    "action": "Action",
+    "nameRequired": "Give the rule a name.",
+    "valueRequired": "Enter the value.",
+    "ruleCreated": "Rule created.",
+    "ruleUpdated": "Rule updated.",
+    "ruleRemoved": "Rule removed.",
+    "removeRule": "Remove rule",
+    "removeRuleConfirm": "Remove this rule? Sales already made keep their amounts."
+  },
+  "shippingRules": {
+    "title": "Shipping rules",
+    "subtitle": "What your sales pay to be delivered",
+    "newRule": "New shipping rule",
+    "editRule": "Edit shipping rule",
+    "search": "Search shipping rules",
+    "howItWorks": "For each product of a sale, the most specific rule that fits is used: one that names the product first, then the most precise region (street, ZIP range, city, state). Rules suggest the shipping in manual sales and are charged on the site when the site is set to charge shipping.",
+    "percentageHint": "Percentage of the value of the products the rule covers.",
+    "region": "Region",
+    "regionHint": "Where the rule delivers to. Leave everything empty to deliver anywhere.",
+    "anywhere": "Anywhere",
+    "anyState": "Any state",
+    "anyCity": "Any city",
+    "citiesHint": "Type a city and press Enter. Accents and capital letters do not matter.",
+    "zipStart": "ZIP code from",
+    "zipEnd": "ZIP code to",
+    "zipBothRequired": "Fill both ends of the ZIP range.",
+    "street": "Street",
+    "streetHint": "Matches addresses whose street contains this text.",
+    "freeFromAmount": "Free from",
+    "freeFromAmountHint": "Shipping is free when the products the rule covers reach this amount. Leave empty to always charge."
+  },
+  "taxRules": {
+    "title": "Tax rules",
+    "subtitle": "What your sales pay in taxes",
+    "newRule": "New tax rule",
+    "editRule": "Edit tax rule",
+    "search": "Search tax rules",
+    "howItWorks": "Every rule that fits a product is added up. A rule with no products is a general rule. An exempt rule removes all tax from its products. Rules suggest the tax in manual sales and are charged on the site when the site is set to charge tax.",
+    "percentageHint": "Percentage of the value of the products the rule covers, after discounts."
   }
 }

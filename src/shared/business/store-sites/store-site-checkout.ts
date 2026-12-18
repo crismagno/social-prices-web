@@ -8,6 +8,10 @@ import StoreSitesEnum from "./store-sites.enum";
 export interface IStoreSiteCheckout {
   fields: Record<StoreSitesEnum.CheckoutField, StoreSitesEnum.ChatFieldMode>;
   look: IStoreSiteCartLook;
+  /** Whether an order pays the shipping the store's rules set. Off by default. */
+  isShippingCharged: boolean;
+  /** Whether an order pays the tax the store's rules set. Off by default. */
+  isTaxCharged: boolean;
 }
 
 /** How the cart window looks and what it shows of each product. */
@@ -123,4 +127,7 @@ export const siteCheckoutOf = (
     {} as IStoreSiteCheckout["fields"],
   ),
   look: cartLookOf(checkout?.look),
+  // Only on when switched on: a site saved before them charges neither.
+  isShippingCharged: checkout?.isShippingCharged === true,
+  isTaxCharged: checkout?.isTaxCharged === true,
 });

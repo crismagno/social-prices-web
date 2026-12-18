@@ -150,6 +150,8 @@
     "employees": "Funcionários",
     "promoCodes": "Códigos Promocionais",
     "discounts": "Descontos",
+    "shippingRules": "Regras de frete",
+    "taxRules": "Regras de imposto",
     "tags": "Etiquetas",
     "productItems": "Itens de Produto",
     "support": "Suporte",
@@ -303,6 +305,8 @@
     "codeInvalid": "Código inválido"
   },
   "sales": {
+    "chargesRecalculate": "Recalcular pelas regras",
+    "shippingRuleMissing": "Nenhuma regra de frete cobre este endereço. Informe o frete manualmente.",
     "salesTable": "Tabela de Vendas",
     "salesChart": "Gráfico de Vendas",
     "salesBalance": "Saldo de Vendas",
@@ -2645,6 +2649,11 @@
       "subtotal": "Subtotal",
       "discount": "Desconto",
       "totalToPay": "Total",
+      "shipping": "Frete",
+      "shippingFree": "Grátis",
+      "shippingAtCheckout": "O frete é calculado pelo seu endereço na finalização.",
+      "tax": "Impostos",
+      "notDeliverable": "Esta loja não entrega neste endereço.",
       "promoCode": "Código promocional",
       "promoCodeApply": "Aplicar",
       "promoCodeRemove": "Remover",
@@ -3098,6 +3107,14 @@
             "SMALL": "Pequeno",
             "MEDIUM": "Médio",
             "LARGE": "Grande"
+          },
+          "charges": {
+            "title": "Frete e imposto",
+            "hint": "Se um pedido do site paga o frete e o imposto das suas regras. Desligado, o carrinho mostra só os produtos.",
+            "shipping": "Cobrar frete",
+            "shippingHint": "Cobrado pelas suas regras de frete a partir do endereço do visitante. Um endereço que nenhuma regra cobre não consegue pedir. Gerencie em",
+            "tax": "Cobrar imposto",
+            "taxHint": "Cobrado pelas suas regras de imposto. Gerencie em"
           },
           "fields": {
             "title": "Campos do pedido",
@@ -4766,5 +4783,77 @@
     "removeLink": "Remover link",
     "emoji": "Emojis",
     "clear": "Limpar formatação"
+  },
+  "chargeRules": {
+    "products": "Produtos",
+    "productsHint": "Deixe vazio para a regra valer para todos os produtos.",
+    "anyProduct": "Todos os produtos",
+    "stores": "Lojas",
+    "storesHint": "Deixe vazio para a regra valer em todas as lojas.",
+    "everyStore": "Todas as lojas",
+    "channels": {
+      "label": "Onde se aplica",
+      "hint": "Deixe vazio para aplicar nas vendas manuais e no site.",
+      "every": "Em todo lugar",
+      "manual": "Vendas manuais",
+      "site": "Site"
+    },
+    "chargeModes": {
+      "label": "Como é cobrado",
+      "hint": "Por unidade multiplica o valor pela quantidade de cada produto.",
+      "perSale": "Uma vez por venda",
+      "perUnit": "Por unidade"
+    },
+    "valueTypes": {
+      "amount": "Valor fixo",
+      "percentage": "Porcentagem",
+      "free": "Grátis",
+      "exempt": "Isento"
+    },
+    "valueType": "Tipo",
+    "value": "Valor",
+    "amount": "Valor",
+    "percentage": "Porcentagem",
+    "isActive": "Ativa",
+    "updatedAt": "Atualizada em",
+    "action": "Ação",
+    "nameRequired": "Dê um nome à regra.",
+    "valueRequired": "Informe o valor.",
+    "ruleCreated": "Regra criada.",
+    "ruleUpdated": "Regra atualizada.",
+    "ruleRemoved": "Regra removida.",
+    "removeRule": "Remover regra",
+    "removeRuleConfirm": "Remover esta regra? As vendas já feitas mantêm seus valores."
+  },
+  "shippingRules": {
+    "title": "Regras de frete",
+    "subtitle": "O que suas vendas pagam para serem entregues",
+    "newRule": "Nova regra de frete",
+    "editRule": "Editar regra de frete",
+    "search": "Buscar regras de frete",
+    "howItWorks": "Para cada produto da venda é usada a regra mais específica que se encaixa: primeiro a que cita o produto, depois a região mais precisa (rua, faixa de CEP, cidade, estado). As regras sugerem o frete nas vendas manuais e são cobradas no site quando o site está configurado para cobrar frete.",
+    "percentageHint": "Porcentagem do valor dos produtos que a regra cobre.",
+    "region": "Região",
+    "regionHint": "Para onde a regra entrega. Deixe tudo vazio para entregar em qualquer lugar.",
+    "anywhere": "Qualquer lugar",
+    "anyState": "Qualquer estado",
+    "anyCity": "Qualquer cidade",
+    "citiesHint": "Digite uma cidade e pressione Enter. Acentos e maiúsculas não importam.",
+    "zipStart": "CEP de",
+    "zipEnd": "CEP até",
+    "zipBothRequired": "Preencha o início e o fim da faixa de CEP.",
+    "street": "Rua",
+    "streetHint": "Vale para endereços cuja rua contém este texto.",
+    "freeFromAmount": "Grátis a partir de",
+    "freeFromAmountHint": "O frete é grátis quando os produtos que a regra cobre chegam a este valor. Deixe vazio para sempre cobrar."
+  },
+  "taxRules": {
+    "title": "Regras de imposto",
+    "subtitle": "O que suas vendas pagam de imposto",
+    "newRule": "Nova regra de imposto",
+    "editRule": "Editar regra de imposto",
+    "search": "Buscar regras de imposto",
+    "howItWorks": "Todas as regras que se encaixam em um produto são somadas. Uma regra sem produtos é uma regra geral. Uma regra de isenção tira todo o imposto dos seus produtos. As regras sugerem o imposto nas vendas manuais e são cobradas no site quando o site está configurado para cobrar imposto.",
+    "percentageHint": "Porcentagem do valor dos produtos que a regra cobre, depois dos descontos."
   }
 }

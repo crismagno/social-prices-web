@@ -239,6 +239,9 @@ const SiteClient = ({
               products={products}
               cart={cart}
               checkout={site.checkout}
+              storeId={site.storeId}
+              shippingRules={data.shippingRules}
+              taxRules={data.taxRules}
               onProductOpen={openProduct}
               homeUrl={homeUrl}
               brandName={brandName}
@@ -294,6 +297,9 @@ const SiteClient = ({
               products={products}
               cart={cart}
               checkout={site.checkout}
+              storeId={site.storeId}
+              shippingRules={data.shippingRules}
+              taxRules={data.taxRules}
               onProductOpen={openProduct}
             />
           )}

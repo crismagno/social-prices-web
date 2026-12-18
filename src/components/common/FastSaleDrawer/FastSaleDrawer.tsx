@@ -30,6 +30,7 @@ import {
   DeleteOutlined,
   EnterOutlined,
   EyeOutlined,
+  ReloadOutlined,
   ShoppingCartOutlined,
   UnorderedListOutlined,
 } from '@ant-design/icons';
@@ -51,6 +52,8 @@ import {
   ICustomer,
 } from '../../../shared/business/customers/customer.interface';
 import { useFindActiveDiscounts } from '../../../app/discounts/useFindActiveDiscounts';
+import { toChargeLines } from '../../../shared/business/charge-rules/charge-lines';
+import { useSaleCharges } from '../../../shared/business/charge-rules/useSaleCharges';
 import { useFindActivePromoCodes } from '../../../app/promo-codes/useFindActivePromoCodes';
 import { normalizePromoCode } from '../../../shared/business/price-rules/price-rules-calculator';
 import {
@@ -339,6 +342,61 @@ const FastSaleDrawerForm: React.FC<Props> = ({
   const discountApplied: number = Math.min(discount, subtotal);
   // Shipping only counts on a delivery, as on the complete sale.
   const shippingApplied: number = isDelivery ? shipping : 0;
+
+  // The store's rules fill the shipping and the tax like the discounts fill
+  // the discount: the fields stay open, and what is typed there is kept until
+  // the products, the discount or the address change.
+  const isSuggestedDiscount: boolean =
+    discountApplied === suggestedDiscount.totalAmount;
+
+  const suggestedCharges = useSaleCharges({
+    isEnabled: open,
+    lines: toChargeLines(
+      items,
+      discountApplied,
+      isSuggestedDiscount
+        ? suggestedDiscount.lines.map((line) => line.amount)
+        : null,
+    ),
+    address: isDelivery
+      ? {
+          stateCode: deliveryAddress.stateCode || null,
+          city: deliveryAddress.city || null,
+          zip: deliveryAddress.zip || null,
+          street: deliveryAddress.address1 || null,
+        }
+      : null,
+    isDelivery,
+  });
+
+  const suggestedShipping: number = suggestedCharges.shipping.amount;
+  const suggestedTax: number = suggestedCharges.tax.amount;
+
+  useEffect(() => {
+    setShipping(suggestedShipping);
+  }, [suggestedShipping]);
+
+  useEffect(() => {
+    setTax(suggestedTax);
+  }, [suggestedTax]);
+
+  // The rules are named on the sale only while their amount is the one used.
+  const shippingNote: string | null =
+    isDelivery && shippingApplied === suggestedShipping
+      ? suggestedCharges.shipping.names.join(', ') || null
+      : null;
+  const taxNote: string | null =
+    tax === suggestedTax ? suggestedCharges.tax.names.join(', ') || null : null;
+
+  // Rules exist, the address is filled, and none of them reaches it.
+  const isShippingRuleMissing: boolean =
+    isDelivery &&
+    suggestedCharges.hasShippingRules &&
+    items.length > 0 &&
+    !!deliveryAddress.city.trim() &&
+    !!deliveryAddress.stateCode &&
+    !suggestedCharges.shipping.isDeliverable;
+
   const total: number =
     subtotal - discountApplied + shippingApplied + tax + additionalCharges;
 
@@ -447,8 +505,8 @@ const FastSaleDrawerForm: React.FC<Props> = ({
             discount: discountByStore
               ? { distributedAmount: discountByStore }
               : null,
-            shipping: { amount: shippingByStore, note: null },
-            tax: { amount: taxByStore, note: null },
+            shipping: { amount: shippingByStore, note: shippingNote },
+            tax: { amount: taxByStore, note: taxNote },
             additionalCharges: {
               amount: additionalChargesByStore,
               note: additionalChargesNoteOrNull,
@@ -529,8 +587,8 @@ const FastSaleDrawerForm: React.FC<Props> = ({
         discount: discountApplied
           ? { distributed: { amount: discountApplied, note: discountNote } }
           : null,
-        shipping: { amount: shippingApplied, note: null },
-        tax: { amount: tax, note: null },
+        shipping: { amount: shippingApplied, note: shippingNote },
+        tax: { amount: tax, note: taxNote },
         additionalCharges: {
           amount: additionalCharges,
           note: additionalChargesNoteOrNull,
@@ -1061,7 +1119,29 @@ const FastSaleDrawerForm: React.FC<Props> = ({
             parser={parserMoney}
             onChange={(v) => setTax(v ?? 0)}
           />
+
+          {(shippingApplied !== (isDelivery ? suggestedShipping : 0) ||
+            tax !== suggestedTax) && (
+            <Tooltip title={t("sales.chargesRecalculate")}>
+              <Button
+                type="text"
+                size="small"
+                aria-label={t("sales.chargesRecalculate")}
+                icon={<ReloadOutlined />}
+                onClick={() => {
+                  setShipping(suggestedShipping);
+                  setTax(suggestedTax);
+                }}
+              />
+            </Tooltip>
+          )}
         </div>
+
+        {isShippingRuleMissing && (
+          <span className="text-xs text-amber-600">
+            {t("sales.shippingRuleMissing")}
+          </span>
+        )}
 
         <div className="flex items-center gap-2">
           <span className="w-24">{t("sales.additionalCharges")}</span>

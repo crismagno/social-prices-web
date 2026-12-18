@@ -1,5 +1,7 @@
-import { Input, InputNumber } from "antd";
+import { Button, Input, InputNumber, Tooltip } from "antd";
 import { Control, Controller } from "react-hook-form";
+
+import { ReloadOutlined } from "@ant-design/icons";
 
 import useLanguageData from "../../../../../data/context/language/useLanguageData";
 import {
@@ -15,6 +17,10 @@ interface Props {
   label: string;
   amountLabel: string;
   max?: number;
+  // Puts back what the store's rules give; shown only when given.
+  onRecalculate?: () => void;
+  // Something to be aware of about the amount, under it.
+  warning?: string;
 }
 
 /**
@@ -27,13 +33,27 @@ export const SaleAmountNoteRow: React.FC<Props> = ({
   label,
   amountLabel,
   max,
+  onRecalculate,
+  warning,
 }) => {
   const { t } = useLanguageData();
 
   return (
     <div className="border-b border-slate-100 px-4 py-2">
       <div className="flex items-center justify-between gap-2">
-        <label className="font-semibold">{label}:</label>
+        <label className="mr-auto font-semibold">{label}:</label>
+
+        {onRecalculate && (
+          <Tooltip title={t("sales.chargesRecalculate")}>
+            <Button
+              type="text"
+              size="small"
+              aria-label={`${label} - ${t("sales.chargesRecalculate")}`}
+              icon={<ReloadOutlined />}
+              onClick={onRecalculate}
+            />
+          </Tooltip>
+        )}
 
         <Controller
           control={control}
@@ -55,6 +75,8 @@ export const SaleAmountNoteRow: React.FC<Props> = ({
           )}
         />
       </div>
+
+      {warning && <p className="mt-1 text-xs text-amber-600">{warning}</p>}
 
       <Controller
         control={control}
