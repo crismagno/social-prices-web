@@ -59,6 +59,7 @@ export interface ISaleSummaryViewData {
     totalAfterDiscount: number;
     shipping: number;
     tax: number;
+    additionalCharges: number;
     total: number;
   };
   payments: ISaleSummaryViewPayment[];
@@ -352,6 +353,12 @@ export const SaleSummaryView: React.FC<Props> = ({
             label={label("common.tax")}
             value={formatToMoneyDecimal(totals.tax)}
           />
+          {totals.additionalCharges > 0 && (
+            <AmountRow
+              label={label("sales.additionalCharges")}
+              value={formatToMoneyDecimal(totals.additionalCharges)}
+            />
+          )}
 
           <div className="border-t border-slate-200 dark:border-white/10 mt-1 pt-1">
             <AmountRow

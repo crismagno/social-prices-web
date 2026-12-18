@@ -15,6 +15,7 @@ import {
   Segmented,
   Select,
   Tag,
+  Tooltip,
 } from 'antd';
 import {
   groupBy,
@@ -246,6 +247,11 @@ const FastSaleDrawerForm: React.FC<Props> = ({
   );
   const [isSummaryOpen, setIsSummaryOpen] = useState<boolean>(false);
   const [discount, setDiscount] = useState<number>(0);
+  const [shipping, setShipping] = useState<number>(0);
+  const [tax, setTax] = useState<number>(0);
+  const [additionalCharges, setAdditionalCharges] = useState<number>(0);
+  const [additionalChargesNote, setAdditionalChargesNote] =
+    useState<string>('');
   const [paymentType, setPaymentType] = useState<SalesEnum.PaymentType>(
     SalesEnum.PaymentType.CASH,
   );
@@ -331,7 +337,10 @@ const FastSaleDrawerForm: React.FC<Props> = ({
 
   const subtotal: number = sumBy(items, (i) => i.price * i.quantity);
   const discountApplied: number = Math.min(discount, subtotal);
-  const total: number = subtotal - discountApplied;
+  // Shipping only counts on a delivery, as on the complete sale.
+  const shippingApplied: number = isDelivery ? shipping : 0;
+  const total: number =
+    subtotal - discountApplied + shippingApplied + tax + additionalCharges;
 
   // The rules are named on the sale only while their discount is the one used.
   const discountNote: string | null =
@@ -355,6 +364,10 @@ const FastSaleDrawerForm: React.FC<Props> = ({
     setStatus(SalesEnum.Status.STARTED);
     setIsSummaryOpen(false);
     setDiscount(0);
+    setShipping(0);
+    setTax(0);
+    setAdditionalCharges(0);
+    setAdditionalChargesNote('');
     setPromoCode('');
     setPaymentType(SalesEnum.PaymentType.CASH);
     setIsPaid(true);
@@ -377,6 +390,11 @@ const FastSaleDrawerForm: React.FC<Props> = ({
     const itemsByStore = groupBy(items, "storeId");
     const storesCount: number = Object.keys(itemsByStore).length;
     const discountByStore: number = discountApplied / storesCount;
+    const shippingByStore: number = shippingApplied / storesCount;
+    const taxByStore: number = tax / storesCount;
+    const additionalChargesByStore: number = additionalCharges / storesCount;
+    const additionalChargesNoteOrNull: string | null =
+      additionalChargesNote.trim() || null;
 
     const address: CreateAddressDto | null = isDelivery
       ? isTypingAddress
@@ -429,9 +447,17 @@ const FastSaleDrawerForm: React.FC<Props> = ({
             discount: discountByStore
               ? { distributedAmount: discountByStore }
               : null,
-            shipping: { amount: 0, note: null },
-            tax: { amount: 0, note: null },
-            totalFinalAmount: Math.max(storeSubtotal - discountByStore, 0),
+            shipping: { amount: shippingByStore, note: null },
+            tax: { amount: taxByStore, note: null },
+            additionalCharges: {
+              amount: additionalChargesByStore,
+              note: additionalChargesNoteOrNull,
+            },
+            totalFinalAmount:
+              Math.max(storeSubtotal - discountByStore, 0) +
+              shippingByStore +
+              taxByStore +
+              additionalChargesByStore,
           },
         };
       },
@@ -503,8 +529,12 @@ const FastSaleDrawerForm: React.FC<Props> = ({
         discount: discountApplied
           ? { distributed: { amount: discountApplied, note: discountNote } }
           : null,
-        shipping: { amount: 0, note: null },
-        tax: { amount: 0, note: null },
+        shipping: { amount: shippingApplied, note: null },
+        tax: { amount: tax, note: null },
+        additionalCharges: {
+          amount: additionalCharges,
+          note: additionalChargesNoteOrNull,
+        },
         totalFinalAmount: total,
       },
       stores,
@@ -1007,6 +1037,56 @@ const FastSaleDrawerForm: React.FC<Props> = ({
         </div>
 
         <div className="flex items-center gap-2">
+          <span className="w-24">{t("common.shipping")}</span>
+          <Tooltip title={isDelivery ? undefined : t("sales.fastSaleShippingHint")}>
+            <InputNumber
+              min={0}
+              className="flex-1"
+              disabled={!isDelivery}
+              aria-label={t("common.shipping")}
+              value={shippingApplied}
+              formatter={formatterMoney}
+              parser={parserMoney}
+              onChange={(v) => setShipping(v ?? 0)}
+            />
+          </Tooltip>
+
+          <span>{t("common.tax")}</span>
+          <InputNumber
+            min={0}
+            className="flex-1"
+            aria-label={t("common.tax")}
+            value={tax}
+            formatter={formatterMoney}
+            parser={parserMoney}
+            onChange={(v) => setTax(v ?? 0)}
+          />
+        </div>
+
+        <div className="flex items-center gap-2">
+          <span className="w-24">{t("sales.additionalCharges")}</span>
+          <InputNumber
+            min={0}
+            className="w-40"
+            aria-label={t("sales.additionalChargesAmount")}
+            value={additionalCharges}
+            formatter={formatterMoney}
+            parser={parserMoney}
+            onChange={(v) => setAdditionalCharges(v ?? 0)}
+          />
+
+          <Input
+            className="flex-1"
+            allowClear
+            maxLength={200}
+            placeholder={t("common.note")}
+            aria-label={t("common.note")}
+            value={additionalChargesNote}
+            onChange={(event) => setAdditionalChargesNote(event.target.value)}
+          />
+        </div>
+
+        <div className="flex items-center gap-2">
           <Segmented
             value={isPaid}
             onChange={setIsPaid}
@@ -1086,6 +1166,34 @@ const FastSaleDrawerForm: React.FC<Props> = ({
         <span>{t("common.subtotal")}</span>
         <span>{formatToMoneyDecimal(subtotal)}</span>
       </div>
+
+      {discountApplied > 0 && (
+        <div className="flex justify-between text-sm">
+          <span>{t("common.discount")}</span>
+          <span>- {formatToMoneyDecimal(discountApplied)}</span>
+        </div>
+      )}
+
+      {shippingApplied > 0 && (
+        <div className="flex justify-between text-sm">
+          <span>{t("common.shipping")}</span>
+          <span>+ {formatToMoneyDecimal(shippingApplied)}</span>
+        </div>
+      )}
+
+      {tax > 0 && (
+        <div className="flex justify-between text-sm">
+          <span>{t("common.tax")}</span>
+          <span>+ {formatToMoneyDecimal(tax)}</span>
+        </div>
+      )}
+
+      {additionalCharges > 0 && (
+        <div className="flex justify-between text-sm">
+          <span>{t("sales.additionalCharges")}</span>
+          <span>+ {formatToMoneyDecimal(additionalCharges)}</span>
+        </div>
+      )}
 
       <div className="flex justify-between text-lg font-semibold">
         <span>{t("common.total")}</span>

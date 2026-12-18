@@ -154,7 +154,7 @@ const SelectSalesPaymentStatus: React.FC<Props> = ({
   return (
     <>
       {isEditing ? (
-        <div className="w-48">
+        <div className="inline-flex items-center whitespace-nowrap">
           <Select
             onChange={setNewPaymentStatus}
             value={newPaymentStatus}
@@ -197,7 +197,7 @@ const SelectSalesPaymentStatus: React.FC<Props> = ({
           </Tooltip>
         </div>
       ) : (
-        <div className="w-40">
+        <div className="inline-flex items-center whitespace-nowrap">
           <Tag
             color={SalesEnum.PaymentStatusColors[sale.paymentStatus]}
             className="mr-1"

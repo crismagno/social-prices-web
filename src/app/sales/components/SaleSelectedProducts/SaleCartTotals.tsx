@@ -125,6 +125,32 @@ export const SaleCartTotals: React.FC<Props> = ({ sale }) => {
         </Col>
       </Row>
 
+      {/* Additional charges */}
+      <Row className="border-b px-4 border-slate-100 p-2">
+        <Col xs={4}>
+          <label className="font-semibold mr-2">
+            {t("sales.additionalCharges")}:
+          </label>
+        </Col>
+
+        <Col xs={16} className="text-end">
+          <Tooltip title={t("sales.additionalChargesAmount")}>
+            {formatToMoneyDecimal(sale.totals?.additionalCharges?.amount ?? 0)}
+          </Tooltip>
+        </Col>
+
+        <Col xs={24}>
+          <label className="font-semibold">{t("common.note")}: </label>
+
+          <Tooltip title={sale.totals?.additionalCharges?.note || ""}>
+            <TextArea
+              readOnly
+              value={sale.totals?.additionalCharges?.note || ""}
+            />
+          </Tooltip>
+        </Col>
+      </Row>
+
       {/* Total */}
       <Row className="p-2 px-4 bg-emerald-50 text-black font-bold">
         <Col xs={4}>{t("common.total")}:</Col>

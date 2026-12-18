@@ -153,6 +153,7 @@ export const SaleSummary: React.FC<Props> = ({
       totalAfterDiscount,
       shipping: sale.totals.shipping?.amount ?? 0,
       tax: sale.totals.tax?.amount ?? 0,
+      additionalCharges: sale.totals.additionalCharges?.amount ?? 0,
       total: sale.totals.totalFinalAmount,
     },
     payments: sale.payments.map((payment: ISalePayment) => ({

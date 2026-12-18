@@ -11,6 +11,7 @@ import {
   Divider,
   Modal,
   Row,
+  Select,
   Space,
   Tag,
   Tooltip,
@@ -89,7 +90,7 @@ import { DownloadSalesDrawer } from "../DownloadSalesDrawer/DownloadSalesDrawer"
 import { UpdateSaleCustomerButton } from "../UpdateSaleCustomerButton/UpdateSaleCustomerButton";
 import SalesMissingPaymentLabel from "./SalesMissingPaymentLabel";
 import SelectSalesPaymentStatus from "./SelectSalesPaymentStatus";
-import SelectSalesStatus from "./SelectSalesStatus";
+import { UpdateSalesStatusModal } from "./UpdateSalesStatusModal";
 
 interface Props {
   storeId?: string;
@@ -167,6 +168,19 @@ const SalesTable: React.FC<Props> = ({
   const [selectedSaleIds, setSelectedSaleIds] = useState<string[]>([]);
 
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+
+  // The status the selected sales are moved to, picked above the table.
+  const [statusToSelectedSales, setStatusToSelectedSales] =
+    useState<SalesEnum.Status | null>(null);
+
+  const [isOpenUpdateStatusModal, setIsOpenUpdateStatusModal] =
+    useState<boolean>(false);
+
+  const [paymentStatusToSelectedSales, setPaymentStatusToSelectedSales] =
+    useState<SalesEnum.PaymentStatus | null>(null);
+
+  const [isOpenUpdatePaymentStatusModal, setIsOpenUpdatePaymentStatusModal] =
+    useState<boolean>(false);
 
   const filesUploadsTableRef: RefObject<IFilesUploadsTableRefProps> =
     useRef<IFilesUploadsTableRefProps>(null);
@@ -286,17 +300,26 @@ const SalesTable: React.FC<Props> = ({
     });
   };
 
-  const handleCompleteMultipleSales = async () => {
+  const handleUpdateStatusOfSelectedSales = async () => {
+    if (!statusToSelectedSales) {
+      return;
+    }
+
     try {
       setIsSubmitting(true);
 
-      await serviceMethodsInstance.salesServiceMethods.completeMultipleSalesManual(
+      await serviceMethodsInstance.salesServiceMethods.updateMultipleSalesStatusManual(
         {
           saleIds: selectedSaleIds,
+          newStatus: statusToSelectedSales,
         },
       );
 
       setSelectedSaleIds([]);
+
+      setStatusToSelectedSales(null);
+
+      setIsOpenUpdateStatusModal(false);
 
       setTableStateRequest({
         ...tableStateRequest,
@@ -304,7 +327,42 @@ const SalesTable: React.FC<Props> = ({
         pagination: { pageSize: 10, skip: 0, current: undefined, total: 0 },
       });
 
-      message.success(t("sales.selectedSalesCompletedSuccessfully"));
+      message.success(t("sales.selectedSalesStatusUpdatedSuccessfully"));
+    } catch (error: any) {
+      handleClientError(error);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleUpdatePaymentStatusOfSelectedSales = async () => {
+    if (!paymentStatusToSelectedSales) {
+      return;
+    }
+
+    try {
+      setIsSubmitting(true);
+
+      await serviceMethodsInstance.salesServiceMethods.updateMultipleSalesPaymentStatusManual(
+        {
+          saleIds: selectedSaleIds,
+          newPaymentStatus: paymentStatusToSelectedSales,
+        },
+      );
+
+      setSelectedSaleIds([]);
+
+      setPaymentStatusToSelectedSales(null);
+
+      setIsOpenUpdatePaymentStatusModal(false);
+
+      setTableStateRequest({
+        ...tableStateRequest,
+        filters: { ...tableStateRequest?.filters },
+        pagination: { pageSize: 10, skip: 0, current: undefined, total: 0 },
+      });
+
+      message.success(t("sales.selectedSalesPaymentStatusUpdatedSuccessfully"));
     } catch (error: any) {
       handleClientError(error);
     } finally {
@@ -399,17 +457,83 @@ const SalesTable: React.FC<Props> = ({
         }
       >
         <Row className="mb-4" gutter={[16, 16]}>
-          <Col xs={24} className="flex justify-end items-center">
-            <Tooltip title={t("sales.completeMultipleSales")}>
-              <Button
-                icon={<CheckOutlined />}
-                type="success"
-                disabled={selectedSaleIds.length === 0}
-                onClick={handleCompleteMultipleSales}
-              >
-                {t("sales.complete")}
-              </Button>
-            </Tooltip>
+          <Col
+            xs={24}
+            className="flex flex-wrap justify-end items-center gap-2"
+          >
+            {selectedSaleIds.length > 0 && (
+              <span className="text-sm text-gray-500 dark:text-ink-400">
+                {selectedSaleIds.length} {t("sales.selectedSales")}
+              </span>
+            )}
+
+            <Select
+              className="w-48"
+              allowClear
+              placeholder={t("sales.changeStatusOfSelectedSales")}
+              aria-label={t("sales.changeStatusOfSelectedSales")}
+              disabled={selectedSaleIds.length === 0 || isSubmitting}
+              value={statusToSelectedSales}
+              onChange={(status?: SalesEnum.Status) =>
+                setStatusToSelectedSales(status ?? null)
+              }
+              options={Object.values(SalesEnum.Status).map(
+                (status: SalesEnum.Status) => ({
+                  value: status,
+                  label: (
+                    <Tag color={SalesEnum.StatusColors[status]}>
+                      {t(SalesEnum.StatusLabels[status])}
+                    </Tag>
+                  ),
+                }),
+              )}
+            />
+
+            <Button
+              type="primary"
+              icon={<CheckOutlined />}
+              loading={isSubmitting}
+              disabled={selectedSaleIds.length === 0 || !statusToSelectedSales}
+              onClick={() => setIsOpenUpdateStatusModal(true)}
+            >
+              {t("sales.applyStatus")}
+            </Button>
+
+            <Divider type="vertical" />
+
+            <Select
+              className="w-48"
+              allowClear
+              placeholder={t("sales.changePaymentStatusOfSelectedSales")}
+              aria-label={t("sales.changePaymentStatusOfSelectedSales")}
+              disabled={selectedSaleIds.length === 0 || isSubmitting}
+              value={paymentStatusToSelectedSales}
+              onChange={(paymentStatus?: SalesEnum.PaymentStatus) =>
+                setPaymentStatusToSelectedSales(paymentStatus ?? null)
+              }
+              options={Object.values(SalesEnum.PaymentStatus).map(
+                (paymentStatus: SalesEnum.PaymentStatus) => ({
+                  value: paymentStatus,
+                  label: (
+                    <Tag color={SalesEnum.PaymentStatusColors[paymentStatus]}>
+                      {t(SalesEnum.PaymentStatusLabels[paymentStatus])}
+                    </Tag>
+                  ),
+                }),
+              )}
+            />
+
+            <Button
+              type="primary"
+              icon={<CheckOutlined />}
+              loading={isSubmitting}
+              disabled={
+                selectedSaleIds.length === 0 || !paymentStatusToSelectedSales
+              }
+              onClick={() => setIsOpenUpdatePaymentStatusModal(true)}
+            >
+              {t("sales.applyPaymentStatus")}
+            </Button>
           </Col>
         </Row>
 
@@ -676,37 +800,11 @@ const SalesTable: React.FC<Props> = ({
                 text: t(SalesEnum.StatusLabels[status as SalesEnum.Status]),
                 value: status,
               })),
-              render: (_, sale: ISale) => {
-                const isSaleDeleted: boolean = !!sale.softDelete;
-
-                if (isSaleDeleted) {
-                  return (
-                    <Tag
-                      color={SalesEnum.StatusColors[sale.status]}
-                      className="mr-1"
-                    >
-                      {t(SalesEnum.StatusLabels[sale.status])}
-                    </Tag>
-                  );
-                }
-
-                return (
-                  <SelectSalesStatus
-                    sale={sale}
-                    onUpdateStatusManual={() => {
-                      setTableStateRequest({
-                        ...tableStateRequest,
-                        pagination: {
-                          pageSize: 10,
-                          skip: 0,
-                          current: undefined,
-                          total: 0,
-                        },
-                      });
-                    }}
-                  />
-                );
-              },
+              render: (_, sale: ISale) => (
+                <Tag color={SalesEnum.StatusColors[sale.status]}>
+                  {t(SalesEnum.StatusLabels[sale.status])}
+                </Tag>
+              ),
             },
             {
               title: t("sales.paymentStatus"),
@@ -723,26 +821,16 @@ const SalesTable: React.FC<Props> = ({
                   value: paymentStatus,
                 }),
               ),
-              render: (_, sale: ISale) => {
-                const isSaleDeleted: boolean = !!sale.softDelete;
-
-                if (isSaleDeleted) {
-                  return (
-                    <>
-                      <Tag
-                        color={SalesEnum.StatusColors[sale.status]}
-                        className="mr-1"
-                      >
-                        {t(SalesEnum.StatusLabels[sale.status])}
-                      </Tag>
-
-                      <SalesMissingPaymentLabel sale={sale} />
-                    </>
-                  );
-                }
-
-                return (
-                  <>
+              render: (_, sale: ISale) => (
+                <div className="inline-flex flex-col items-center gap-1">
+                  {sale.softDelete ? (
+                    <Tag
+                      color={SalesEnum.PaymentStatusColors[sale.paymentStatus]}
+                      className="m-0"
+                    >
+                      {t(SalesEnum.PaymentStatusLabels[sale.paymentStatus])}
+                    </Tag>
+                  ) : (
                     <SelectSalesPaymentStatus
                       sale={sale}
                       onUpdatePaymentStatusManual={() => {
@@ -757,11 +845,14 @@ const SalesTable: React.FC<Props> = ({
                         });
                       }}
                     />
+                  )}
 
+                  {/* The label brings its own left margin, meant for sitting inline. */}
+                  <span className="whitespace-nowrap leading-none [&>small]:ml-0">
                     <SalesMissingPaymentLabel sale={sale} />
-                  </>
-                );
-              },
+                  </span>
+                </div>
+              ),
             },
             {
               title: t("stores.title"),
@@ -1030,6 +1121,13 @@ const SalesTable: React.FC<Props> = ({
                 </div>
                 <Divider type="vertical" className="mx-7" />
                 <div>
+                  <b className="mr-2">{t("sales.additionalCharges")}:</b>
+                  <span>
+                    {formatToMoneyDecimal(salesSummary.additionalCharges ?? 0)}
+                  </span>
+                </div>
+                <Divider type="vertical" className="mx-7" />
+                <div>
                   <b className="mr-2">{t("common.shipping")}:</b>
                   <span>{formatToMoneyDecimal(salesSummary.shipping)}</span>
                 </div>
@@ -1145,6 +1243,48 @@ const SalesTable: React.FC<Props> = ({
           setTableStateRequest({ ...tableStateRequest });
         }}
       />
+
+      {isOpenUpdateStatusModal && statusToSelectedSales && (
+        <UpdateSalesStatusModal
+          sales={sales.filter((sale: ISale) =>
+            selectedSaleIds.includes(sale._id),
+          )}
+          title={t("sales.changeStatusOfSelectedSales")}
+          newStatusTag={
+            <Tag
+              color={SalesEnum.StatusColors[statusToSelectedSales]}
+              className="m-0"
+            >
+              {t(SalesEnum.StatusLabels[statusToSelectedSales])}
+            </Tag>
+          }
+          isSubmitting={isSubmitting}
+          onConfirm={handleUpdateStatusOfSelectedSales}
+          onCancel={() => setIsOpenUpdateStatusModal(false)}
+        />
+      )}
+
+      {isOpenUpdatePaymentStatusModal && paymentStatusToSelectedSales && (
+        <UpdateSalesStatusModal
+          title={t("sales.changePaymentStatusOfSelectedSales")}
+          sales={sales.filter((sale: ISale) =>
+            selectedSaleIds.includes(sale._id),
+          )}
+          newStatusTag={
+            <Tag
+              color={
+                SalesEnum.PaymentStatusColors[paymentStatusToSelectedSales]
+              }
+              className="m-0"
+            >
+              {t(SalesEnum.PaymentStatusLabels[paymentStatusToSelectedSales])}
+            </Tag>
+          }
+          isSubmitting={isSubmitting}
+          onConfirm={handleUpdatePaymentStatusOfSelectedSales}
+          onCancel={() => setIsOpenUpdatePaymentStatusModal(false)}
+        />
+      )}
     </>
   );
 };

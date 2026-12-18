@@ -11,7 +11,7 @@ import { TFormSchema } from "../../page";
 interface Props {
   control: Control<TFormSchema>;
   // The part of the sale the row edits.
-  name: "discount" | "shipping" | "tax";
+  name: "discount" | "shipping" | "tax" | "additionalCharges";
   label: string;
   amountLabel: string;
   max?: number;

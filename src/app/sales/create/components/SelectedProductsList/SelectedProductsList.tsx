@@ -380,6 +380,13 @@ export const SelectedProductsList: React.FC<Props> = ({
           amountLabel={t("sales.taxAmount")}
         />
 
+        <SaleAmountNoteRow
+          control={control}
+          name="additionalCharges"
+          label={t("sales.additionalCharges")}
+          amountLabel={t("sales.additionalChargesAmount")}
+        />
+
         {/* Total */}
         <Row className="p-2 px-4 bg-emerald-50 text-black font-bold dark:bg-emerald-950/60 dark:text-emerald-300">
           <Col xs={5}>{t("common.total")}:</Col>

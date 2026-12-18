@@ -206,6 +206,7 @@ const formSchema = z.object({
   promoCode: z.string().nullable(),
   discount: showValueNoteFormSchema,
   tax: showValueNoteFormSchema,
+  additionalCharges: showValueNoteFormSchema,
   shipping: showValueNoteFormSchema,
   payments: z.array(salePaymentFormSchema),
   note: z.string().trim().nullable(),
@@ -254,6 +255,7 @@ const generateFormSchemaDefault = (): TFormSchema => {
     discount: showValueNote,
     shipping: showValueNote,
     tax: showValueNote,
+    additionalCharges: showValueNote,
     payments: [generateNewSalePayment()],
     note: null,
     status: SalesEnum.Status.STARTED,
@@ -305,6 +307,7 @@ export default function CreateSalePage() {
         saleStores: z.array(saleStoreFormSchema),
         discount: showValueNoteFormSchema,
         tax: showValueNoteFormSchema,
+        additionalCharges: showValueNoteFormSchema,
         shipping: showValueNoteFormSchema,
         payments: z.array(salePaymentFormSchema),
         note: z.string().trim().nullable(),
@@ -594,6 +597,13 @@ export default function CreateSalePage() {
             ? {
                 amount: saleById.totals.tax.amount,
                 note: saleById.totals.tax.note,
+                show: false,
+              }
+            : showValueNote,
+          additionalCharges: saleById?.totals.additionalCharges
+            ? {
+                amount: saleById.totals.additionalCharges.amount,
+                note: saleById.totals.additionalCharges.note,
                 show: false,
               }
             : showValueNote,
@@ -940,7 +950,14 @@ export default function CreateSalePage() {
 
     const taxAmount: number = watch("tax.amount") ?? 0;
 
-    const totalFinal: number = totalAfterDiscount + shippingAmount + taxAmount;
+    const additionalChargesAmount: number =
+      watch("additionalCharges.amount") ?? 0;
+
+    const totalFinal: number =
+      totalAfterDiscount +
+      shippingAmount +
+      taxAmount +
+      additionalChargesAmount;
 
     return totalFinal > 0 ? totalFinal : 0;
   };
@@ -1127,6 +1144,11 @@ export default function CreateSalePage() {
       const dataTaxAmount: number = data.tax.amount ?? 0;
       const dataTaxNote: string | null = data.tax.note;
 
+      const dataAdditionalChargesAmount: number =
+        data.additionalCharges.amount ?? 0;
+      const dataAdditionalChargesNote: string | null =
+        data.additionalCharges.note;
+
       const dataDiscountAmountByStore: number =
         dataDiscountAmount / dataSaleStoresLength;
 
@@ -1134,6 +1156,9 @@ export default function CreateSalePage() {
         dataShippingAmount / dataSaleStoresLength;
 
       const dataTaxAmountByStore: number = dataTaxAmount / dataSaleStoresLength;
+
+      const dataAdditionalChargesAmountByStore: number =
+        dataAdditionalChargesAmount / dataSaleStoresLength;
 
       const customerId: string | null = data.customer?.customerId ?? null;
 
@@ -1199,6 +1224,10 @@ export default function CreateSalePage() {
             : null,
           shipping: { amount: dataShippingAmount, note: dataShippingNote },
           tax: { amount: dataTaxAmount, note: dataTaxNote },
+          additionalCharges: {
+            amount: dataAdditionalChargesAmount,
+            note: dataAdditionalChargesNote,
+          },
           subtotalAmount: saleStoresProductsTotals.subtotal,
           totalFinalAmount: totalFinal,
         },
@@ -1247,7 +1276,8 @@ export default function CreateSalePage() {
               const totalFinal: number =
                 totalAfterDiscountByStore +
                 shippingAmount +
-                dataTaxAmountByStore;
+                dataTaxAmountByStore +
+                dataAdditionalChargesAmountByStore;
 
               return totalFinal > 0 ? totalFinal : 0;
             };
@@ -1294,6 +1324,10 @@ export default function CreateSalePage() {
                 },
                 subtotalAmount: productsQuantityPrice.subtotal,
                 tax: { amount: dataTaxAmountByStore, note: dataTaxNote },
+                additionalCharges: {
+                  amount: dataAdditionalChargesAmountByStore,
+                  note: dataAdditionalChargesNote,
+                },
                 totalFinalAmount: totalFinalAmountByStore,
               },
             };

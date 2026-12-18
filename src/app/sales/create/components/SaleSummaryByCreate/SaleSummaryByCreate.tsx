@@ -134,6 +134,7 @@ export const SaleSummaryByCreate: React.FC<Props> = ({
       totalAfterDiscount,
       shipping: formSchema.shipping.amount ?? 0,
       tax: formSchema.tax.amount ?? 0,
+      additionalCharges: formSchema.additionalCharges.amount ?? 0,
       total: totalFinal,
     },
     payments: formSchema.payments.map((payment: TSalePaymentFormSchema) => ({

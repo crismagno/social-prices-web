@@ -24,6 +24,8 @@ namespace SalesServiceEnum {
     SEND_SALE_SUMMARY_LINK = "/sales/sendSaleSummaryLink",
     GET_SALE_BY_SALE_SUMMARY_LINK_TOKEN = "/sales/getSaleBySaleSummaryLinkToken/:token",
     COMPLETE_MULTIPLE_SALES_MANUAL = "/sales/completeMultipleSalesManual",
+    UPDATE_MULTIPLE_SALES_PAYMENT_STATUS_MANUAL = "/sales/updateMultipleSalesPaymentStatusManual",
+    UPDATE_MULTIPLE_SALES_STATUS_MANUAL = "/sales/updateMultipleSalesStatusManual",
   }
 }
 

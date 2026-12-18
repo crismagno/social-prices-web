@@ -42,6 +42,7 @@ export class SaleTotalsDto {
   discount: SaleTotalsDiscountDto | null = null;
   tax: SaleAmountNoteDto | null = null;
   shipping: SaleAmountNoteDto | null = null;
+  additionalCharges?: SaleAmountNoteDto | null = null;
   totalFinalAmount: number = 0;
 }
 
@@ -54,6 +55,7 @@ export class SaleStoreTotalsDto {
   discount: SaleStoreTotalsDiscountDto | null = null;
   tax: SaleAmountNoteDto | null = null;
   shipping: SaleAmountNoteDto | null = null;
+  additionalCharges?: SaleAmountNoteDto | null = null;
   totalFinalAmount: number = 0;
 }
 

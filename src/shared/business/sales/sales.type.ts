@@ -131,6 +131,7 @@ export interface IGetSalesSummaryByUserTableStateResponse {
   discount: number;
   tax: number;
   shipping: number;
+  additionalCharges: number;
   subtotal: number;
   /** Sales per status, matching every table filter except the status one. */
   statusCounts: Partial<Record<SalesEnum.Status, number>>;
