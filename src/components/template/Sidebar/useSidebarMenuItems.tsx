@@ -6,8 +6,10 @@ import { usePathname } from "next/navigation";
 import {
   ApiOutlined,
   AppstoreOutlined,
+  BankOutlined,
   BlockOutlined,
   CalendarOutlined,
+  CarOutlined,
   CustomerServiceOutlined,
   DollarOutlined,
   GiftOutlined,
@@ -77,8 +79,9 @@ const submenuKeyByUrl = (url: string): string | null => {
       Urls.TAGS,
       Urls.CATEGORIES,
       Urls.DISCOUNTS,
-      Urls.DISCOUNTS,
       Urls.PROMO_CODES,
+      Urls.SHIPPING_RULES,
+      Urls.TAX_RULES,
       Urls.EMPLOYEES,
     ],
     [SidebarMenuKeys.CHATS]: [Urls.CHATS, Urls.QUICK_MESSAGES],
@@ -113,6 +116,12 @@ export const useSidebarMenuItems = (
     getItem(t("navigation.categories"), Urls.CATEGORIES, <BlockOutlined />),
     getItem(t("navigation.discounts"), Urls.DISCOUNTS, <PercentageOutlined />),
     getItem(t("navigation.promoCodes"), Urls.PROMO_CODES, <GiftOutlined />),
+    getItem(
+      t("navigation.shippingRules"),
+      Urls.SHIPPING_RULES,
+      <CarOutlined />,
+    ),
+    getItem(t("navigation.taxRules"), Urls.TAX_RULES, <BankOutlined />),
   ];
 
   if (employee?.level !== EmployeesEnum.Level.EMPLOYEE) {
@@ -379,6 +388,8 @@ export const useSidebarMenuItems = (
     Urls.TAGS,
     Urls.CATEGORIES,
     Urls.PROMO_CODES,
+    Urls.SHIPPING_RULES,
+    Urls.TAX_RULES,
     Urls.EMPLOYEES,
   ];
 

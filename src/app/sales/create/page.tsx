@@ -142,6 +142,10 @@ import {
   ISuggestedSaleDiscount,
   useSuggestedSaleDiscount,
 } from "./useSuggestedSaleDiscount";
+import {
+  ISuggestedSaleCharges,
+  useSuggestedSaleCharges,
+} from "./useSuggestedSaleCharges";
 
 export interface ISaleStoresProductsTotals {
   subtotal: number;
@@ -756,6 +760,19 @@ export default function CreateSalePage() {
     saleId: saleIdByParam,
     discountNote: watch("discount.note"),
     typedCode: watch("promoCode"),
+    setValue,
+  });
+
+  // The store's rules of shipping and of tax fill those fields the same way.
+  const suggestedCharges: ISuggestedSaleCharges = useSuggestedSaleCharges({
+    saleStores: watch("saleStores"),
+    saleId: saleIdByParam,
+    deliveryType: watch("deliveryType"),
+    discountAmount: watch("discount.amount") ?? 0,
+    address: watch("customer.address"),
+    shipping: watch("shipping"),
+    tax: watch("tax"),
+    stores,
     setValue,
   });
 
@@ -1901,6 +1918,7 @@ export default function CreateSalePage() {
             totalFinal={totalFinal}
             totalAfterDiscount={totalAfterDiscount}
             suggestedDiscount={suggestedDiscount}
+            suggestedCharges={suggestedCharges}
           />
         </Col>
       </Row>

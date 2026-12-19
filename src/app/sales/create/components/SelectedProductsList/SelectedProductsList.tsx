@@ -29,6 +29,7 @@ import {
   TSaleStoreProductFormSchema,
 } from "../../page";
 import { EditSelectedProductNoteButton } from "./EditSelectedProductNoteButton";
+import { ISuggestedSaleCharges } from "../../useSuggestedSaleCharges";
 import { SaleAmountNoteRow } from "./SaleAmountNoteRow";
 import { ISuggestedSaleDiscount } from "../../useSuggestedSaleDiscount";
 import { SalePromoCodeRow } from "./SalePromoCodeRow";
@@ -46,6 +47,7 @@ interface Props {
   totalFinal: number;
   totalAfterDiscount: number;
   suggestedDiscount: ISuggestedSaleDiscount;
+  suggestedCharges: ISuggestedSaleCharges;
 }
 
 export const SelectedProductsList: React.FC<Props> = ({
@@ -61,6 +63,7 @@ export const SelectedProductsList: React.FC<Props> = ({
   totalFinal,
   totalAfterDiscount,
   suggestedDiscount,
+  suggestedCharges,
 }) => {
   const { t } = useLanguageData();
 
@@ -370,6 +373,16 @@ export const SelectedProductsList: React.FC<Props> = ({
             name="shipping"
             label={t("common.shipping")}
             amountLabel={t("sales.shippingAmount")}
+            onRecalculate={
+              suggestedCharges.shipping.isChanged
+                ? suggestedCharges.shipping.recalculate
+                : undefined
+            }
+            warning={
+              suggestedCharges.shipping.isRuleMissing
+                ? t("sales.shippingRuleMissing")
+                : undefined
+            }
           />
         )}
 
@@ -378,6 +391,11 @@ export const SelectedProductsList: React.FC<Props> = ({
           name="tax"
           label={t("common.tax")}
           amountLabel={t("sales.taxAmount")}
+          onRecalculate={
+            suggestedCharges.tax.isChanged
+              ? suggestedCharges.tax.recalculate
+              : undefined
+          }
         />
 
         <SaleAmountNoteRow

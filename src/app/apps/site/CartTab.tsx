@@ -1,8 +1,10 @@
 "use client";
 
 import { Form, Input, Segmented, Switch } from "antd";
+import Link from "next/link";
 
 import {
+  DollarOutlined,
   FormOutlined,
   LayoutOutlined,
   ShoppingCartOutlined,
@@ -20,9 +22,11 @@ import {
   CART_SHIPPING_NOTE_MAX,
   CART_TITLE_MAX,
   IStoreSiteCartLook,
+  IStoreSiteCheckout,
   siteCheckoutOf,
 } from "../../../shared/business/store-sites/store-site-checkout";
 import StoreSitesEnum from "../../../shared/business/store-sites/store-sites.enum";
+import Urls from "../../../shared/common/routes-app/routes-app";
 import ChoiceList from "./ChoiceList";
 import EditorSection from "./EditorSection";
 import { IStoreSiteEditor } from "./useStoreSiteEditor";
@@ -50,9 +54,9 @@ const CartTab = ({ editor }: Props) => {
       cartButton: siteCartButtonOf({ ...draft.cartButton, ...patch }),
     }));
 
-  const { fields: checkoutFields, look } = siteCheckoutOf(
-    editor.draft.checkout,
-  );
+  const charges = siteCheckoutOf(editor.draft.checkout);
+
+  const { fields: checkoutFields, look } = charges;
 
   // From the draft as it is when applied, like every change of the editor.
   const setLook = (patch: Partial<IStoreSiteCartLook>): void =>
@@ -91,6 +95,15 @@ const CartTab = ({ editor }: Props) => {
         },
       };
     });
+
+  const setCharged = (
+    patch: Partial<
+      Pick<IStoreSiteCheckout, "isShippingCharged" | "isTaxCharged">
+    >,
+  ): void =>
+    editor.update((draft) => ({
+      checkout: { ...siteCheckoutOf(draft.checkout), ...patch },
+    }));
 
   return (
     <Form layout="vertical">
@@ -308,6 +321,51 @@ const CartTab = ({ editor }: Props) => {
                     />
                   </div>
                 ),
+              )}
+            </div>
+          </EditorSection>
+          <EditorSection
+            id="charges"
+            icon={<DollarOutlined />}
+            title={t("storeSite.editor.hero.cart.charges.title")}
+            hint={t("storeSite.editor.hero.cart.charges.hint")}
+          >
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-2">
+                <span>{t("storeSite.editor.hero.cart.charges.shipping")}</span>
+                <Switch
+                  checked={charges.isShippingCharged}
+                  aria-label={t("storeSite.editor.hero.cart.charges.shipping")}
+                  onChange={(isShippingCharged: boolean) =>
+                    setCharged({ isShippingCharged })
+                  }
+                />
+              </div>
+              {charges.isShippingCharged && (
+                <span className="text-xs text-gray-500">
+                  {t("storeSite.editor.hero.cart.charges.shippingHint")}{" "}
+                  <Link href={Urls.SHIPPING_RULES} target="_blank">
+                    {t("navigation.shippingRules")}
+                  </Link>
+                </span>
+              )}
+              <div className="flex items-center justify-between gap-2">
+                <span>{t("storeSite.editor.hero.cart.charges.tax")}</span>
+                <Switch
+                  checked={charges.isTaxCharged}
+                  aria-label={t("storeSite.editor.hero.cart.charges.tax")}
+                  onChange={(isTaxCharged: boolean) =>
+                    setCharged({ isTaxCharged })
+                  }
+                />
+              </div>
+              {charges.isTaxCharged && (
+                <span className="text-xs text-gray-500">
+                  {t("storeSite.editor.hero.cart.charges.taxHint")}{" "}
+                  <Link href={Urls.TAX_RULES} target="_blank">
+                    {t("navigation.taxRules")}
+                  </Link>
+                </span>
               )}
             </div>
           </EditorSection>

@@ -106,6 +106,10 @@ const Urls = {
   // discounts of products
   DISCOUNTS: "/discounts",
 
+  // rules of shipping and of tax
+  SHIPPING_RULES: "/shipping-rules",
+  TAX_RULES: "/tax-rules",
+
   // promo codes
   PROMO_CODES: "/promo-codes",
 
