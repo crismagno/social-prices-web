@@ -1,4 +1,5 @@
 import {
+  IChargeAddress,
   IShippingRule,
   ITaxRule,
 } from "../charge-rules/charge-rules.interface";
@@ -76,6 +77,8 @@ export interface IPublicStoreSite {
   shippingRules?: IShippingRule[];
   /** The tax rules the cart applies; empty when the site charges none. */
   taxRules?: ITaxRule[];
+  /** Where the store is, for the tax of an order that is picked up. */
+  storeAddress?: IChargeAddress | null;
 }
 
 export interface ISiteOrderAddress {

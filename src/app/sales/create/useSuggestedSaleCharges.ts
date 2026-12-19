@@ -5,8 +5,10 @@ import { UseFormSetValue } from "react-hook-form";
 import { toChargeLines } from "../../../shared/business/charge-rules/charge-lines";
 import {
   ISaleCharges,
+  toStoreChargeAddresses,
   useSaleCharges,
 } from "../../../shared/business/charge-rules/useSaleCharges";
+import { IStore } from "../../../shared/business/stores/stores.interface";
 import SalesEnum from "../../../shared/business/sales/sales.enum";
 import type { TFormSchema, TSaleStoreFormSchema } from "./page";
 
@@ -41,6 +43,7 @@ interface Params {
   deliveryType: string;
   discountAmount: number;
   address: {
+    countryCode?: string | null;
     stateCode?: string | null;
     city?: string | null;
     zip?: string | null;
@@ -48,6 +51,8 @@ interface Params {
   } | null;
   shipping: IAmountNote;
   tax: IAmountNote;
+  // Every store of the user: a pickup is taxed by where its store is.
+  stores: IStore[];
   setValue: UseFormSetValue<TFormSchema>;
 }
 
@@ -80,6 +85,7 @@ export const useSuggestedSaleCharges = ({
   address,
   shipping,
   tax,
+  stores,
   setValue,
 }: Params): ISuggestedSaleCharges => {
   const isDelivery: boolean = deliveryType === SalesEnum.DeliveryType.DELIVERY;
@@ -91,12 +97,14 @@ export const useSuggestedSaleCharges = ({
     address:
       isDelivery && address
         ? {
+            countryCode: address.countryCode || null,
             stateCode: address.stateCode || null,
             city: address.city || null,
             zip: address.zip || null,
             street: address.address1 || null,
           }
         : null,
+    storeAddresses: toStoreChargeAddresses(stores),
     isDelivery,
   });
 
@@ -112,7 +120,13 @@ export const useSuggestedSaleCharges = ({
         discountAmount,
         isDelivery,
         isDelivery
-          ? [address?.stateCode, address?.city, address?.zip, address?.address1]
+          ? [
+              address?.countryCode,
+              address?.stateCode,
+              address?.city,
+              address?.zip,
+              address?.address1,
+            ]
           : null,
       ])
     : "";

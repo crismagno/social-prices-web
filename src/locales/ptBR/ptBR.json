@@ -4785,6 +4785,27 @@
     "clear": "Limpar formatação"
   },
   "chargeRules": {
+    "dates": {
+      "startAt": "Início",
+      "expireAt": "Expira em",
+      "sinceAlways": "Desde sempre",
+      "forever": "Para sempre",
+      "validity": "Validade",
+      "expireBeforeStart": "A expiração deve ser depois do início."
+    },
+    "region": {
+      "label": "Região",
+      "anywhere": "Qualquer lugar",
+      "anyCountry": "Qualquer país",
+      "anyState": "Qualquer estado",
+      "anyCity": "Qualquer cidade",
+      "citiesHint": "Digite uma cidade e pressione Enter. Acentos e maiúsculas não importam.",
+      "zipStart": "CEP de",
+      "zipEnd": "CEP até",
+      "zipBothRequired": "Preencha o início e o fim da faixa de CEP.",
+      "street": "Rua",
+      "streetHint": "Vale para endereços cuja rua contém este texto."
+    },
     "products": "Produtos",
     "productsHint": "Deixe vazio para a regra valer para todos os produtos.",
     "anyProduct": "Todos os produtos",
@@ -4826,6 +4847,7 @@
     "removeRuleConfirm": "Remover esta regra? As vendas já feitas mantêm seus valores."
   },
   "shippingRules": {
+    "datesHint": "Quando a regra é usada. Deixe os dois vazios para usar para sempre.",
     "title": "Regras de frete",
     "subtitle": "O que suas vendas pagam para serem entregues",
     "newRule": "Nova regra de frete",
@@ -4835,25 +4857,20 @@
     "percentageHint": "Porcentagem do valor dos produtos que a regra cobre.",
     "region": "Região",
     "regionHint": "Para onde a regra entrega. Deixe tudo vazio para entregar em qualquer lugar.",
-    "anywhere": "Qualquer lugar",
-    "anyState": "Qualquer estado",
-    "anyCity": "Qualquer cidade",
-    "citiesHint": "Digite uma cidade e pressione Enter. Acentos e maiúsculas não importam.",
-    "zipStart": "CEP de",
-    "zipEnd": "CEP até",
-    "zipBothRequired": "Preencha o início e o fim da faixa de CEP.",
-    "street": "Rua",
-    "streetHint": "Vale para endereços cuja rua contém este texto.",
     "freeFromAmount": "Grátis a partir de",
     "freeFromAmountHint": "O frete é grátis quando os produtos que a regra cobre chegam a este valor. Deixe vazio para sempre cobrar."
   },
   "taxRules": {
+    "exemptFromAmount": "Isento a partir de",
+    "exemptFromAmountHint": "O imposto não é cobrado quando os produtos que a regra cobre chegam a este valor, depois dos descontos. Deixe vazio para sempre cobrar.",
+    "datesHint": "Quando o imposto é cobrado. Deixe os dois vazios para cobrar para sempre.",
+    "regionHint": "Onde o imposto é cobrado: o endereço de entrega da venda, ou o endereço da loja quando é retirada. Deixe tudo vazio para cobrar em qualquer lugar.",
     "title": "Regras de imposto",
     "subtitle": "O que suas vendas pagam de imposto",
     "newRule": "Nova regra de imposto",
     "editRule": "Editar regra de imposto",
     "search": "Buscar regras de imposto",
-    "howItWorks": "Todas as regras que se encaixam em um produto são somadas. Uma regra sem produtos é uma regra geral. Uma regra de isenção tira todo o imposto dos seus produtos. As regras sugerem o imposto nas vendas manuais e são cobradas no site quando o site está configurado para cobrar imposto.",
+    "howItWorks": "Todas as regras que se encaixam em um produto são somadas. Uma regra sem produtos é uma regra geral. Uma regra de isenção tira todo o imposto dos seus produtos. As regras sugerem o imposto nas vendas manuais e são cobradas no site quando o site está configurado para cobrar imposto. Uma regra com região só é cobrada nas vendas entregues nela, ou retiradas em uma loja dela.",
     "percentageHint": "Porcentagem do valor dos produtos que a regra cobre, depois dos descontos."
   }
 }

@@ -30,11 +30,15 @@ export const useSaleCharges = ({
   isEnabled = true,
   lines,
   address,
+  storeAddresses,
   isDelivery,
 }: {
   isEnabled?: boolean;
   lines: IChargeLine[];
+  /** Where it is delivered; null for a pickup. */
   address: IChargeAddress | null;
+  /** Where each store is, by its id: what a pickup is taxed by. */
+  storeAddresses?: Record<string, IChargeAddress | null>;
   isDelivery: boolean;
 }): ISaleCharges => {
   const [shippingRules, setShippingRules] = useState<IShippingRule[]>([]);
@@ -66,7 +70,7 @@ export const useSaleCharges = ({
   // The lines and the address are rebuilt on every render of the screens, so
   // they are compared by what they hold.
   const linesKey: string = JSON.stringify(lines);
-  const addressKey: string = JSON.stringify(address);
+  const addressKey: string = JSON.stringify([address, storeAddresses]);
 
   return useMemo(
     () => {
@@ -80,7 +84,13 @@ export const useSaleCharges = ({
           channel,
           isDelivery,
         }),
-        tax: calculateTax({ rules: taxRules, lines, channel }),
+        tax: calculateTax({
+          rules: taxRules,
+          lines,
+          channel,
+          address: isDelivery ? address : null,
+          storeAddresses,
+        }),
         hasShippingRules: shippingRules.length > 0,
         hasTaxRules: taxRules.length > 0,
       };
@@ -89,3 +99,39 @@ export const useSaleCharges = ({
     [shippingRules, taxRules, linesKey, addressKey, isDelivery],
   );
 };
+
+interface IStoreWithAddresses {
+  _id: string;
+  addresses?:
+    | {
+        address1?: string | null;
+        city?: string | null;
+        zip?: string | null;
+        state?: { code: string } | null;
+        country?: { code: string } | null;
+      }[]
+    | null;
+}
+
+/** Where each store is, by its id, as the rules read it: its first address. */
+export const toStoreChargeAddresses = (
+  stores: IStoreWithAddresses[],
+): Record<string, IChargeAddress | null> =>
+  Object.fromEntries(
+    (stores ?? []).map((store: IStoreWithAddresses) => {
+      const address = store.addresses?.[0];
+
+      return [
+        store._id,
+        address
+          ? {
+              countryCode: address.country?.code ?? null,
+              stateCode: address.state?.code ?? null,
+              city: address.city ?? null,
+              zip: address.zip ?? null,
+              street: address.address1 ?? null,
+            }
+          : null,
+      ];
+    }),
+  );

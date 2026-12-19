@@ -30,6 +30,8 @@ export type TShippingRuleForm = Pick<
   | "storeIds"
   | "channels"
   | "region"
+  | "startAt"
+  | "expireAt"
   | "isActive"
 >;
 
@@ -44,5 +46,9 @@ export type TTaxRuleForm = Pick<
   | "productIds"
   | "storeIds"
   | "channels"
+  | "region"
+  | "startAt"
+  | "expireAt"
+  | "exemptFromAmount"
   | "isActive"
 >;

@@ -242,6 +242,7 @@ const SiteClient = ({
               storeId={site.storeId}
               shippingRules={data.shippingRules}
               taxRules={data.taxRules}
+              storeAddress={data.storeAddress}
               onProductOpen={openProduct}
               homeUrl={homeUrl}
               brandName={brandName}
@@ -300,6 +301,7 @@ const SiteClient = ({
               storeId={site.storeId}
               shippingRules={data.shippingRules}
               taxRules={data.taxRules}
+              storeAddress={data.storeAddress}
               onProductOpen={openProduct}
             />
           )}

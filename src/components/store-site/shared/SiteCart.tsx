@@ -42,6 +42,7 @@ import { serviceMethodsInstance } from "../../../services/social-prices-api/serv
 import handleClientError from "../../common/HandleClientError/HandleClientError";
 import ChargeRulesEnum from "../../../shared/business/charge-rules/charge-rules.enum";
 import {
+  IChargeAddress,
   IChargeLine,
   IShippingResult,
   IShippingRule,
@@ -62,6 +63,8 @@ interface Props {
   /** The rules an order pays by; none when the site charges none. */
   shippingRules?: IShippingRule[];
   taxRules?: ITaxRule[];
+  /** Where the store is: what an order that is picked up is taxed by. */
+  storeAddress?: IChargeAddress | null;
   slug: string;
   theme: IStoreSiteTheme;
   products: IPublicSiteProduct[];
@@ -151,6 +154,7 @@ const SiteCart = ({
   storeId,
   shippingRules,
   taxRules,
+  storeAddress,
 }: Props) => {
   const t = useSiteT();
 
@@ -298,30 +302,37 @@ const SiteCart = ({
     }),
   );
 
+  // Shipping is known once there is somewhere to deliver to; an order with no
+  // address is handed over by the store and pays none.
+  const isAddressTyped: boolean =
+    isAddressNeeded && !!typed?.city?.trim() && !!typed?.stateCode;
+
+  // The site sells in one country: an address typed here is of it.
+  const typedAddress: IChargeAddress = {
+    countryCode: storeAddress?.countryCode ?? "BR",
+    stateCode: typed?.stateCode ?? null,
+    city: typed?.city ?? null,
+    zip: typed?.zip ?? null,
+    street: typed?.address1 ?? null,
+  };
+
   const taxAmount: number = isTaxCharged
     ? calculateTax({
         rules: taxRules ?? [],
         lines: chargeLines,
         channel: ChargeRulesEnum.Channel.SITE,
+        // Where it is delivered once that is typed; until then, and for an
+        // order that is picked up, where the store is.
+        address: isAddressTyped ? typedAddress : (storeAddress ?? null),
       }).amount
     : 0;
-
-  // Shipping is known once there is somewhere to deliver to; an order with no
-  // address is handed over by the store and pays none.
-  const isAddressTyped: boolean =
-    isAddressNeeded && !!typed?.city?.trim() && !!typed?.stateCode;
 
   const shipping: IShippingResult | null =
     isShippingCharged && step === "checkout" && isAddressTyped
       ? calculateShipping({
           rules: shippingRules ?? [],
           lines: chargeLines,
-          address: {
-            stateCode: typed?.stateCode ?? null,
-            city: typed?.city ?? null,
-            zip: typed?.zip ?? null,
-            street: typed?.address1 ?? null,
-          },
+          address: typedAddress,
           channel: ChargeRulesEnum.Channel.SITE,
           isDelivery: true,
         })

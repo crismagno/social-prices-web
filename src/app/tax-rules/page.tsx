@@ -7,7 +7,11 @@ import moment from "moment";
 
 import { DeleteOutlined, EditOutlined, PlusOutlined } from "@ant-design/icons";
 
-import { useChargeRuleNames } from "../../components/common/ChargeRuleFields/ChargeRuleFields";
+import {
+  ChargeRuleRegionTags,
+  ChargeRuleValidityTag,
+  useChargeRuleNames,
+} from "../../components/common/ChargeRuleFields/ChargeRuleFields";
 import handleClientError from "../../components/common/HandleClientError/HandleClientError";
 import TableCustomAntd2 from "../../components/custom/antd/TableCustomAntd2/TableCustomAntd2";
 import Layout from "../../components/template/Layout/Layout";
@@ -131,6 +135,34 @@ export default function TaxRulesPage() {
             },
 
             {
+              title: t("taxRules.exemptFromAmount"),
+              dataIndex: "exemptFromAmount",
+              key: "exemptFromAmount",
+              align: "center",
+              render: (exemptFromAmount?: number | null) =>
+                exemptFromAmount === null || exemptFromAmount === undefined
+                  ? "-"
+                  : formatToMoneyDecimal(exemptFromAmount),
+            },
+            {
+              title: t("chargeRules.region.label"),
+              dataIndex: "region",
+              key: "region",
+              align: "center",
+              render: (region: ITaxRuleEntity["region"]) => (
+                <ChargeRuleRegionTags region={region} />
+              ),
+            },
+            {
+              title: t("chargeRules.dates.validity"),
+              dataIndex: "startAt",
+              key: "startAt",
+              align: "center",
+              render: (_: any, rule: ITaxRuleEntity) => (
+                <ChargeRuleValidityTag rule={rule} />
+              ),
+            },
+            {
               title: t("chargeRules.products"),
               dataIndex: "productIds",
               key: "productIds",
@@ -201,6 +233,7 @@ export default function TaxRulesPage() {
                     onConfirm={() => handleRemove(rule)}
                   >
                     <Button
+                      type="primary"
                       danger
                       aria-label={t("chargeRules.removeRule")}
                       icon={<DeleteOutlined />}

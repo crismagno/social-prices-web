@@ -53,7 +53,10 @@ import {
 } from '../../../shared/business/customers/customer.interface';
 import { useFindActiveDiscounts } from '../../../app/discounts/useFindActiveDiscounts';
 import { toChargeLines } from '../../../shared/business/charge-rules/charge-lines';
-import { useSaleCharges } from '../../../shared/business/charge-rules/useSaleCharges';
+import {
+  toStoreChargeAddresses,
+  useSaleCharges,
+} from '../../../shared/business/charge-rules/useSaleCharges';
 import { useFindActivePromoCodes } from '../../../app/promo-codes/useFindActivePromoCodes';
 import { normalizePromoCode } from '../../../shared/business/price-rules/price-rules-calculator';
 import {
@@ -360,12 +363,14 @@ const FastSaleDrawerForm: React.FC<Props> = ({
     ),
     address: isDelivery
       ? {
+          countryCode: countries[0].code,
           stateCode: deliveryAddress.stateCode || null,
           city: deliveryAddress.city || null,
           zip: deliveryAddress.zip || null,
           street: deliveryAddress.address1 || null,
         }
       : null,
+    storeAddresses: toStoreChargeAddresses(stores),
     isDelivery,
   });
 

@@ -7,7 +7,11 @@ import moment from "moment";
 
 import { DeleteOutlined, EditOutlined, PlusOutlined } from "@ant-design/icons";
 
-import { useChargeRuleNames } from "../../components/common/ChargeRuleFields/ChargeRuleFields";
+import {
+  ChargeRuleRegionTags,
+  ChargeRuleValidityTag,
+  useChargeRuleNames,
+} from "../../components/common/ChargeRuleFields/ChargeRuleFields";
 import handleClientError from "../../components/common/HandleClientError/HandleClientError";
 import TableCustomAntd2 from "../../components/custom/antd/TableCustomAntd2/TableCustomAntd2";
 import Layout from "../../components/template/Layout/Layout";
@@ -138,30 +142,9 @@ export default function ShippingRulesPage() {
               dataIndex: "region",
               key: "region",
               align: "center",
-              render: (region: IShippingRuleEntity["region"]) => {
-                const parts: string[] = [
-                  ...(region?.stateCodes ?? []),
-                  ...(region?.cities ?? []),
-                  region?.zipStart && region?.zipEnd
-                    ? `${region.zipStart}–${region.zipEnd}`
-                    : "",
-                  region?.street ?? "",
-                ].filter(Boolean);
-
-                return parts.length ? (
-                  <div className="flex flex-wrap justify-center gap-1">
-                    {parts.map((part: string) => (
-                      <Tag key={part} className="m-0">
-                        {part}
-                      </Tag>
-                    ))}
-                  </div>
-                ) : (
-                  <span className="text-gray-400">
-                    {t("shippingRules.anywhere")}
-                  </span>
-                );
-              },
+              render: (region: IShippingRuleEntity["region"]) => (
+                <ChargeRuleRegionTags region={region} />
+              ),
             },
             {
               title: t("shippingRules.freeFromAmount"),
@@ -172,6 +155,15 @@ export default function ShippingRulesPage() {
                 freeFromAmount === null || freeFromAmount === undefined
                   ? "-"
                   : formatToMoneyDecimal(freeFromAmount),
+            },
+            {
+              title: t("chargeRules.dates.validity"),
+              dataIndex: "startAt",
+              key: "startAt",
+              align: "center",
+              render: (_: any, rule: IShippingRuleEntity) => (
+                <ChargeRuleValidityTag rule={rule} />
+              ),
             },
             {
               title: t("chargeRules.products"),
@@ -244,6 +236,7 @@ export default function ShippingRulesPage() {
                     onConfirm={() => handleRemove(rule)}
                   >
                     <Button
+                      type="primary"
                       danger
                       aria-label={t("chargeRules.removeRule")}
                       icon={<DeleteOutlined />}

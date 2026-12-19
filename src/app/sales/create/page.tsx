@@ -772,6 +772,7 @@ export default function CreateSalePage() {
     address: watch("customer.address"),
     shipping: watch("shipping"),
     tax: watch("tax"),
+    stores,
     setValue,
   });
 

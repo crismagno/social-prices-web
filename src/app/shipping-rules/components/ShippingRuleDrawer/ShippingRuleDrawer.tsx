@@ -1,18 +1,15 @@
 import { useEffect, useState } from "react";
 
-import {
-  App,
-  Button,
-  Drawer,
-  Form,
-  Input,
-  InputNumber,
-  Segmented,
-  Select,
-} from "antd";
+import { App, Button, Drawer, Form, Input, InputNumber, Segmented } from "antd";
 
-import { ChargeRuleScopeFields } from "../../../../components/common/ChargeRuleFields/ChargeRuleFields";
-import { states } from "../../../../components/common/Addresses/Addresses";
+import {
+  ChargeRuleDatesFields,
+  ChargeRuleRegionFields,
+  ChargeRuleScopeFields,
+  toDatesFormValues,
+  toRegionDto,
+  toRegionFormValues,
+} from "../../../../components/common/ChargeRuleFields/ChargeRuleFields";
 import handleClientError from "../../../../components/common/HandleClientError/HandleClientError";
 import HrCustom from "../../../../components/common/HrCustom/HrCustom";
 import useLanguageData from "../../../../data/context/language/useLanguageData";
@@ -47,13 +44,8 @@ const toFormValues = (rule?: IShippingRuleEntity): TShippingRuleForm => ({
   productIds: rule?.productIds ?? [],
   storeIds: rule?.storeIds ?? [],
   channels: rule?.channels ?? [],
-  region: {
-    stateCodes: rule?.region?.stateCodes ?? [],
-    cities: rule?.region?.cities ?? [],
-    zipStart: rule?.region?.zipStart ?? null,
-    zipEnd: rule?.region?.zipEnd ?? null,
-    street: rule?.region?.street ?? null,
-  },
+  region: toRegionFormValues(rule?.region),
+  ...toDatesFormValues(rule),
   isActive: rule?.isActive ?? true,
 });
 
@@ -68,13 +60,9 @@ const toDto = (values: TShippingRuleForm): TShippingRuleForm => ({
   productIds: values.productIds ?? [],
   storeIds: values.storeIds ?? [],
   channels: values.channels ?? [],
-  region: {
-    stateCodes: values.region?.stateCodes ?? [],
-    cities: values.region?.cities ?? [],
-    zipStart: values.region?.zipStart?.trim() || null,
-    zipEnd: values.region?.zipEnd?.trim() || null,
-    street: values.region?.street?.trim() || null,
-  },
+  region: toRegionDto(values.region),
+  startAt: values.startAt ?? null,
+  expireAt: values.expireAt ?? null,
   isActive: !!values.isActive,
 });
 
@@ -247,78 +235,14 @@ export const ShippingRuleDrawer: React.FC<Props> = ({
 
         <HrCustom className="my-4" />
 
-        <p className="mb-3 text-xs text-gray-500">
-          {t("shippingRules.regionHint")}
-        </p>
+        <ChargeRuleRegionFields
+          hint={t("shippingRules.regionHint")}
+          hasStreet
+        />
 
-        <Form.Item name={["region", "stateCodes"]} label={t("address.state")}>
-          <Select
-            mode="multiple"
-            allowClear
-            optionFilterProp="label"
-            placeholder={t("shippingRules.anyState")}
-            options={states.map((state) => ({
-              value: state.code,
-              label: `${state.code} - ${state.name}`,
-            }))}
-          />
-        </Form.Item>
+        <HrCustom className="my-4" />
 
-        <Form.Item
-          name={["region", "cities"]}
-          label={t("address.city")}
-          extra={t("shippingRules.citiesHint")}
-        >
-          <Select
-            mode="tags"
-            allowClear
-            open={false}
-            suffixIcon={null}
-            placeholder={t("shippingRules.anyCity")}
-            tokenSeparators={[","]}
-          />
-        </Form.Item>
-
-        <div className="flex gap-3">
-          <Form.Item
-            className="flex-1"
-            name={["region", "zipStart"]}
-            label={t("shippingRules.zipStart")}
-            dependencies={[["region", "zipEnd"]]}
-            rules={[
-              ({ getFieldValue }) => ({
-                validator: async (_, zipStart?: string | null) => {
-                  const zipEnd: string | null = getFieldValue([
-                    "region",
-                    "zipEnd",
-                  ]);
-
-                  if (!!zipStart?.trim() !== !!zipEnd?.trim()) {
-                    throw new Error(t("shippingRules.zipBothRequired"));
-                  }
-                },
-              }),
-            ]}
-          >
-            <Input maxLength={10} placeholder="00000-000" />
-          </Form.Item>
-
-          <Form.Item
-            className="flex-1"
-            name={["region", "zipEnd"]}
-            label={t("shippingRules.zipEnd")}
-          >
-            <Input maxLength={10} placeholder="99999-999" />
-          </Form.Item>
-        </div>
-
-        <Form.Item
-          name={["region", "street"]}
-          label={t("shippingRules.street")}
-          extra={t("shippingRules.streetHint")}
-        >
-          <Input maxLength={ChargeRulesEnum.MAX_STREET_LENGTH} />
-        </Form.Item>
+        <ChargeRuleDatesFields hint={t("shippingRules.datesHint")} />
 
         <HrCustom className="my-4" />
 

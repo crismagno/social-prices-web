@@ -2,7 +2,14 @@ import { useEffect, useState } from "react";
 
 import { App, Button, Drawer, Form, Input, InputNumber, Segmented } from "antd";
 
-import { ChargeRuleScopeFields } from "../../../../components/common/ChargeRuleFields/ChargeRuleFields";
+import {
+  ChargeRuleDatesFields,
+  ChargeRuleRegionFields,
+  ChargeRuleScopeFields,
+  toDatesFormValues,
+  toRegionDto,
+  toRegionFormValues,
+} from "../../../../components/common/ChargeRuleFields/ChargeRuleFields";
 import handleClientError from "../../../../components/common/HandleClientError/HandleClientError";
 import HrCustom from "../../../../components/common/HrCustom/HrCustom";
 import useLanguageData from "../../../../data/context/language/useLanguageData";
@@ -36,6 +43,9 @@ const toFormValues = (rule?: ITaxRuleEntity): TTaxRuleForm => ({
   productIds: rule?.productIds ?? [],
   storeIds: rule?.storeIds ?? [],
   channels: rule?.channels ?? [],
+  region: toRegionFormValues(rule?.region),
+  exemptFromAmount: rule?.exemptFromAmount ?? null,
+  ...toDatesFormValues(rule),
   isActive: rule?.isActive ?? true,
 });
 
@@ -49,6 +59,13 @@ const toDto = (values: TTaxRuleForm): TTaxRuleForm => ({
   productIds: values.productIds ?? [],
   storeIds: values.storeIds ?? [],
   channels: values.channels ?? [],
+  region: toRegionDto(values.region),
+  exemptFromAmount:
+    values.valueType === ValueType.EXEMPT
+      ? null
+      : (values.exemptFromAmount ?? null),
+  startAt: values.startAt ?? null,
+  expireAt: values.expireAt ?? null,
   isActive: !!values.isActive,
 });
 
@@ -203,6 +220,29 @@ export const TaxRuleDrawer: React.FC<Props> = ({
             />
           </Form.Item>
         )}
+
+        {valueType !== ValueType.EXEMPT && (
+          <Form.Item
+            name="exemptFromAmount"
+            label={t("taxRules.exemptFromAmount")}
+            extra={t("taxRules.exemptFromAmountHint")}
+          >
+            <InputNumber
+              className="w-full"
+              min={0}
+              formatter={formatterMoney}
+              parser={parserMoney}
+            />
+          </Form.Item>
+        )}
+
+        <HrCustom className="my-4" />
+
+        <ChargeRuleRegionFields hint={t("taxRules.regionHint")} />
+
+        <HrCustom className="my-4" />
+
+        <ChargeRuleDatesFields hint={t("taxRules.datesHint")} />
 
         <HrCustom className="my-4" />
 
